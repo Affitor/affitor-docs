@@ -11,23 +11,23 @@ surfaces:
 description: Launch reasons in First results, a password step after email sign-up, simpler notifications, the Launched count on the marketplace, and a feedback window.
 context:
   avoid:
-  - "Saying the Launch group shows before a program is live: until then it reads After Live and lists nothing to fix."
+  - "Saying the Launch group lists fixes before a program is live: until then it reads After Live."
   - "Saying Payments names what is missing: that row links to Payments without a reason line."
-  - "Saying the marketplace removed programs today: the header now counts the default list, and All programs still counts every program it shows."
-  - "Saying the Feedback window opens inside the dashboard: in the dashboard Feedback still opens in the page; the small window is for the marketplace, other public pages and the docs."
+  - "Saying programs were removed from the marketplace: programs outside the default list stay under All programs; the header counts the default list."
+  - "Saying the Feedback window opens inside the dashboard: in the dashboard Feedback usually still opens in the page; the small window is for the marketplace, other public pages and the docs."
   - "Saying a sign-up link signs you in: it asks for a password, then you sign in."
 ---
 
 ### New
 
-- When a live program isn't on the marketplace's default list, **First results** now shows a **Launch** group naming what to fix, like **Logo missing**, and links to the first fix.
+- When a live program fails a Launch check, **First results** now shows a **Launch** group naming what to fix, like **Logo missing**, and links to the first fix.
 
 ### Improved
 
 - A program website saved without `https://`, such as `example.com`, now passes the Launch check, and partners get a default link to it.
 - The marketplace header now counts the programs in its default list; with **All programs** on, it counts every program shown.
 - Notifications have no buttons or **Resolved** tag: clicking one marks it read and opens the right place, such as the **Rejected** tab for a declined application.
-- On the marketplace and other public pages, **Feedback** opens a small window instead of a new page; the docs' **Share feedback** opens the same form.
+- On the marketplace and other public pages, **Feedback** opens a small window instead of a new page (a tab on phones); the docs' **Share feedback** opens the same form.
 - Docs pages show **Copy for LLM** once, under the title.
 - `affitor.com/mcp` now opens the guide to connecting your AI tool.
 - We tightened checks on profile photo links and on requests from AI tools. Nothing changes for you.
@@ -35,7 +35,7 @@ context:
 ### Fixed
 
 - After an email sign-up, the confirmation link now asks you to choose your password, so you can sign in with it.
-- **First results** leaves the top bar after all four results when **Verified** has nothing for you to do yet.
+- **First results** leaves the top bar after all four results when **Verified** and **Launch** have nothing for you to do.
 - In **Members**, **Invite people** no longer links to a separate role page, and the **Roles** tab's **Invite** button fits on one line.
 
-<Media src="/docs/changelog/improvements-2026-11-27/launch-reasons.png" alt="First results panel with the new Launch group: Payments is the current step, Program page says Logo missing, and Terms says Hold period must be 0 to 31 days" />
+<Media src="/docs/changelog/improvements-2026-11-27/launch-reasons.png" alt="First results panel with the new Launch group: Payments is the current step, Program page says Logo missing, and Terms says Hold period must be 0 to 31 days, above the Verified group" />
