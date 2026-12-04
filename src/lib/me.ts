@@ -59,14 +59,33 @@ export function sideOf(me: Me): Side {
   return isB === isP ? null : isB ? 'brand' : 'partner';
 }
 
-/** The signed-in person, or null for nobody (or an answer we cannot read). Rejects only on abort. */
-export async function fetchMe(signal?: AbortSignal): Promise<Me> {
+/**
+ * What the server says about the session: a person, nobody (200 null, 401 or 403), or no usable answer (a 5xx, a network
+ * error, a body that is not JSON). The last is not "signed out": the person may be signed in and the check failed.
+ * Rejects only on abort.
+ */
+export type MeAnswer = { kind: 'person'; me: NonNullable<Me> } | { kind: 'anonymous' } | { kind: 'unavailable' };
+
+const isAbort = (e: unknown) => (e as Error)?.name === 'AbortError';
+
+export async function probeMe(signal?: AbortSignal): Promise<MeAnswer> {
+  let r: Response;
+  let body: unknown;
   try {
-    const r = await fetch('/api/users/me?optional=1', { credentials: 'same-origin', cache: 'no-store', signal, headers: { Accept: 'application/json' } });
-    const body: unknown = r.ok ? await r.json() : null;
-    return body && typeof body === 'object' ? (body as Me) : null;
+    r = await fetch('/api/users/me?optional=1', { credentials: 'same-origin', cache: 'no-store', signal, headers: { Accept: 'application/json' } });
+    if (r.status === 401 || r.status === 403) return { kind: 'anonymous' };
+    if (!r.ok) return { kind: 'unavailable' };
+    body = await r.json();
   } catch (e) {
-    if ((e as Error)?.name === 'AbortError') throw e;
-    return null;
+    if (isAbort(e)) throw e;
+    return { kind: 'unavailable' };
   }
+  if (body === null) return { kind: 'anonymous' };
+  return body && typeof body === 'object' && !Array.isArray(body) ? { kind: 'person', me: body as NonNullable<Me> } : { kind: 'unavailable' };
+}
+
+/** The account menu's read: the person, or null when there is none to show (nobody, or no usable answer). */
+export async function fetchMe(signal?: AbortSignal): Promise<Me> {
+  const answer = await probeMe(signal);
+  return answer.kind === 'person' ? answer.me : null;
 }

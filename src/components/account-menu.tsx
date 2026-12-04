@@ -151,8 +151,8 @@ export function AccountMenu() {
           </div>
         </div>
       )}
-      {/* The menu shows only for a signed-in person, so the popup starts with the form (no second probe). */}
-      {feedback && <FeedbackPopup person={{ side }} onClose={() => setFeedback(false)} />}
+      {/* The menu can show before the server has answered (a cookie hint), so the popup asks the server itself. */}
+      {feedback && <FeedbackPopup onClose={() => setFeedback(false)} />}
     </div>
   );
 }

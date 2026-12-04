@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { SITE_URL } from '@/lib/site';
-import { fetchMe, sideOf, type Side } from '@/lib/me';
+import { probeMe, sideOf, type Side } from '@/lib/me';
 
 /**
  * The feedback popup: the dashboard's own Send feedback card (apps/web FeedbackDialog: topic, a few words, four optional
@@ -53,13 +54,18 @@ const AlertIcon = () => (
   </svg>
 );
 
-type State = 'loading' | 'signed-out' | 'form' | 'sent';
+type State = 'loading' | 'signed-out' | 'unavailable' | 'form' | 'sent';
 
-/** Mount it to open it; it calls onClose when it is done. `person` skips the sign-in probe (the account menu knows). */
-export function FeedbackPopup({ onClose, person }: { onClose: () => void; person?: { side: Side } }) {
+/**
+ * Mount it to open it; it calls onClose when it is done. It always asks the server who is signed in before it shows the
+ * form (a menu or a cookie hint is not proof), and a failed check offers Retry instead of claiming the person signed out.
+ * It renders into document.body, so no page rule (article headings, the rail's links) reaches the card.
+ */
+export function FeedbackPopup({ onClose }: { onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [state, setState] = useState<State>(person ? 'form' : 'loading');
-  const [side, setSide] = useState<Side>(person?.side ?? null);
+  const [state, setState] = useState<State>('loading');
+  const [attempt, setAttempt] = useState(0);
+  const [side, setSide] = useState<Side>(null);
   const [topic, setTopic] = useState('');
   const [message, setMessage] = useState('');
   const [mood, setMood] = useState<string | null>(null);
@@ -80,15 +86,17 @@ export function FeedbackPopup({ onClose, person }: { onClose: () => void; person
   }, []);
 
   useEffect(() => {
-    if (person) return;
     const controller = new AbortController();
-    fetchMe(controller.signal).then((me) => {
-      if (!me) return setState('signed-out');
-      setSide(sideOf(me));
+    probeMe(controller.signal).then((answer) => {
+      if (answer.kind === 'anonymous') return setState('signed-out');
+      if (answer.kind === 'unavailable') return setState('unavailable');
+      setSide(sideOf(answer.me));
       setState('form');
     }, () => {});
     return () => controller.abort();
-  }, [person]);
+  }, [attempt]);
+
+  const retry = () => { setState('loading'); setAttempt((n) => n + 1); };
 
   useEffect(() => {
     if (state !== 'sent') return;
@@ -129,7 +137,7 @@ export function FeedbackPopup({ onClose, person }: { onClose: () => void; person
 
   const signIn = `${SITE_URL}/login?${new URLSearchParams({ next: pagePath() ?? '/docs' })}`;
 
-  return (
+  return createPortal(
     <dialog
       ref={ref}
       aria-labelledby="feedback-title"
@@ -142,7 +150,7 @@ export function FeedbackPopup({ onClose, person }: { onClose: () => void; person
         <button type="button" onClick={onClose} disabled={sending} aria-label="Close" className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-[6px] text-[#6a7383] hover:bg-[#f1f3f5] hover:text-[#262626] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#155dfc]">
           <svg {...FACE} width={16} height={16}><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
-        {/* Not an <h2>: the popup mounts inside the page article, where the docs heading styles (22 px) would win. */}
+        {/* Not an <h2>: docs heading styles (22 px) must never reach the card's 16 px title. */}
         <div id="feedback-title" role="heading" aria-level={2} className="m-0 text-base font-semibold leading-6 tracking-normal text-[#262626]">Send feedback</div>
         <p className="mb-4 mt-1 text-[13px] leading-5 text-[#6a7383]">The team reads every message and may reply by email.</p>
 
@@ -150,10 +158,23 @@ export function FeedbackPopup({ onClose, person }: { onClose: () => void; person
 
         {state === 'signed-out' && (
           <div className="flex flex-col gap-4">
-            <p className="text-[14px] leading-5 text-[#425466]">Sign in to send feedback. You come back to this page after.</p>
+            <p className="m-0 text-[14px] leading-5 text-[#425466]">Sign in to send feedback. You come back to this page after.</p>
             <div className="flex justify-end gap-2">
               <button type="button" onClick={onClose} className={secondary}>Cancel</button>
               <a href={signIn} className={`${primary} no-underline`}>Sign in</a>
+            </div>
+          </div>
+        )}
+
+        {state === 'unavailable' && (
+          <div className="flex flex-col gap-4">
+            <p role="alert" className="m-0 inline-flex items-start gap-1.5 text-[14px] leading-5 text-[#262626]">
+              <AlertIcon />
+              Could not check your account. Try again.
+            </p>
+            <div className="flex justify-end gap-2">
+              <button type="button" onClick={onClose} className={secondary}>Cancel</button>
+              <button type="button" onClick={retry} className={primary}>Retry</button>
             </div>
           </div>
         )}
@@ -220,6 +241,7 @@ export function FeedbackPopup({ onClose, person }: { onClose: () => void; person
           </form>
         )}
       </div>
-    </dialog>
+    </dialog>,
+    document.body,
   );
 }
