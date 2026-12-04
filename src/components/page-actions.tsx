@@ -1,10 +1,10 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { SITE_URL } from '@/lib/site';
+import { FeedbackPopup } from '@/components/feedback-popup';
 
 // Page actions on every doc page (spec docs-skeleton §7.1, §8): Copy for LLM copies the
-// page's .md twin (the file "View as Markdown" opens); Share feedback opens affitor.com's feedback window.
+// page's .md twin (the file "View as Markdown" opens); Share feedback opens the feedback popup over the page.
 
 const ICON = { width: 14, height: 14, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const;
 
@@ -67,24 +67,17 @@ export function CopyForLLM({ href, className }: { href: string; className: strin
   );
 }
 
-/**
- * "Share feedback": opens affitor.com's feedback form in a small window over the page, the same form the dashboard uses, in
- * a page that loads no third-party scripts and isolates itself from its opener (Cross-Origin-Opener-Policy). The window opens
- * noopener, so no script on this page gets a handle on it; null is then the normal return. Phones open it as a tab.
- */
+/** "Share feedback": the feedback popup over the page (a popup, never a separate page or window). */
 export function ShareFeedback({ className }: { className: string }) {
-  function open() {
-    const href = `${SITE_URL}/feedback?${new URLSearchParams({ page: location.pathname, view: 'window' })}`;
-    const phone = typeof matchMedia === 'function' && matchMedia('(max-width: 639px)').matches;
-    const w = 480, h = 560;
-    const left = Math.max(0, Math.round(screenX + (outerWidth - w) / 2)), top = Math.max(0, Math.round(screenY + (outerHeight - h) / 2));
-    window.open(href, '_blank', `noopener,noreferrer${phone ? '' : `,popup=yes,width=${w},height=${h},left=${left},top=${top}`}`);
-  }
+  const [open, setOpen] = useState(false);
 
   return (
-    <button type="button" className={className} onClick={open}>
-      <MessageIcon />
-      Share feedback
-    </button>
+    <>
+      <button type="button" className={className} onClick={() => setOpen(true)} aria-haspopup="dialog">
+        <MessageIcon />
+        Share feedback
+      </button>
+      {open && <FeedbackPopup onClose={() => setOpen(false)} />}
+    </>
   );
 }
