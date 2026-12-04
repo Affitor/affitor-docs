@@ -55,8 +55,13 @@ export function FeedbackPopup({ onClose, person }: { onClose: () => void; person
 
   useEffect(() => {
     const dialog = ref.current;
+    // React removes the dialog before this cleanup runs, so the browser cannot hand focus back: do it here.
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     if (dialog && !dialog.open) dialog.showModal();
-    return () => dialog?.close();
+    return () => {
+      dialog?.close();
+      if (opener?.isConnected) opener.focus();
+    };
   }, []);
 
   useEffect(() => {
