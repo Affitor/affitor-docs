@@ -142,7 +142,8 @@ export function FeedbackPopup({ onClose, person }: { onClose: () => void; person
         <button type="button" onClick={onClose} disabled={sending} aria-label="Close" className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-[6px] text-[#6a7383] hover:bg-[#f1f3f5] hover:text-[#262626] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#155dfc]">
           <svg {...FACE} width={16} height={16}><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
-        <h2 id="feedback-title" className="m-0 text-base font-semibold leading-6 text-[#262626]">Send feedback</h2>
+        {/* Not an <h2>: the popup mounts inside the page article, where the docs heading styles (22 px) would win. */}
+        <div id="feedback-title" role="heading" aria-level={2} className="m-0 text-base font-semibold leading-6 tracking-normal text-[#262626]">Send feedback</div>
         <p className="mb-4 mt-1 text-[13px] leading-5 text-[#6a7383]">The team reads every message and may reply by email.</p>
 
         {state === 'loading' && <p role="status" className="py-6 text-[13px] text-[#6a7383]">Loading…</p>}
