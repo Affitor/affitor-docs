@@ -542,8 +542,7 @@ article blockquote a { border-bottom-color: var(--aff-border-strong); }
   gap: 4px;
   margin: 14px 0 0 -10px;
 }
-.aff-action,
-.aff-rail-action {
+.aff-action {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -558,18 +557,6 @@ article blockquote a { border-bottom-color: var(--aff-border-strong); }
 }
 .aff-action { padding: 0 10px; }
 .aff-action:hover { color: var(--color-fd-foreground); background: var(--color-fd-muted); }
-
-/* Right rail: page actions under "On this page" */
-.aff-rail-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 1px solid var(--color-fd-border);
-}
-.aff-rail-action { gap: 8px; font-weight: 400; }
-.aff-rail-action:hover { color: var(--color-fd-foreground); }
 
 /* Page footer: Share feedback · Last updated, then previous / next */
 .aff-page-foot {

@@ -109,20 +109,10 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
       footer={{ enabled: false }}
       // Below the rail breakpoint the actions sit under the title (mock P1), not in an "On this page" bar.
       tableOfContentPopover={{ enabled: false }}
-      tableOfContent={
-        useCase
-          ? { enabled: false }
-          : {
-              single: true,
-              // The right rail: On this page, then Share feedback. Copy for LLM appears once, under the title,
-              // where readers use it most.
-              footer: (
-                <div className="aff-rail-actions">
-                  <ShareFeedback className="aff-rail-action" />
-                </div>
-              ),
-            }
-      }
+      // The right rail is "On this page" only. Each page action appears once: Copy for LLM under the title,
+      // Share feedback in the page footer, the one place it shows on every page and at every width (the rail is
+      // hidden on narrow screens and on use case pages).
+      tableOfContent={useCase ? { enabled: false } : { single: true }}
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: article.jsonLd }} />
       <header className="aff-page-head">
