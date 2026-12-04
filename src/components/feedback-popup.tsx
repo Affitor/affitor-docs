@@ -34,9 +34,24 @@ function pagePath(): string | null {
   return /^\/(?!\/)[^?#%\\]*$/.test(path) ? path : null;
 }
 
-const btn = 'inline-flex h-9 items-center justify-center gap-2 rounded-[6px] px-3.5 text-[14px] font-medium leading-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#155dfc] focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60';
-const primary = `${btn} bg-[#155dfc] text-white hover:bg-[#1447e6]`;
-const secondary = `${btn} border border-[#d8dee4] bg-white text-[#262626] hover:bg-[#f6f8fa]`;
+// The dashboard's design-system classes, copied as they are (apps/web components/ui/settings/tokens.ts: dsPrimaryBtn,
+// dsSecondaryBtn, dsSelect) so this card measures the same as FeedbackDialog: buttons 32 tall at 600, select 40 tall.
+const focus = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-[#155dfc] focus-visible:ring-offset-1';
+const shadow = 'shadow-[0_1px_1px_rgba(0,0,0,0.04),0_1px_2px_rgba(0,0,0,0.03)]';
+const primary = `inline-flex items-center justify-center gap-2 px-3.5 h-8 bg-[#155dfc] hover:bg-[#1249d6] text-white rounded-[6px] text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${focus}`;
+const secondary = `inline-flex items-center justify-center h-8 px-3.5 bg-white border border-[#d8dee4] rounded-[6px] text-sm font-semibold text-[#262626] ${shadow} disabled:cursor-not-allowed disabled:opacity-60 ${focus}`;
+const select = `w-full h-10 pl-3 pr-9 text-sm text-[#3c4257] bg-white border border-[#d8dee4] rounded-md ${shadow} outline-none transition-colors appearance-none focus:border-[#155dfc] focus:ring-[3px] focus:ring-[#155dfc]/15`;
+
+const Spinner = () => (
+  <svg className="h-4 w-4 animate-spin motion-reduce:animate-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+  </svg>
+);
+const AlertIcon = () => (
+  <svg className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#6a7383]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10" /><path d="M12 8v4" /><path d="M12 16h.01" />
+  </svg>
+);
 
 type State = 'loading' | 'signed-out' | 'form' | 'sent';
 
@@ -130,7 +145,7 @@ export function FeedbackPopup({ onClose, person }: { onClose: () => void; person
         <h2 id="feedback-title" className="m-0 text-base font-semibold leading-6 text-[#262626]">Send feedback</h2>
         <p className="mb-4 mt-1 text-[13px] leading-5 text-[#6a7383]">The team reads every message and may reply by email.</p>
 
-        {state === 'loading' && <p role="status" className="py-6 text-[13px] text-[#6a7383]">Loading your account...</p>}
+        {state === 'loading' && <p role="status" className="py-6 text-[13px] text-[#6a7383]">Loading…</p>}
 
         {state === 'signed-out' && (
           <div className="flex flex-col gap-4">
@@ -146,10 +161,15 @@ export function FeedbackPopup({ onClose, person }: { onClose: () => void; person
 
         {state === 'form' && (
           <form onSubmit={send} className="flex flex-col gap-3">
-            <select aria-label="Topic" value={topic} onChange={(e) => setTopic(e.target.value)} required className="h-9 w-full rounded-[6px] border border-[#d8dee4] bg-white px-3 text-[14px] text-[#262626] outline-none focus:border-[#155dfc] focus:ring-[3px] focus:ring-[#155dfc]/15">
-              <option value="" disabled>Pick a topic</option>
-              {TOPICS.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
-            </select>
+            <div className="relative">
+              <select aria-label="Topic" value={topic} onChange={(e) => setTopic(e.target.value)} required className={select}>
+                <option value="" disabled>Pick a topic</option>
+                {TOPICS.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
+              </select>
+              <svg className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9aa1ad]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </div>
             <textarea
               aria-label="Your feedback"
               value={message}
@@ -183,10 +203,18 @@ export function FeedbackPopup({ onClose, person }: { onClose: () => void; person
               {message.length > 0 && <span className="text-xs tabular-nums text-[#6a7383]" aria-hidden="true">{message.length}/{MAX}</span>}
             </div>
             {/* Neutral, never red (AFFITOR-DESIGN §1.4). */}
-            {error && <p role="alert" className="m-0 text-[13px] text-[#262626]">{error}</p>}
+            {error && (
+              <p role="alert" className="m-0 inline-flex items-start gap-1.5 text-[13px] text-[#262626]">
+                <AlertIcon />
+                {error}
+              </p>
+            )}
             <div className="mt-2 flex justify-end gap-2">
               <button type="button" onClick={onClose} disabled={sending} className={secondary}>Cancel</button>
-              <button type="submit" disabled={!ready} className={primary}>Send</button>
+              <button type="submit" disabled={!ready} className={primary}>
+                {sending && <Spinner />}
+                Send
+              </button>
             </div>
           </form>
         )}
