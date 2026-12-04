@@ -35,7 +35,7 @@ curl -X POST https://api.affitor.com/api/v1/track/sale \
   -d '{ "additional_data": { "test_mode": true } }'
 ```
 
-A `200` with `test_mode: true` in `data` means the key works. The call is not a no-op: it stores a sale event flagged as a test, writes a tracking log entry, and can move your integration checklist. It creates no commission and no platform fee. A real sale needs a `transaction_id` and a customer that already carries attribution — see [Track a sale](/docs/api-reference/track-sale).
+A `200` with `test_mode: true` in `data` means the key works. The call is not a no-op: it stores a sale event flagged as a test, writes a tracking log entry, and can move your integration checklist. It creates no commission and no Affitor charge. A real sale needs a `transaction_id` and a customer that already carries attribution — see [Track a sale](/docs/api-reference/track-sale).
 
 :::note
 
@@ -128,11 +128,11 @@ If you only want an AI coding agent to install tracking for you, you do not need
 
 ## Verify it worked
 
-Send a test-mode call with the key in hand: it goes through the same authentication as a real sale, then stops before any commission or platform fee is created. Every cause of a `401`, and its fix, is listed in the [error reference](/docs/api-reference/errors).
+Send a test-mode call with the key in hand: it goes through the same authentication as a real sale, then stops before any commission or Affitor charge is created. Every cause of a `401`, and its fix, is listed in the [error reference](/docs/api-reference/errors).
 
 <VerifySuccess
   network={[
-    "POST /api/v1/track/sale with additional_data.test_mode set to true returns 200 and test_mode: true in data — the key authenticates. The event is stored flagged as a test, and no commission or platform fee is created",
+    "POST /api/v1/track/sale with additional_data.test_mode set to true returns 200 and test_mode: true in data — the key authenticates. The event is stored flagged as a test, and no commission or Affitor charge is created",
     "After rotating, the same test-mode request with the old key returns 401: rotation is complete",
     "Read the status before the body: a 200 with no warnings array means this key is not flagged for mandatory rotation. A flagged key that is past its deadline returns 401 and carries no warnings array either, so warnings alone never proves a key is unflagged",
   ]}

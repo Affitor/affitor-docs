@@ -212,7 +212,7 @@ At least one of `customerExternalId` or `clickId` is required, and `amount` must
 | `amount` | `number` | **Yes** | Sale amount as an integer in the currency's [minor unit](/docs/api-reference/track-sale#minor-units-and-conversion): cents for USD (`4999` = $49.99), whole units for JPY or VND. |
 | `taxCents` | `number` | No | The tax included in `amount`, same unit. Commissions are calculated on `amount - taxCents`. Requires `@affitor/sdk` 2.1.2 or later. |
 | `invoiceId` | `string` | **Yes** | Unique invoice or transaction id, used as an idempotency key to deduplicate retries. |
-| `currency` | `string` | No | A [supported ISO 4217 code](/docs/api-reference/track-sale#request-fields); another code returns `422`. Defaults to `USD`. Commissions and platform fees are calculated on the pre-tax amount [converted to USD](/docs/api-reference/track-sale#minor-units-and-conversion), and invoices are issued in USD. |
+| `currency` | `string` | No | A [supported ISO 4217 code](/docs/api-reference/track-sale#request-fields); another code returns `422`. Defaults to `USD`. Commissions and Affitor charges are calculated on the pre-tax amount [converted to USD](/docs/api-reference/track-sale#minor-units-and-conversion), and invoices are issued in USD. |
 | `saleType` | `'payment' \| 'subscription'` | No | Categorize the sale type. |
 | `isRecurring` | `boolean` | No | `true` for recurring subscription charges. |
 | `subscriptionId` | `string` | No | External subscription id from your payment provider. |

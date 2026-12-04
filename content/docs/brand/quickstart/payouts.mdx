@@ -29,11 +29,11 @@ When a commission clears its hold period, it is credited to the partner's balanc
   H -->|unlocks the withdrawal| E
 `} />
 
-Partners can withdraw a commission only after you pay the invoice that covers it. An approved commission is added to the partner's balance right away, but it shows as **Awaiting brand payment** until that invoice is marked paid. Your weekly invoice covers the approved commissions plus the platform fee. Commissions approved before October 9, 2026, 00:00 Pacific time (07:00 UTC) became withdrawable on approval. See [Overdue invoices & program pause policy](/docs/brand/billing/overdue-policy).
+Partners can withdraw a commission only after you pay the invoice that covers it. An approved commission is added to the partner's balance right away, but it shows as **Awaiting brand payment** until that invoice is marked paid. Your weekly invoice covers the approved commissions plus the Affitor charge. Commissions approved before October 9, 2026, 00:00 Pacific time (07:00 UTC) became withdrawable on approval. See [Overdue invoices & program pause policy](/docs/brand/billing/overdue-policy).
 
-![Billing — platform fee, outstanding balance, and your next invoice date](/docs/brand/billing.png)
+![Billing: performance-based pricing, outstanding balance, and your next invoice date](/docs/brand/billing.png)
 
-The platform fee follows the same principle: **$0 until your program earns its first $10,000 through affiliates, then 3.5% of affiliate-driven revenue.** You can see the fee accruing live on the Billing page.
+Performance-based pricing follows the same principle: **$0 until your program earns its first $10,000 through partners, then 3.5% of partner-driven revenue.** You can see it accruing live on the Billing page.
 
 <Flow>
   <FlowStep>Sale attributed</FlowStep>
@@ -91,13 +91,13 @@ Before a first withdrawal, each partner adds a legal name, a payout method and a
 ## Verify it worked
 
 <VerifySuccess
-  dashboard={["Server API test sales (test_mode or livemode false) create no commission. A one-time Stripe test-mode purchase and the synthetic verification chain (see Testing your integration) create a commission labeled Test under Commissions; it is never approved on its own, invoiced or paid out. A live sale's commission starts in Pending and moves to Approved when its hold period ends", "Billing shows the platform-fee card ($0 until the program's first $10,000 through affiliates) and the Next invoice date"]}
+  dashboard={["Server API test sales (test_mode or livemode false) create no commission. A one-time Stripe test-mode purchase and the synthetic verification chain (see Testing your integration) create a commission labeled Test under Commissions; it is never approved on its own, invoiced or paid out. A live sale's commission starts in Pending and moves to Approved when its hold period ends", "Billing shows the Performance-based pricing card ($0 until the program's first $10,000 through partners) and the Next invoice date"]}
   ifNotWorking={["Commissions stuck in Pending usually mean the hold period has not elapsed — the per-program default is in your program settings"]}
 />
 
 ## Refunds
 
-A refund before the commission is approved removes it before it reaches the partner. After approval, the amount is taken back from the partner's balance. If the commission was already collected, the partner's balance can go negative and you get a notification: reconciling with the partner is a manual step. Platform fees already billed are not refunded. See [Commission approval & cash flow](/docs/brand/quickstart/commission-approval-cash-flow#refund-handling).
+A refund before the commission is approved removes it before it reaches the partner. After approval, the amount is taken back from the partner's balance. If the commission was already collected, the partner's balance can go negative and you get a notification: reconciling with the partner is a manual step. Amounts Affitor already billed are not refunded. See [Commission approval & cash flow](/docs/brand/quickstart/commission-approval-cash-flow#refund-handling).
 
 ---
 
