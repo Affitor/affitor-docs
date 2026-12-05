@@ -15,15 +15,20 @@ import type { MeAnswer } from './me';
 export type Probe = () => Promise<MeAnswer>;
 
 const CSRF_COOKIE = /(?:^|;\s*)csrf_token=/;
-let pending: Promise<boolean> | null = null;
+let shared: { view: string; answer: Promise<boolean> } | null = null;
 
-export function checkSession(cookie: string, probe: Probe): Promise<boolean> {
+/**
+ * `view` is the page the caller renders (its pathname): callers on the same page share one read,
+ * and a client-side navigation to another page reads again, so a transient failure or a sign-out
+ * in another tab is not carried from page to page (p640 r1 N1).
+ */
+export function checkSession(cookie: string, probe: Probe, view: string): Promise<boolean> {
   if (!CSRF_COOKIE.test(cookie)) return Promise.resolve(false);
-  pending ??= probe().then((answer) => answer.kind === 'person', () => false);
-  return pending;
+  if (shared?.view !== view) shared = { view, answer: probe().then((answer) => answer.kind === 'person', () => false) };
+  return shared.answer;
 }
 
 /** Tests only: forget the shared answer. */
 export function resetSessionCheck(): void {
-  pending = null;
+  shared = null;
 }

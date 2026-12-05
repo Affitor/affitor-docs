@@ -39,7 +39,7 @@ export function useSignedIn(): boolean {
   const [signedIn, setSignedIn] = useState(false);
   useEffect(() => {
     let live = true;
-    checkSession(document.cookie, () => probeMe()).then((ok) => {
+    checkSession(document.cookie, () => probeMe(), window.location.pathname).then((ok) => {
       if (live && ok) setSignedIn(true);
     });
     return () => {

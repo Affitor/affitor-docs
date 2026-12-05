@@ -19,7 +19,7 @@ function answer(status: number, body: string) {
 beforeEach(() => { resetSessionCheck(); calls = []; });
 afterEach(() => { globalThis.fetch = realFetch; });
 
-const signedIn = () => checkSession(LEFTOVER, () => probeMe());
+const signedIn = (view = '/blog') => checkSession(LEFTOVER, () => probeMe(), view);
 
 test('expired or rejected session: the session read answers 200 null (seen on prod 05/12), signed out', async () => {
   answer(200, 'null');
@@ -47,7 +47,7 @@ test('a verified session is signed in', async () => {
 
 test('no csrf_token: signed out with no request', async () => {
   answer(200, '{"id":7}');
-  assert.equal(await checkSession('theme=light; xcsrf_token=1', () => probeMe()), false);
+  assert.equal(await checkSession('theme=light; xcsrf_token=1', () => probeMe(), '/blog'), false);
   assert.equal(calls.length, 0);
 });
 
@@ -60,5 +60,16 @@ test('one request per page view however many headers and links ask', async () =>
 
 test('a probe that rejects (probeMe rejects only on abort) is signed out, not an unhandled error', async () => {
   const abort = Object.assign(new Error('aborted'), { name: 'AbortError' });
-  assert.equal(await checkSession(LEFTOVER, () => Promise.reject(abort)), false);
+  assert.equal(await checkSession(LEFTOVER, () => Promise.reject(abort), '/blog'), false);
+});
+
+test('a client-side navigation reads again: a transient failure or a sign-out is not carried to the next page', async () => {
+  answer(500, 'oops');
+  assert.equal(await signedIn('/blog'), false);
+  answer(200, '{"id":7}');
+  assert.equal(await signedIn('/blog'), false);              // same page view: the one shared answer
+  assert.equal(await signedIn('/changelog'), true);          // next page: a fresh read
+  answer(200, 'null');                                       // signed out in another tab
+  assert.equal(await signedIn('/docs'), false);
+  assert.equal(calls.length, 3);
 });
