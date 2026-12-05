@@ -4,7 +4,7 @@ date: 2026-12-03
 type: feature
 audience: [brands]
 surfaces: [dashboard]
-description: Owners and Admins can remove a partner from a program with a private reason, find them on a new Removed tab, and restore them in one click.
+description: Owners and Admins can remove a partner from a program with an optional private reason, find them on a new Removed tab, and restore them in one click.
 context:
   facts:
     - "The page is https://affitor.com/brand/partners, in the brand side of the Affitor dashboard. You sign in to open it."
@@ -14,7 +14,7 @@ context:
     - "The dialog has an optional field, Reason (only your team sees it), up to 500 characters. The partner never sees the reason."
     - "Partners has five tabs: Active, Applied, Rejected, Removed and All. A removed partner keeps their group and numbers, and the Date column on Removed shows the day they were removed."
     - "Restore partner is one click, with no confirmation, from the Removed tab's row menu, the removed partner's panel, or the line in Chat. The partner comes back with the same group, links and totals."
-    - "Chat stays open with a removed partner. The brand sees '<partner name> is removed.' above the message box, with Restore partner for Owners and Admins."
+    - "Chat stays open with a removed partner. The brand sees '<partner name> is removed.' above the message box, with Restore partner for Owners and Admins when that program is selected."
     - "A removed partner sees 'You joined <day> · Removed <day>' on the program page, a Removed label on their Programs list, and links they can no longer copy."
   ui: ["Partners", "Active", "Applied", "Rejected", "Removed", "All", "Remove partner", "Reason (only your team sees it)", "Optional", "Cancel", "Restore partner", "No removed partners", "is removed.", "You were removed from", "Removed"]
   avoid:
@@ -57,7 +57,7 @@ Choose **Restore partner** from the row menu on **Removed** or in the partner's 
 
 ## Chat stays open
 
-Above the message box you see **<name> is removed.**, with **Restore partner** for Owners and Admins.
+Above the message box you see the partner's name with **is removed.**, and Owners and Admins see **Restore partner** next to it.
 
 <Media src="/docs/changelog/remove-partner/chat-removed.png" alt="A brand's Chat thread with a removed demo partner and the Restore partner link" />
 
