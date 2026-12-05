@@ -1,7 +1,0 @@
-{
-  "what": "Demo partner photos in partners-*.png: AI-generated portraits of fictional people (Linh Tran, Marco Diaz, Priya Shah, Sam Okafor, Elena Park, Noah Reyes, Ava Brooks, Omar Haddad, Grace Liu, Tom Becker). None is a real person; names, emails (*.example) and numbers are demo data.",
-  "made": "2026-12-04, with Magic Patterns image generation on Affitor's own account; cropped to 256x256 JPEG.",
-  "prompt": "Photorealistic head-and-shoulders portrait of a fictional <origin> <man/woman> in <age>, <hair, clothes>, soft light, plain light background, square crop, professional profile photo, no text",
-  "license": "Magic Patterns Terms of Service (https://www.magicpatterns.com/docs/documentation/legal/terms), section Ownership: generated content is the property of the user who created it.",
-  "use": "Demo fixtures and product media only (changelog, docs). Never presented as a real partner."
-}
