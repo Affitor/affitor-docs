@@ -38,7 +38,7 @@ The rest of the Settings menu:
 | Group | Item | What it is |
 |---------|------|------------|
 | **Team** | **Members** | Who can work on the program, and their [team roles](/docs/brand/team-roles) |
-| **Billing** | **Billing** | Platform-fee invoices |
+| **Billing** | **Billing** | Invoices: commissions plus the Affitor charge |
 | **Developers** | **API keys** | The program's secret keys for server-side tracking calls |
 | **Developers** | **AI agents** | Connect Claude, Cursor and other AI tools to Affitor over [MCP](/docs/api-reference/mcp) with **Connect an AI tool**. Access is read-only, and the **Connections** list shows each connected tool |
 
@@ -98,7 +98,7 @@ Rotating never overlaps the two keys. **Rotate key** stops the old key at once, 
 
 ## Verify it worked
 
-Send a test-mode sale with the new key. It authenticates exactly like a real sale but creates no commission and no platform fee.
+Send a test-mode sale with the new key. It authenticates exactly like a real sale but creates no commission and no Affitor charge.
 
 Request — `POST /api/v1/track/sale`:
 

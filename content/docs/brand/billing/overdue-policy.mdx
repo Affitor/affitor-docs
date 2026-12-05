@@ -50,7 +50,7 @@ Pause is triggered automatically the first time a commission invoice passes its 
 ### What does not change while paused
 
 - **Existing tracking links** continue to resolve. Affitor never breaks partner URLs while you resolve billing.
-- **Click, lead, and sale events** continue to be recorded. Sales attributed while paused still create commissions and platform fees exactly as when the program is active, and they appear on your next invoice. Pausing does not stop charges from accruing.
+- **Click, lead, and sale events** continue to be recorded. Sales attributed while paused still create commissions and Affitor charges exactly as when the program is active, and they appear on your next invoice. Pausing does not stop charges from accruing.
 - **Partner data** — referrals, audience, and historic commissions are preserved in full.
 - **Stripe Connect and customer-facing checkout** continue to work. Pause is a billing state, not a checkout state.
 
@@ -95,7 +95,7 @@ Affitor bills through Wise wire transfers. Each invoice page shows the destinati
 |-------|------------------|
 | Destination account | Invoice page in the advertiser dashboard |
 | Reference | Invoice number, e.g. `INV-2026-06-0042` |
-| Amount | Total due: the approved commissions on the invoice plus the platform fee |
+| Amount | Total due: the approved commissions on the invoice plus the Affitor charge |
 | Due date | 7 days after invoice issued |
 
 > Card payment through Stripe Checkout is off by default and is not available on every account. If your invoice page shows a pay-by-card option, you can use it for pending or overdue invoices as an alternative to wire transfer, and the invoice is marked paid when the checkout completes. Otherwise, pay by wire.

@@ -104,7 +104,7 @@ Every tool is read-only, and the server declares it so on each tool: `readOnlyHi
 | `list_applications` | Partner applications, newest first, with the applicant's own messages. | `status` (`approved`, `pending`, `rejected`), `limit`, `cursor` |
 | `list_commissions` | Commissions, newest sale first, with what each still counts for after refunds. | `status`, `from`, `to`, `partner_program_id`, `limit`, `cursor` |
 | `get_commission_summary` | Count and amount of commissions per status in the window, plus earned and pending. | `from`, `to` |
-| `get_billing` | Affitor billing per program, up to 25 programs per page: what is due, this week's accrual, the platform fee and invoices, 20 per page. | `status` (`all`, `open`, `overdue`, `paid`, `void`), `page`, `program_id`, `programs_cursor` |
+| `get_billing` | Affitor billing per program, up to 25 programs per page: what is due, this week's accrual, the Affitor charge and invoices, 20 per page. | `status` (`all`, `open`, `overdue`, `paid`, `void`), `page`, `program_id`, `programs_cursor` |
 
 ### Partner tools
 

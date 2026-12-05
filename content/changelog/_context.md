@@ -12,7 +12,7 @@ Use only what is in this file and in the entry you are working from (its page, i
 - Screens: use the real screenshots, raw crops and loops listed in the entry (demo data). Do not redraw or invent product screens. To show a screen the entry does not have, re-record it from the entry's `.steps.json` or ask for a capture.
 
 ## Facts that hold everywhere
-- Pricing: free until a program earns its first $10,000 in affiliate revenue, then 3.5% of affiliate-driven revenue. No subscription.
+- Pricing: performance-based pricing, 3.5% of partner-driven revenue. Free until a program earns its first $10,000 in partner-driven revenue. No subscription. Never call it a fee or a bare "revenue share".
 - Refer a brand link (Affitor's own referral program): affitor.com/r/<username>. The username is chosen in Account › Profile.
 - A partner's link for a brand's program goes to the brand's own site: `<brand site>/r/<code>` when the brand set that up, otherwise `<page>?aff=<code>`. It is not an affitor.com link.
 - Partner payouts: Wise or bank transfer.

@@ -289,7 +289,7 @@ For new implementations, use only:
 
 ## Test Mode for Server-side tracking
 
-Send a test sale event without creating a real commission or platform fee.
+Send a test sale event without creating a real commission or Affitor charge.
 
 ```bash
 curl -X POST https://api.affitor.com/api/v1/track/sale \
@@ -307,7 +307,7 @@ curl -X POST https://api.affitor.com/api/v1/track/sale \
 
 - still requires the Bearer token
 - creates a test sale event with `is_test: true`
-- does **not** create commissions, platform fees, or production metrics
+- does **not** create commissions, Affitor charges, or production metrics
 - does not require an existing customer record
 
 ---
