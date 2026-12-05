@@ -6,13 +6,15 @@ audience:
 - brands
 surfaces:
 - dashboard
-description: Business settings has Categories, Contact email and Base price, Applications opens each applicant as a profile, and AI agents has a new layout.
+description: Business settings has Categories, Contact email and Base price, Applications opens each applicant as a profile, and AI agents and API keys have a new layout.
 context:
   avoid:
   - "Saying the contact email is public: it is not shown on the public program page."
   - "Saying commission or terms can be changed on Business: the Terms and status card is read-only and links to Commission and Status."
   - "Saying Approve or Decline work differently: they do the same as before."
   - "Saying AI agents gained new clients or permissions: only the layout and the Change access name changed."
+  - "Saying API keys gained new permissions or actions: the key types and the ··· actions are the same."
+  - "Saying partners lost commissions in a known incident: the fix closes a rare timing gap; no case is claimed."
 ---
 
 ### New
@@ -29,7 +31,14 @@ context:
 - In [Partners](https://affitor.com/brand/partners) › Applications, an applicant opens as a profile, with **Approve** and **Decline** at the top and their message below.
 - Its Applied and Rejected tables now show Partner, Status and Applied.
 - [AI agents](https://affitor.com/brand/settings/ai-agents) has a new layout. Connections shows a count and the first 6 rows, then **Show all**. **Manage permissions** in a row's ··· menu is now **Change access**.
+- [API keys](https://affitor.com/brand/settings/api-keys) has a new layout. The Permission column is now **Access**, and each key's created date is in ··· › **View details**.
 
 <Media src="/docs/changelog/improvements-2026-12-06/applications.png" alt="A demo applicant's profile in Applications: Approve and Decline, Clicks, Sign ups and Revenue, then Applied, Group, Status, Message and Rates" />
 
 <Media src="/docs/changelog/improvements-2026-12-06/ai-agents.png" alt="A demo brand's AI agents page: Affitor MCP, the Server URL, and 6 of 8 connections with Show all 8" />
+
+<Media src="/docs/changelog/improvements-2026-12-06/api-keys.png" alt="A demo brand's API keys page: four masked keys with Access pills and Last used, one key disabled" />
+
+### Fixed
+
+- Deleting a partner group moves all its partners to your Default group, including anyone who joins while it is being deleted, so no partner is left without commission terms.
