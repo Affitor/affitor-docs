@@ -6,7 +6,7 @@ audience:
 - brands
 surfaces:
 - dashboard
-description: Business settings has Categories, Contact email and Base price, each applicant opens as a profile, and AI agents and API keys have a new layout.
+description: Business settings has Categories, Contact email and Base price, applicants open as a profile, partner Revenue drops on refunds, and Whack-a-Startup is live.
 context:
   avoid:
   - "Saying the contact email is public: it is not shown on the public program page."
@@ -16,6 +16,8 @@ context:
   - "Saying AI agents gained new clients or permissions: only the layout and the Change access name changed."
   - "Saying API keys gained new permissions or actions: the key types and the ··· actions are the same."
   - "Saying partners lost commissions in a known incident: the fix closes a rare timing gap; no case is claimed."
+  - "Saying past refunds are already taken out of partner Revenue: existing totals keep their value until a recompute."
+  - "Giving a number of cards per Whack-a-Startup story, or saying the game uses Affitor program data: the stories come from public sources."
 ---
 
 ### New
@@ -26,6 +28,8 @@ context:
 <Media src="/docs/changelog/improvements-2026-12-06/business-profile.png" alt="The Categories card in a demo brand's Business settings, with Productivity and Design picked, 2 of 5" />
 
 <Media src="/docs/changelog/improvements-2026-12-06/business-program.png" alt="Contact email, Base price, Program ID and the read-only Terms and status card in a demo brand's Business settings" />
+
+- [Whack-a-Startup](https://affitor.com/whack-a-startup) is a new game: whack a startup's logo to see how it grew, every number linked to its source. Type your website to make your own card.
 
 ### Improved
 
@@ -46,3 +50,5 @@ context:
 - Deleting a partner group moves all its partners to your Default group, including anyone who joins while it is being deleted, so no partner is left without commission terms.
 - An old **Payments** link in Program settings now opens Tracking at the **Count sales** card, not at the top of the page.
 - In ⌘K search, **Count sales** and **Integrations** now open Tracking at the **Count sales** card. Before, they opened Business.
+- Partner **Revenue** in Partners now goes down when a sale is refunded, voided or disputed. Before, it only went up.
+- In [Partners](https://affitor.com/brand/partners), typing a search you used before now opens page 1, not the page you had reached.
