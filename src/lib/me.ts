@@ -69,6 +69,8 @@ export type MeAnswer = { kind: 'person'; me: NonNullable<Me> } | { kind: 'anonym
 const isAbort = (e: unknown) => (e as Error)?.name === 'AbortError';
 
 export async function probeMe(signal?: AbortSignal): Promise<MeAnswer> {
+  // Standalone documentation previews have no dashboard session endpoint.
+  if (typeof location !== 'undefined' && location.hostname.endsWith('.vercel.app')) return { kind: 'anonymous' };
   let r: Response;
   let body: unknown;
   try {

@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { SITE_URL } from '@/lib/site';
 import { NavIconSvg } from '@/components/blog/nav-icons';
-import { FeedbackPopup } from '@/components/feedback-popup';
+import { lazy } from 'react';
+const FeedbackPopup = lazy(() => import('@/components/feedback-popup').then(m => ({ default: m.FeedbackPopup })));
 import { fetchMe, isPartner, sideOf, type Me, type Side } from '@/lib/me';
 
 type IconName = Parameters<typeof NavIconSvg>[0]['name'];
@@ -14,7 +15,7 @@ type IconName = Parameters<typeof NavIconSvg>[0]['name'];
  *   brand:   Dashboard · Switch to partner (or Become a partner) · Refer a brand · Docs · Feedback · Log out
  *   partner: Dashboard · Switch to brand (or Create a program) · Docs · Feedback · Log out
  * The pages share the affitor.com origin with the dashboard, so the person is read from the same
- * `GET /api/users/me?optional=1` probe the dashboard uses, and the side from the same session context.
+ * optional account probe the dashboard uses, and the side from the same session context.
  * `ph-no-capture` on the container: PostHog autocapture never records a click inside it (name, email).
  */
 
@@ -59,7 +60,7 @@ function useMe(): Me | undefined {
 
 type Row = { label: string; href: string; icon: IconName; hint?: string };
 
-export function AccountMenu() {
+export function AccountMenu({ guest }: { guest?: ReactNode } = {}) {
   const me = useMe();
   const [open, setOpen] = useState(false);
   const [feedback, setFeedback] = useState(false);
@@ -78,7 +79,7 @@ export function AccountMenu() {
     return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey); };
   }, [open, close]);
 
-  if (me === null) return null;
+  if (me === null) return guest ?? null;
   const email = me?.email?.trim() ?? '';
   const name = me ? displayName(me, email) : '';
   const seed = email || name;

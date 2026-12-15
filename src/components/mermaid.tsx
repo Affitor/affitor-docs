@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import mermaid from 'mermaid';
 import { campusVars, mermaidConfig } from '@/lib/diagram-theme';
 
 export function Mermaid({ chart }: { chart: string }) {
@@ -9,9 +8,10 @@ export function Mermaid({ chart }: { chart: string }) {
 
   useEffect(() => {
     const render = async () => {
-      mermaid.initialize(mermaidConfig);
       const id = `mermaid-${Math.random().toString(36).slice(2, 9)}`;
       try {
+        const { default: mermaid } = await import('mermaid');
+        mermaid.initialize(mermaidConfig);
         const { svg: rendered } = await mermaid.render(id, chart);
         setSvg(rendered);
       } catch {

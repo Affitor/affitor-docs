@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { Children, useState } from 'react';
 import type { ReactNode } from 'react';
 
 /**
@@ -33,13 +33,33 @@ export function CodeGroup({
   items?: CodeGroupItem[];
   children?: ReactNode;
 }) {
+  if (!items?.length && children) return <RequestExamples>{children}</RequestExamples>;
+  return <InlineExamples items={items ?? []} />;
+}
+
+function RequestExamples({ children }: { children: ReactNode }) {
+  const [active, select] = useState(0);
+  const panels = Children.toArray(children).filter(child => typeof child !== 'string');
+  const labels = ['cURL', 'Node', 'Python'];
+  return (
+    <div className="ad-examples">
+      <div role="group" aria-label="Request language">
+        {panels.map((_, i) => (
+          <button type="button" key={i} aria-pressed={active === i} onClick={() => select(i)}>{labels[i]}</button>
+        ))}
+      </div>
+      {panels.map((panel, i) => <div key={i} hidden={active !== i}>{panel}</div>)}
+    </div>
+  );
+}
+
+function InlineExamples({ items }: { items: CodeGroupItem[] }) {
   const tabs = items ?? [];
   const [active, setActive] = useState(0);
   const [copied, setCopied] = useState(false);
 
   if (tabs.length === 0) {
-    // Fallback: just render children if no items provided
-    return <div className="docs-code-group">{children}</div>;
+    return null;
   }
 
   const handleCopy = () => {
