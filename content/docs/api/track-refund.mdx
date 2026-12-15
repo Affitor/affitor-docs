@@ -5,9 +5,11 @@ kind: reference
 last_updated: "2026-12-15"
 ---
 
-Report a refund or chargeback against the original sale’s `transaction_id`. Affitor adjusts the related partner commission. Issue the refund to your customer through your payment provider.
+Report a refund or chargeback against the original sale’s `transaction_id`. The adjustment depends on the payment date and commission status. Issue the refund to your customer through your payment provider.
 
 **POST** `https://api.affitor.com/api/v1/track/refund`
+
+Check the [90-day window](/docs/brand/commissions#refund-handling) from the original payment to the customer’s refund or chargeback. For an event after that window, [request manual review](/docs/help/contact) before making a live call. Include the transaction ID and both dates.
 
 > **A live key can change a real commission.** The refund endpoint ignores `test_mode` and `livemode`. Only an active legacy test key can check authentication without processing a refund. If a Stripe webhook already reports the refund, skip this API call.
 
@@ -77,7 +79,7 @@ Affitor replies before checking the fields or looking up the sale. This response
 
 For a real refund, use the same endpoint with a live program key for the original sale. Both **Tracking only** and **Full access** keys can report refunds.
 
-Suppose you refunded $30 on a $100 order. Send the amount of this refund, including any refunded tax.
+Suppose you refunded $30 on a $100 order. Send the amount refunded for the items, including the tax refunded on them. Exclude any shipping and shipping tax you left out of the original sale.
 
 Set `AFFITOR_API_KEY` to the live key on your server. Replace the order and refund IDs with your own. The Node.js example uses `fetch` because `trackRefund` in `@affitor/sdk@2.1.5` omits `refund_id`.
 

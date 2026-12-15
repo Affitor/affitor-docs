@@ -15,7 +15,14 @@ Affitor tracks cumulative partner-driven revenue in USD for each program. The al
 
 Test sales do not count. A sale awaiting currency conversion or held for a self-referral or a pricing check adds $0 to the total and has no 3.5% charge. A sale with no commission because a one-time reward was already earned or a recurring term ended still counts toward $10,000 but carries no 3.5% charge at that point.
 
-Under the [Terms of Service](https://affitor.com/terms#payments), the revenue basis excludes sales tax, VAT and shipping. Affitor subtracts the tax that Stripe or your API call reports. It doesn't detect shipping. If the Stripe payment includes shipping, the current calculation includes it. For API sales, remove shipping before sending the amount. If your invoice includes shipping, [contact support](/docs/help/contact). This tax calculation applies to sales recorded from November 5, 2026 at 16:00 UTC. Earlier sales used the previous calculation. Payment processing costs do not reduce the revenue basis. Affitor and your partner both use the eligible sale amount for percentage calculations.
+Under the [Terms of Service](https://affitor.com/terms), both Affitor’s 3.5% and percentage commissions use the item price after discounts, excluding sales tax, VAT and shipping. Payment processing costs do not reduce that amount.
+
+For example, if a customer pays $100 for products and $10 for shipping, the eligible amount is **$100**. A 30% commission is $30. On a sale that qualifies for the 3.5% charge, Affitor’s share is $3.50.
+
+- **Stripe.** Compare the eligible amount with the order breakdown. If shipping was included in the calculation, [contact support](/docs/help/contact) with the transaction ID. Do not submit the sale again.
+- **Your server.** [Report the item total](/docs/api/track-sale) including item tax. Leave out shipping and any tax on shipping. Report item tax separately so Affitor can subtract it once.
+
+Affitor uses the tax reported by Stripe or your server for sales recorded from November 5, 2026 at 16:00 UTC. Earlier sales used the previous calculation.
 
 <span id="what-happens-on-the-sale-that-crosses-the-threshold" />
 
@@ -38,9 +45,11 @@ A recorded refund can lower the program's total by up to what that sale added. [
 
 ## See it on your invoice [#see-it-on-your-invoice]
 
+For programs billed by invoice, follow these steps.
+
 1. Open **Settings → Billing** and find **Performance-based pricing** to see the program's progress toward $10,000.
 2. Open the weekly invoice. Compare the **Commission** and **Affitor** amounts. While a program is under $10,000, the **Affitor** amount is $0 even when partner commissions are due.
-3. Pay the amount due. On invoiced programs, you pay Affitor for the included partner commissions and Affitor's 3.5%. Customers keep paying your business through your own checkout.
+3. Pay the amount due for partner commissions and any applicable 3.5% charge. Customers keep paying your business through your own checkout.
 
 [See when an invoice is issued and partners can withdraw](/docs/brand/payouts)
 

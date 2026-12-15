@@ -43,7 +43,7 @@ For a live [sale request](/docs/api/track-sale), use your live program key and r
 }
 ```
 
-Use the total after discounts, including tax, in the currency’s minor units. Supply the tax separately in those units. If your program has product rules, pass the product ID those rules match.
+Send the discounted item total including item tax in the currency’s minor units. Report item tax separately in the same units. Exclude shipping and its tax from both fields. If your program has product rules, pass the product ID those rules match.
 
 ## 4. Reconcile the outcome [#4-reconcile-the-outcome]
 
@@ -57,6 +57,8 @@ Use the total after discounts, including tax, in the currency’s minor units. S
 | Timeout, 429 or 5xx | Retry with the same transaction ID. Follow `Retry-After` when provided. |
 
 ## 5. Handle refunds [#5-handle-refunds]
+
+Check the [90-day window](/docs/brand/commissions#refund-handling) first. Request manual review for later events.
 
 [Report a refund](/docs/api/track-refund) against the original transaction ID. Give each refund its own `refund_id` and send only the amount of that refund. Omit the amount only to refund the full remaining balance.
 

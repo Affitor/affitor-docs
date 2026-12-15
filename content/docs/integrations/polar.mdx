@@ -28,7 +28,7 @@ For a Checkout Link that uses `reference_id`, put the click ID there and check t
 
 Create a separate sandbox webhook endpoint in your Polar organization. Subscribe to `order.paid`. Verify incoming deliveries with that endpoint’s signing secret before processing the order. Skip unpaid and zero-value orders.
 
-This example accepts the raw JSON from a verified sandbox delivery. The raw fields use snake case. If your Polar SDK parses them into camel case, use its corresponding properties, such as `totalAmount` and `taxAmount`.
+This example uses a sandbox order without shipping. It accepts the raw JSON from a verified delivery. The raw fields use snake case. If your Polar SDK parses them into camel case, use its corresponding properties, such as `totalAmount` and `taxAmount`.
 
 ```js
 async function testPolarSale(event) {
@@ -69,7 +69,7 @@ Make a sandbox purchase with a new buyer. Compare the order ID, total, tax, curr
 
 ## 3. Report live orders [#3-report-live-orders]
 
-Use a separate production endpoint and signing secret. For a verified live payment, [send a live sale](/docs/api/track-sale) with the real order ID as `transaction_id`, the original currency and the total after discounts, including tax. Pass tax separately in the same units.
+Use a separate production endpoint and signing secret. For a verified live payment, [send a live sale](/docs/api/track-sale) with the real order ID as `transaction_id`, the original currency and the discounted item total including item tax. Send item tax separately in the same units. Exclude shipping and its tax from both amounts.
 
 For subscriptions, include `subscription_id`, set `sale_type` to `subscription` and mark a renewal such as `subscription_cycle` with `is_recurring: true`. Keep one transaction ID per paid order. Check for `attributed: false`, missing commission IDs and retryable errors before marking the job complete.
 
@@ -77,6 +77,6 @@ For subscriptions, include `subscription_id`, set `sale_type` to `subscription` 
 
 > **A sale test flag cannot protect a refund.** Keep sandbox refund deliveries away from live Affitor keys. Mock the refund call locally. A retained program test key returns `test: true` without applying a refund.
 
-For live `refund.created` or `refund.updated` events, wait for `succeeded`. [Report the individual refund](/docs/api/track-refund) with the order ID, the same refund ID on repeat deliveries and that refund’s tax-inclusive amount. Avoid sending the order’s cumulative refunded total.
+For live `refund.created` or `refund.updated` events, wait for `succeeded`. [Report the individual refund](/docs/api/track-refund) with the order ID, the same refund ID on repeat deliveries and the amount refunded for the reported items, including their refunded tax. Avoid sending the order’s cumulative refunded total.
 
 <NextStep title="Verify your tracking setup" href="/docs/tracking/test" />

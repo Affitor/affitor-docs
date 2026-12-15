@@ -120,6 +120,12 @@ export function FeedbackPopup({ onClose, draft }: { onClose: () => void; draft?:
       if (signal.aborted) return;
       if (response.ok) return setState('sent');
       if (response.status === 401) return setState('signed-out');
+      if (response.status === 403) {
+        // A forbidden request can also be unrelated to the reader's session.
+        const body = await response.json().catch(() => null);
+        if (signal.aborted || page !== pagePath()) return;
+        if (body?.error === 'Authentication required') return setState('signed-out');
+      }
       setError(
         response.status === 429
           ? 'You have sent a lot of feedback today. Try again tomorrow.'

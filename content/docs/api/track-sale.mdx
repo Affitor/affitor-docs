@@ -99,7 +99,7 @@ An existing active test key, `livemode: false` or `additional_data.test_mode: tr
 
 > **Live request.** Use a live program key and real payment identifiers only after the charge succeeds. Choose one reporting path per payment. If an integration already sends the sale, avoid sending it a second time.
 
-For a $49.99 payment including $4.00 tax, the pre-tax amount is $45.99. Use the smallest unit of the original currency. For USD, send 4999 and 400.
+For a $49.99 payment including $4.00 in item tax and no shipping, the pre-tax amount is $45.99. Use the smallest unit of the original currency. For USD, send 4999 and 400.
 
 Replace `order_1048` and `customer_031` with your payment and customer IDs. For Node.js, run `npm install @affitor/sdk@2.1.5`. The SDK sends `invoiceId` as `transaction_id` and `amount` as `amount_cents`.
 
@@ -188,7 +188,9 @@ Required for live sales. A unique string for the payment. Reuse it only for retr
 
 <ParamField name="amount_cents" type="integer" requirement="conditional">
 
-Required for live sales. Positive integer after discounts, including tax, in the original currency’s minor unit.
+Required for live sales. Send the discounted item total including item tax as a positive integer in the original currency’s minor unit. Exclude shipping and any tax on shipping.
+
+For $100 in products, $8 in item tax and $10 in shipping, send `10800` for `amount_cents` and `800` for `tax_cents`. The [eligible amount](/docs/pricing#what-counts-toward-10-000) is $100.
 
 </ParamField>
 
@@ -206,7 +208,7 @@ Supported currency code. Defaults to USD. Supply the original currency explicitl
 
 <ParamField name="tax_cents" type="integer">
 
-Tax included in the amount, as an integer from zero through the total in the same unit.
+Item tax included in `amount_cents`, as an integer from zero through that total in the same unit. Exclude tax on shipping.
 
 </ParamField>
 

@@ -42,6 +42,8 @@ Call `await signup(user, clickId)` after account creation. Keep tracking failure
 
 ## 2. Verify the payment [#2-verify-the-payment]
 
+This example assumes a checkout without shipping. For orders with shipping, [exclude shipping and its tax](/docs/api/track-sale) before reporting the sale.
+
 Append this test handler to `tracking.mjs`. Set `STRIPE_TEST_KEY` and `STRIPE_TEST_WEBHOOK_SECRET` for your test endpoint. Give Stripe the raw request body for signature verification.
 
 ```js

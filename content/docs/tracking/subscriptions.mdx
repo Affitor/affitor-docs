@@ -54,7 +54,7 @@ For a missing Stripe sale, check for split payments or a refund issued before Af
 
 ## Refund the right payment [#refund-the-right-payment]
 
-Match the refund to the invoice or order it reverses. A full refund reverses a matched commission. A partial refund can reduce a pending commission and leave it pending when that treatment applies. Earlier or ineligible records can move to `refunded`.
+Match the refund to the invoice or order it reverses. For a full refund within the [90-day window](/docs/brand/commissions#refund-handling), the matched commission is subject to reversal. For a later refund, request manual review before reporting it. A partial refund can reduce a pending commission and leave it pending when that treatment applies. Earlier or ineligible records can move to `refunded`.
 
 For server-reported payments, [send the refund](/docs/api/track-refund) using the payment’s transaction ID and a distinct refund ID.
 
