@@ -20,8 +20,12 @@ export const capitalize = (s: string) => s[0].toUpperCase() + s.slice(1);
 export const entrySlug = (entry: Entry) => entry.info.path.replace(/\.mdx?$/, '');
 export const entryUrl = (entry: Entry) => `${CHANGELOG_URL}/${entrySlug(entry)}`;
 
-/** Media for an entry sits in public/docs/changelog/<slug>/ and is served at /docs/changelog/<slug>/. */
-export const mediaDir = (slug: string) => `/docs/changelog/${slug}`;
+// Keep media paths, RSS identifiers and same-day ordering stable when a URL changes.
+const originalSlugs = new Map(Object.entries(CHANGELOG_REDIRECTS).map(([old, current]) => [current, old]));
+const publishedSlug = (slug: string) => originalSlugs.get(slug) ?? slug;
+export const originalSlug = (entry: Entry) => publishedSlug(entrySlug(entry));
+
+export const mediaDir = (slug: string) => `/docs/changelog/${publishedSlug(slug)}`;
 export const bannerSrc = (slug: string, theme: 'light' | 'dark') => `${mediaDir(slug)}/banner-${theme}.png`;
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -34,13 +38,6 @@ export function formatDay(day: string) {
 /** Today in Pacific time: the day a deadline ends for pinning. */
 export function todayPT() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
-}
-
-// Keep published RSS identifiers and same-day ordering stable when a URL changes.
-const originalSlugs = new Map(Object.entries(CHANGELOG_REDIRECTS).map(([old, current]) => [current, old]));
-export function originalSlug(entry: Entry) {
-  const slug = entrySlug(entry);
-  return originalSlugs.get(slug) ?? slug;
 }
 
 /** Newest first, then original file order. */

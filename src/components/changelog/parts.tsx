@@ -7,7 +7,7 @@ import { Media, Still } from './media';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { renderInlineMarkdown } from '@/components/mdx/inline-markdown';
-import { bullets, entryMedia, leadMedia, capitalize, entrySlug, entryUrl, formatDay, surfaceLabel, type Entry, type MdNode } from '@/lib/changelog';
+import { bullets, entryMedia, leadMedia, capitalize, entrySlug, entryUrl, formatDay, mediaDir, surfaceLabel, type Entry, type MdNode } from '@/lib/changelog';
 
 /** Inline MDAST (text, code, bold, italic, links) to React, for the digest preview. */
 function inline(nodes: MdNode[]): ReactNode[] {
@@ -81,7 +81,7 @@ export function actionText(entry: Entry) {
 function Preview({ entry, raw }: { entry: Entry; raw: string }) {
   const lead = leadMedia(raw);
   if (lead) return <Media {...lead} />;
-  if (entry.banner) return <Media src={`/docs/changelog/${entrySlug(entry)}/banner.png`} alt={entry.title} />;
+  if (entry.banner) return <Media src={`${mediaDir(entrySlug(entry))}/banner.png`} alt={entry.title} />;
 
   const first = entryMedia(entry, raw).images[0];
   if (typeof first?.src !== 'string') return null;

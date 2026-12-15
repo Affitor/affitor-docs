@@ -3,6 +3,7 @@ import type { ComponentProps, ComponentType } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { useMDXComponents } from '@/../mdx-components';
+import { CodeBlockTab, CodeBlockTabs, CodeBlockTabsTrigger } from 'fumadocs-ui/components/codeblock';
 import { ArrowLeft, BookOpen } from 'lucide-react';
 import { ZoomImage } from '@/components/changelog/viewer';
 import { CopyLink } from '@/components/changelog/copy-link';
@@ -114,6 +115,16 @@ export default async function ChangelogEntryPage({ params }: { params: Promise<{
   const H2 = defaults.h2 as ComponentType<ComponentProps<'h2'>>;
   const components = useMDXComponents({
     Callout: NoCallout,
+    // Radix includes the tab value in ARIA IDs. Keep spaces in labels only.
+    CodeBlockTabs: ({ defaultValue, ...props }: ComponentProps<typeof CodeBlockTabs>) => (
+      <CodeBlockTabs {...props} defaultValue={defaultValue && encodeURIComponent(defaultValue)} />
+    ),
+    CodeBlockTabsTrigger: ({ value, ...props }: ComponentProps<typeof CodeBlockTabsTrigger>) => (
+      <CodeBlockTabsTrigger {...props} value={encodeURIComponent(value)} />
+    ),
+    CodeBlockTab: ({ value, ...props }: ComponentProps<typeof CodeBlockTab>) => (
+      <CodeBlockTab {...props} value={encodeURIComponent(value)} />
+    ),
     img: (props) => (
       <ZoomImage alt={props.alt ?? ''}>
         <MarkdownImage {...props} />

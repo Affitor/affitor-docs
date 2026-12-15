@@ -303,7 +303,8 @@ function changelogInventory() {
     return Object.keys(kept).length ? kept : undefined;
   };
   const entryMedia = (e, body) => {
-    const banner = e.banner ? (some({ light: published(`/docs/changelog/${e.slug}/banner-light.png`), dark: published(`/docs/changelog/${e.slug}/banner-dark.png`) }) ?? null) : null;
+    const dir = `/docs/changelog/${originalSlug(e.slug)}`;
+    const banner = e.banner ? (some({ light: published(`${dir}/banner-light.png`), dark: published(`${dir}/banner-dark.png`) }) ?? null) : null;
     const images = [];
     const videos = [];
     for (const m of body.matchAll(/<Media\s+([^>]*?)\/>|!\[([^\]]*)\]\((\/[^)\s]+)\)/g)) {
@@ -363,7 +364,7 @@ function changelogInventory() {
     assert.equal(data.raw.includes('\u2014'), false, `${where}: em dash in a changelog entry`);
     assert.doesNotMatch(data.raw, /<Media\b[^>]*\btodo=/, `${where}: media placeholder left`);
     const media = [...data.raw.matchAll(/<Media\b[^>]*\bsrc="([^"]+)"/g)].map((m) => m[1]);
-    if (data.banner) media.push(`/docs/changelog/${slug}/banner.png`);
+    if (data.banner) media.push(`/docs/changelog/${originalSlug(slug)}/banner.png`);
     for (const src of media) {
       for (const theme of ['light', 'dark']) {
         const file = variant(src, theme);
@@ -673,6 +674,12 @@ function main() {
     assert.equal(corpus.indexOf(twin, position + twin.length), -1, `${page.id}: duplicate twin in llms-full.txt`);
     corpus = corpus.slice(0, position) + corpus.slice(position + twin.length);
     if (page.type === 'doc') checkHtml(page, new URL(page.url).pathname);
+    if (page.entry) {
+      const html = read(join(APP, `${page.id}.html`));
+      for (const [, id] of html.matchAll(/\sid="([^"]+)"/g)) {
+        assert.doesNotMatch(id, /\s/, `${page.id}: spaces in HTML id ${id} break ARIA references`);
+      }
+    }
     if (page.id === 'blog') checkBlogIndexHtml(page);
     console.log(`PASS ${page.id}: twin, source body, sitemap dates, full corpus${page.type === 'doc' ? ', HTML and canonical' : page.id === 'blog' ? ', twin link and CollectionPage' : ''}`);
   }

@@ -64,5 +64,17 @@
   "improvements-2026-12-08": "brand-logos-in-chat",
   "improvements-2026-12-12": "integrations-and-w8ben",
   "improvements-2026-12-13": "program-setup-checks",
-  "improvements-2026-12-14": "branding-and-program-pages"
+  "improvements-2026-12-14": "branding-and-program-pages",
+  "pricing-2026": "revenue-based-program-pricing",
+  "partner-marketplace-2026": "partner-marketplace-search",
+  "billing-and-invoices-2026": "invoice-status-and-details",
+  "server-side-leads-2026-02": "server-side-lead-api",
+  "refer-a-brand-2025": "brand-referral-rewards",
+  "referral-program-2025": "affitor-referral-dashboard",
+  "paid-plans-2025": "paid-research-plans",
+  "navigation-v2": "shared-dashboard-sidebar",
+  "affiliate-skills-v2": "affiliate-agent-skills",
+  "browser-leads-server-side": "provisional-browser-leads",
+  "go-live-needs-payments": "go-live-sales-tracking",
+  "mcp-write-tools-off": "mcp-sales-refunds-opt-in"
 }

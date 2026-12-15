@@ -255,6 +255,7 @@ html:has(.cl-shell) { scroll-padding-top: 80px; }
 .cl-prose li { margin: 6px 0; }
 .cl-prose strong { color: var(--cl-ink); font-weight: 600; }
 .cl-prose a { color: var(--cl-accent); text-decoration: none; font-weight: 500; }
+.cl-prose :is(p, li) a:not([data-card]) { text-decoration: underline; text-underline-offset: 3px; }
 .cl-prose a:hover { text-decoration: underline; }
 .cl-prose :is(h2, h3) a { color: inherit; font-weight: inherit; }
 /* Heading self-anchors carry data-card; globals.css only unboxes them inside <article>. */
