@@ -1,4 +1,4 @@
-import meta from '../../content/docs-v2/meta.json';
+import meta from '../../content/docs/meta.json';
 
 export type DocItem = {
   id: string;

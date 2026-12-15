@@ -3,7 +3,7 @@ import {
   CodeXml, LayoutGrid, Link2, PanelsTopLeft, Server, Store, Terminal, UserRound,
   UserRoundCheck, Wallet, Waypoints, type LucideIcon,
 } from 'lucide-react';
-import metadata from '../../../content/docs-v2/meta.json';
+import metadata from '../../../content/docs/meta.json';
 import { Spot, type SpotName } from './spot';
 import { HomeExplorer } from './home-explorer';
 import './home.css';

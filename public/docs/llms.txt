@@ -2,135 +2,89 @@
 
 > Documentation for Affitor affiliate programs, tracking, commissions, and payouts.
 
-## Start here
+## For coding agents
 
 - [Agent integration runbook](https://affitor.com/docs/skill.md): Integrate tracking and verify it end-to-end.
-- [Connect your AI tool](https://affitor.com/docs/api-reference/connect-ai-tool.md): Add the Affitor MCP server to Claude, ChatGPT, Cursor and other AI apps and sign in with your Affitor account. Read-only, no API key.
+- [OpenAPI specification](https://affitor.com/docs/openapi.yaml) for tracking requests and responses.
+- [Connect an AI app](https://affitor.com/docs/ai/connect.md) with your Affitor account and review the permissions it requests.
 - [Complete documentation](https://affitor.com/docs/llms-full.txt): Every documentation page, blog post, and changelog entry, with page identifiers and source metadata.
 - [Sitemap](https://affitor.com/sitemap.xml): Every public page on affitor.com, including the docs and the blog.
 
-## Brands: Get started
+## Get started
 
-- [What is Affitor?](https://affitor.com/docs/index.md)
-- [How Affitor Works](https://affitor.com/docs/getting-started/how-it-works.md)
-- [How to Use Affitor](https://affitor.com/docs/getting-started/quickstart.md)
-- [Launch Your Program](https://affitor.com/docs/brand/quickstart.md)
-- [Create your advertiser account](https://affitor.com/docs/brand/quickstart/create-account.md)
-- [Set Up Your Program](https://affitor.com/docs/brand/quickstart/setup-program.md)
-- [How marketplace levels work](https://affitor.com/docs/brand/marketplace-levels.md)
-- [Pricing](https://affitor.com/docs/getting-started/pricing-performance-model.md)
+- [What do you want to do?](https://affitor.com/docs/index.md)
+- [How Affitor works](https://affitor.com/docs/how-it-works.md)
+- [How pricing works](https://affitor.com/docs/pricing.md)
+- [Common questions](https://affitor.com/docs/faq.md)
 
-## Brands: Track sales
+## Brands
 
-- [3-Step Integration Guide](https://affitor.com/docs/brand/tracking/quickstart-integration.md)
-- [Tracking Overview](https://affitor.com/docs/brand/tracking/tracking-overview.md)
-- [Click Tracking](https://affitor.com/docs/brand/tracking/click-tracking.md)
-- [Lead Tracking (Signup)](https://affitor.com/docs/brand/tracking/lead-tracking-signup.md)
-- [Connect a new Stripe account](https://affitor.com/docs/brand/tracking/connect-stripe-account.md)
-- [Stripe](https://affitor.com/docs/brand/tracking/payment-tracking-stripe.md)
+- [Launch your first affiliate program](https://affitor.com/docs/brand/quickstart.md)
+- [Set up your program](https://affitor.com/docs/brand/setup.md)
+- [Change program settings](https://affitor.com/docs/brand/settings.md)
+- [Check who can change a setting](https://affitor.com/docs/brand/team-roles.md)
+- [Check your marketplace listing and Verified badge](https://affitor.com/docs/brand/marketplace.md)
+- [Check your tracking and payment integrations](https://affitor.com/docs/brand/integrations.md)
+- [Manage program API keys](https://affitor.com/docs/brand/api-keys.md)
+- [Review applications and manage partners](https://affitor.com/docs/brand/partners.md)
+- [Remove or restore a partner](https://affitor.com/docs/brand/remove-partner.md)
+- [Group your partners](https://affitor.com/docs/brand/groups.md)
+- [Choose valid link destinations](https://affitor.com/docs/brand/partner-links.md)
+- [Read and compare program results](https://affitor.com/docs/brand/performance.md)
+- [Set your commission rules](https://affitor.com/docs/brand/commission-rules.md)
+- [Follow a commission from sale to payout](https://affitor.com/docs/brand/commissions.md)
+- [Manage payouts for your partners](https://affitor.com/docs/brand/payouts.md)
+- [Resolve an overdue invoice](https://affitor.com/docs/brand/overdue-invoices.md)
 
-## Brands: Test your setup
+## Partners
 
-- [Testing Integration](https://affitor.com/docs/brand/tracking/testing-integration.md)
-
-## Brands: Integrations
-
-- [Stripe Checkout metadata](https://affitor.com/docs/api-reference/integrations/stripe.md)
-- [Polar](https://affitor.com/docs/api-reference/integrations/polar.md)
-- [Next.js](https://affitor.com/docs/api-reference/integrations/nextjs.md)
-- [Node.js server](https://affitor.com/docs/api-reference/integrations/node-express.md)
-
-## Brands: Partners
-
-- [Partner Approval & Quality Control](https://affitor.com/docs/brand/quickstart/partner-approval-quality-control.md)
-- [Organize partners into groups](https://affitor.com/docs/brand/groups.md)
-- [View Performance](https://affitor.com/docs/brand/quickstart/view-performance.md)
-
-## Brands: Commissions and payouts
-
-- [Define Commission](https://affitor.com/docs/brand/quickstart/define-commission.md)
-- [Commission Approval & Cash Flow](https://affitor.com/docs/brand/quickstart/commission-approval-cash-flow.md)
-- [Payouts](https://affitor.com/docs/brand/quickstart/payouts.md)
-- [Overdue Invoices & Program Pause Policy](https://affitor.com/docs/brand/billing/overdue-policy.md)
-
-## Brands: Settings and keys
-
-- [Manage program settings and your API key](https://affitor.com/docs/brand/settings.md)
-- [Team roles](https://affitor.com/docs/brand/team-roles.md)
-- [Choose where partners can link](https://affitor.com/docs/brand/partner-links.md)
-- [API key reference](https://affitor.com/docs/brand/api-keys.md)
-
-## Brands: AI agents (MCP)
-
-- [Affitor MCP server](https://affitor.com/docs/api-reference/mcp.md)
-
-## Brands: CLI
-
-- [CLI Quickstart](https://affitor.com/docs/brand/cli/quickstart.md)
-- [Set up a coding agent](https://affitor.com/docs/brand/cli/agent-setup.md)
-- [CLI Command Reference](https://affitor.com/docs/brand/cli/commands.md)
-
-## Partners: Get started
-
-- [Become a Partner](https://affitor.com/docs/partners.md)
-- [Create Your Partner Account](https://affitor.com/docs/partners/quickstart/create-account.md)
-- [Find and Join Programs](https://affitor.com/docs/partners/quickstart/find-and-join-programs.md)
-- [Get Your Referral Link](https://affitor.com/docs/partners/quickstart/get-your-referral-link.md)
-- [Promote Your Link and Earn](https://affitor.com/docs/partners/quickstart/promote-your-link.md)
-
-## Partners: Earn
-
-- [Your Partner Dashboard](https://affitor.com/docs/partners/dashboard.md)
-- [Getting Paid](https://affitor.com/docs/partners/payouts.md)
+- [Get started as a partner](https://affitor.com/docs/partners.md)
+- [Find and join a program](https://affitor.com/docs/partners/join.md)
+- [Get and share your referral link](https://affitor.com/docs/partners/links.md)
+- [Read your Programs table](https://affitor.com/docs/partners/dashboard.md)
+- [Manage your account and payout settings](https://affitor.com/docs/partners/settings.md)
+- [Partner questions](https://affitor.com/docs/partners/faq.md)
+- [Get paid as a partner](https://affitor.com/docs/partners/payouts.md)
 - [How referral rewards work](https://affitor.com/docs/partners/referral-rewards.md)
-- [Account and Payout Settings](https://affitor.com/docs/partners/account-settings.md)
 
-## Partners: Help
+## Developers
 
-- [Partner FAQ](https://affitor.com/docs/partners/faq.md)
+- [Tracking overview](https://affitor.com/docs/tracking.md)
+- [Connect clicks, signups, and sales](https://affitor.com/docs/tracking/setup.md)
+- [Install the click tracker](https://affitor.com/docs/tracking/clicks.md)
+- [Track a signup on your site](https://affitor.com/docs/tracking/signups.md)
+- [Verify your tracking setup](https://affitor.com/docs/tracking/test.md)
+- [Diagnose missing tracking events](https://affitor.com/docs/tracking/diagnostics.md)
+- [Track sales from your server](https://affitor.com/docs/tracking/server.md)
+- [Track subscription renewals](https://affitor.com/docs/tracking/subscriptions.md)
+- [Choose how to track Stripe payments](https://affitor.com/docs/tracking/stripe-payments.md)
+- [Connect a Stripe account](https://affitor.com/docs/tracking/connect-stripe.md)
+- [Pass referral data to Stripe Checkout](https://affitor.com/docs/integrations/stripe-checkout.md)
+- [Track paid orders from Polar](https://affitor.com/docs/integrations/polar.md)
+- [Add tracking to Next.js](https://affitor.com/docs/integrations/nextjs.md)
+- [Track signups and sales with Node.js](https://affitor.com/docs/integrations/node.md)
+- [API overview](https://affitor.com/docs/api.md)
+- [How attribution works](https://affitor.com/docs/api/attribution.md)
+- [Test mode](https://affitor.com/docs/api/test-mode.md)
+- [Track a click](https://affitor.com/docs/api/track-click.md)
+- [Track a signup](https://affitor.com/docs/api/track-lead.md)
+- [Track a sale](https://affitor.com/docs/api/track-sale.md)
+- [Track a refund](https://affitor.com/docs/api/track-refund.md)
+- [Run a test event chain](https://affitor.com/docs/api/test-event.md)
+- [Check program readiness](https://affitor.com/docs/api/readiness.md)
+- [Find and fix an API error](https://affitor.com/docs/api/errors.md)
+- [Choose an SDK](https://affitor.com/docs/api/sdks.md)
+- [Verify your first CLI integration](https://affitor.com/docs/cli.md)
+- [Find a CLI command](https://affitor.com/docs/cli/commands.md)
+- [Choose and connect an AI tool](https://affitor.com/docs/ai/connect.md)
+- [Set up with a coding agent](https://affitor.com/docs/cli/agent-setup.md)
+- [Affitor MCP server](https://affitor.com/docs/ai/mcp.md)
 
-## API Reference: Overview
+## Resources
 
-- [API Reference](https://affitor.com/docs/api-reference/overview.md)
-- [Errors & Troubleshooting](https://affitor.com/docs/api-reference/errors.md)
-- [Attribution Mechanics](https://affitor.com/docs/api-reference/attribution.md)
-- [Test mode](https://affitor.com/docs/api-reference/test-mode.md)
-
-## API Reference: Tracking API
-
-- [Track Click](https://affitor.com/docs/api-reference/track-click.md)
-- [Track Lead](https://affitor.com/docs/api-reference/track-lead.md)
-- [Track Sale](https://affitor.com/docs/api-reference/track-sale.md)
-- [Track Refund](https://affitor.com/docs/api-reference/track-refund.md)
-
-## API Reference: Dashboard API
-
-- [Get Tracking Status](https://affitor.com/docs/api-reference/status.md)
-- [List Tracking Events](https://affitor.com/docs/api-reference/events.md)
-- [GET /tracking/performance/:programId](https://affitor.com/docs/api-reference/performance.md)
-
-## API Reference: SDKs and MCP
-
-- [SDKs](https://affitor.com/docs/api-reference/sdks.md)
-- [Connect your AI tool](https://affitor.com/docs/api-reference/connect-ai-tool.md)
-
-## Help Center
-
-- [Help center](https://affitor.com/docs/help.md)
-- [Support](https://affitor.com/docs/support.md)
-- [Frequently Asked Questions](https://affitor.com/docs/faq.md)
-- [Contact Us](https://affitor.com/docs/support/contact.md)
-- [System Status](https://affitor.com/docs/support/status.md)
-- [Glossary](https://affitor.com/docs/support/glossary.md)
-
-## Use cases
-
-- [Use cases](https://affitor.com/docs/use-cases.md)
-- [Sell on Stripe, credit partners without a sales API call](https://affitor.com/docs/use-cases/sell-on-stripe.md)
-- [Any payment provider, credit partners from your server](https://affitor.com/docs/use-cases/any-payment-provider.md)
-- [Subscriptions, credit partners on renewals](https://affitor.com/docs/use-cases/subscriptions.md)
-- [Partners get paid, without sending a transfer yourself](https://affitor.com/docs/use-cases/partner-payouts.md)
-- [Set up with an AI agent, connect your program in one sign-in](https://affitor.com/docs/use-cases/ai-agent-setup.md)
+- [Glossary](https://affitor.com/docs/glossary.md)
+- [Find a fix or get help](https://affitor.com/docs/help.md)
+- [Contact support or report an issue](https://affitor.com/docs/help/contact.md)
 
 ## Blog and changelog
 

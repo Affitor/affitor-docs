@@ -1,4 +1,4 @@
-import { defineDocs, defineCollections, defineConfig, frontmatterSchema } from 'fumadocs-mdx/config';
+import { applyMdxPreset, defineDocs, defineCollections, defineConfig, frontmatterSchema } from 'fumadocs-mdx/config';
 import { z } from 'zod';
 import { remarkAdmonition } from 'fumadocs-core/mdx-plugins';
 import { remarkMermaid } from './src/lib/remark-mermaid';
@@ -36,6 +36,26 @@ const DOC_KINDS = ['concept', 'quickstart', 'guide', 'reference', 'terms', 'expl
 export const docs = defineDocs({
   dir: 'content/docs',
   docs: {
+    mdxOptions: applyMdxPreset({
+      remarkPlugins: [remarkMermaid, [remarkAdmonition, { typeMap: admonitionTypeMap }]],
+      rehypeCodeOptions: {
+        themes: { light: 'github-light', dark: 'github-dark' },
+        icon: false,
+        transformers: [{
+          pre(node) { node.properties['data-language'] = this.options.lang; },
+          span(node) {
+            if (this.options.lang !== 'bash') return;
+            const leaf = node.children[0];
+            if (leaf?.type !== 'text') return;
+            const text = leaf.value.trim();
+            const style = String(node.properties.style);
+            if (style.includes('#6F42C1')) node.properties['data-shell'] = 'command';
+            else if (style.includes('#032F62') || /^(?:--?[a-z]|https?:|['"])/i.test(text))
+              node.properties['data-shell'] = 'argument';
+          },
+        }],
+      },
+    }),
     schema: frontmatterSchema.extend({
       kind: z.enum(DOC_KINDS),
       last_updated: day,

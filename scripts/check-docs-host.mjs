@@ -24,6 +24,7 @@ const mod = { exports: {} };
 const TWIN_PAGES = JSON.parse(readFileSync(join(ROOT, 'src/generated/markdown-twins.json'), 'utf8'));
 const localRequire = (id) => {
   if (id === '@/lib/posthog') return { POSTHOG_PUBLIC_KEY: 'phc_test' };
+  if (id === '@/config/docs-redirects.json') return require('./src/config/docs-redirects.json');
   if (id === '@/generated/markdown-twins.json') return TWIN_PAGES;
   return require(id);
 };
@@ -80,7 +81,7 @@ const serves = (path, internal, link = true) => () => {
   assert.equal(r.rewrite && new URL(r.rewrite).pathname, internal, `${path} rewrite`);
   assert.equal(r.link, link ? `<https://affitor.com${internal}>; rel="canonical"` : null, `${path} canonical Link`);
 };
-// Markdown negotiation (P12, CORE-690). An agent's Accept gets the .md twin; a browser's gets the
+// Markdown negotiation. An agent's Accept gets the .md twin; a browser's gets the
 // HTML (`html` = the internal rewrite, or null when the page is served as is). Both say Vary: Accept.
 const MD = { accept: 'text/markdown' };
 const BROWSER = { accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8' };
@@ -148,11 +149,16 @@ function invariants() {
     ['/llms-full.txt', '/docs/llms-full.txt'],
     ['/openapi.yaml', '/docs/openapi.yaml'],
     ['/index.md', '/docs/index.md'],
-    ['/api-reference/errors.md', '/docs/api-reference/errors.md'],
+    ['/docs.md', '/docs/index.md'],
+    ['/openapi.json', '/docs/openapi.json'],
+    ['/docs/api-reference/errors.md', '/docs/api/errors.md'],
+    ['/docs/mcp.md', '/docs/ai/mcp.md'],
+    ['/mcp.md', '/docs/ai/mcp.md'],
+    ['/api-reference/errors.md', '/docs/api/errors.md'],
     ['/affitor-logo.svg', '/docs/affitor-logo.svg'],
     ['/favicon.svg', '/docs/favicon.svg'],
     ['/apple-touch-icon.png', '/docs/apple-touch-icon.png'],
-    // The old default share images live in public/docs/ (CORE-690, CORE-687); pages use affitor.com/api/og now.
+    // The old default share images live in public/docs/; pages use affitor.com/api/og now.
     ['/opengraph-image.png', '/docs/opengraph-image.png'],
     ['/twitter-image.png', '/docs/twitter-image.png'],
     ['/images/how-it-works-diagram.png', '/docs/images/how-it-works-diagram.png'],
@@ -161,24 +167,25 @@ function invariants() {
     ['/advertisers/quickstart.md', '/docs/brand/quickstart.md'],
     ['/advertisers.md', '/docs/brand/quickstart.md'],
     ['/brand.md', '/docs/brand/quickstart.md'],
-    ['/api-reference.md', '/docs/api-reference/overview.md'],
-    ['/advertisers/tracking/pageview-tracker-click.md', '/docs/brand/tracking/click-tracking.md'],
+    ['/api-reference.md', '/docs/api.md'],
+    ['/advertisers/tracking/pageview-tracker-click.md', '/docs/tracking/clicks.md'],
     ['/getting-started/what-is-affitor.md', '/docs/index.md'],
     ['/getting-started.md', '/docs/index.md'],
-    ['/api-reference/agent-integration.md', '/docs/brand/cli/quickstart.md'],
-    ['/api-reference/integrations/nextjs-clerk.md', '/docs/api-reference/integrations/nextjs.md'],
-    ['/api-reference/integrations/nextjs-nextauth.md', '/docs/api-reference/integrations/nextjs.md'],
-    ['/api-reference/integrations/nextjs-supabase.md', '/docs/api-reference/integrations/nextjs.md'],
-    ['/api-reference/integrations/fastify.md', '/docs/api-reference/integrations/node-express.md'],
-    ['/brand/tracking/payment-flow.md', '/docs/brand/tracking/tracking-overview.md'],
-    ['/errors.md', '/docs/api-reference/errors.md'],
+    ['/api-reference/agent-integration.md', '/docs/cli.md'],
+    ['/api-reference/integrations/nextjs-clerk.md', '/docs/integrations/nextjs.md'],
+    ['/api-reference/integrations/nextjs-nextauth.md', '/docs/integrations/nextjs.md'],
+    ['/api-reference/integrations/nextjs-supabase.md', '/docs/integrations/nextjs.md'],
+    ['/api-reference/integrations/fastify.md', '/docs/integrations/node.md'],
+    ['/brand/tracking/payment-flow.md', '/docs/tracking.md'],
+    ['/errors.md', '/docs/api/errors.md'],
     ['/docs/advertisers/quickstart.md', '/docs/brand/quickstart.md'],
     ['/docs/blog/rewardful-alternatives.md', '/blog/rewardful-alternatives.md'],
     ['/blog/free-affiliate-software-for-saas.md', '/blog/best-affiliate-software-saas.md'],
   ]) check(`docs host ${path} served in place from ${internal}`, serves(path, internal));
-  for (const path of ['/robots.txt', '/sitemap.xml', '/favicon.ico', '/docs/opengraph-image.png', '/docs/brand/dashboard.png', '/docs/skill.md', '/docs/api-reference/errors.md', '/blog/rewardful-alternatives.md', '/blog/covers/x.png']) {
+  for (const path of ['/robots.txt', '/sitemap.xml', '/favicon.ico', '/docs/opengraph-image.png', '/docs/brand/dashboard.png', '/docs/skill.md', '/docs/api/errors.md', '/blog/rewardful-alternatives.md', '/blog/covers/x.png']) {
     check(`docs host ${path} passes through`, passes(DOCS, path));
   }
+  check('docs search route remains available', passes(DOCS, '/docs/api/search?query=partner'));
   for (const host of PROXIES) {
     for (const path of [
       '/blog', '/blog/rewardful-alternatives?utm_source=x', '/blog/rewardful-alternatives.md',
@@ -189,8 +196,13 @@ function invariants() {
     // Renames resolve on every host as a same-host redirect (Next sends it relative,
     // so a proxied request stays on affitor.com; check-docs-host-http.mjs pins that).
     for (const [path, location] of [
+      ['/docs/mcp', '/docs/ai/mcp'],
+      ['/docs/mcp.md', '/docs/ai/mcp.md'],
+      ['/docs/advertisers/quickstart/create-account?ref=search', '/docs/brand/quickstart?ref=search#create-account'],
+      ['/docs/advertisers/quickstart/inviting-partners', '/docs/brand/partners'],
+      ['/docs/blog/free-affiliate-software-for-saas', '/blog/best-affiliate-software-saas'],
       ['/docs/advertisers/quickstart', '/docs/brand/quickstart'],
-      ['/docs/advertisers/tracking/pageview-tracker-click', '/docs/brand/tracking/click-tracking'],
+      ['/docs/advertisers/tracking/pageview-tracker-click', '/docs/tracking/clicks'],
       ['/docs/advertisers/quickstart.md', '/docs/brand/quickstart.md'],
       // /docs/brand has no page: it and the old /docs/advertisers home open the brand quickstart.
       ['/docs/advertisers', '/docs/brand/quickstart'],
@@ -198,53 +210,53 @@ function invariants() {
       ['/docs/brand', '/docs/brand/quickstart'],
       ['/docs/brand.md', '/docs/brand/quickstart.md'],
       // /docs/api-reference has no page either: it opens the API overview.
-      ['/docs/api-reference', '/docs/api-reference/overview'],
-      ['/docs/api-reference.md', '/docs/api-reference/overview.md'],
-      ['/docs/api-reference?x=1', '/docs/api-reference/overview?x=1'],
+      ['/docs/api-reference', '/docs/api'],
+      ['/docs/api-reference.md', '/docs/api.md'],
+      ['/docs/api-reference?x=1', '/docs/api?x=1'],
       // Sub-folders with no page open their first sidebar page.
-      ['/docs/brand/tracking', '/docs/brand/tracking/quickstart-integration'],
-      ['/docs/brand/billing', '/docs/brand/billing/overdue-policy'],
-      ['/docs/brand/cli', '/docs/brand/cli/quickstart'],
-      ['/docs/brand/cli.md', '/docs/brand/cli/quickstart.md'],
-      ['/docs/partners/quickstart', '/docs/partners/quickstart/create-account'],
-      ['/docs/api-reference/integrations', '/docs/api-reference/integrations/stripe'],
-      ['/docs/advertisers/tracking', '/docs/brand/tracking/quickstart-integration'],
-      ['/docs/errors?x=1', '/docs/api-reference/errors?x=1'],
+      ['/docs/brand/tracking', '/docs/tracking/setup'],
+      ['/docs/brand/billing', '/docs/brand/overdue-invoices'],
+      ['/docs/brand/cli', '/docs/cli'],
+      ['/docs/brand/cli.md', '/docs/cli.md'],
+      ['/docs/partners/quickstart', '/docs/partners#create-account'],
+      ['/docs/api-reference/integrations', '/docs/integrations/stripe-checkout'],
+      ['/docs/advertisers/tracking', '/docs/tracking/setup'],
+      ['/docs/errors?x=1', '/docs/api/errors?x=1'],
       ['/docs/getting-started/what-is-affitor', '/docs'],
-      ['/docs/getting-started/glossary', '/docs/support/glossary'],
+      ['/docs/getting-started/glossary', '/docs/glossary'],
       // The getting-started index merged into the docs home (07/11/2026): the folder URL only.
       ['/docs/getting-started', '/docs'],
       ['/docs/getting-started.md', '/docs/index.md'],
       ['/docs/getting-started?x=1', '/docs?x=1'],
       // Agent Integration merged into the CLI quickstart (07/11/2026).
-      ['/docs/api-reference/agent-integration', '/docs/brand/cli/quickstart'],
-      ['/docs/api-reference/agent-integration.md', '/docs/brand/cli/quickstart.md'],
+      ['/docs/api-reference/agent-integration', '/docs/cli'],
+      ['/docs/api-reference/agent-integration.md', '/docs/cli.md'],
       // Framework recipes merged (08/11/2026): auth providers into the Next.js guide, Fastify into Node.js server.
-      ['/docs/api-reference/integrations/nextjs-clerk', '/docs/api-reference/integrations/nextjs'],
-      ['/docs/api-reference/integrations/nextjs-clerk.md', '/docs/api-reference/integrations/nextjs.md'],
-      ['/docs/api-reference/integrations/nextjs-nextauth', '/docs/api-reference/integrations/nextjs'],
-      ['/docs/api-reference/integrations/nextjs-nextauth.md', '/docs/api-reference/integrations/nextjs.md'],
-      ['/docs/api-reference/integrations/nextjs-supabase', '/docs/api-reference/integrations/nextjs'],
-      ['/docs/api-reference/integrations/nextjs-supabase.md', '/docs/api-reference/integrations/nextjs.md'],
-      ['/docs/api-reference/integrations/fastify', '/docs/api-reference/integrations/node-express'],
-      ['/docs/api-reference/integrations/fastify.md', '/docs/api-reference/integrations/node-express.md'],
+      ['/docs/api-reference/integrations/nextjs-clerk', '/docs/integrations/nextjs'],
+      ['/docs/api-reference/integrations/nextjs-clerk.md', '/docs/integrations/nextjs.md'],
+      ['/docs/api-reference/integrations/nextjs-nextauth', '/docs/integrations/nextjs'],
+      ['/docs/api-reference/integrations/nextjs-nextauth.md', '/docs/integrations/nextjs.md'],
+      ['/docs/api-reference/integrations/nextjs-supabase', '/docs/integrations/nextjs'],
+      ['/docs/api-reference/integrations/nextjs-supabase.md', '/docs/integrations/nextjs.md'],
+      ['/docs/api-reference/integrations/fastify', '/docs/integrations/node'],
+      ['/docs/api-reference/integrations/fastify.md', '/docs/integrations/node.md'],
       // Payment Flow merged into Tracking Overview (08/11/2026).
-      ['/docs/brand/tracking/payment-flow', '/docs/brand/tracking/tracking-overview'],
-      ['/docs/brand/tracking/payment-flow.md', '/docs/brand/tracking/tracking-overview.md'],
+      ['/docs/brand/tracking/payment-flow', '/docs/tracking'],
+      ['/docs/brand/tracking/payment-flow.md', '/docs/tracking.md'],
       ['/docs/blog/rewardful-alternatives', '/blog/rewardful-alternatives'],
       ['/docs/blog', '/blog'],
       ['/blog/affiliate-software-pricing-comparison', '/blog/best-affiliate-software-saas'],
       ['/blog/free-affiliate-software-for-saas.md', '/blog/best-affiliate-software-saas.md'],
     ]) check(`${host}${path} -> 308 ${location} on the same host`, redirects(host, path, `https://${host}${location}`, {}, 308));
     check(`${host}/docs/advertisers-x is not a rename`, passes(host, '/docs/advertisers-x'));
-    check(`${host}/docs/api-reference/errors is not a folder home`, passes(host, '/docs/api-reference/errors'));
-    for (const path of ['/docs/api-reference/integrations/nextjs', '/docs/api-reference/integrations/nextjs.md', '/docs/api-reference/integrations/node-express', '/docs/api-reference/integrations/node-express.md']) {
+    check(`${host}/docs/api/errors is not a folder home`, passes(host, '/docs/api/errors'));
+    for (const path of ['/docs/integrations/nextjs', '/docs/integrations/nextjs.md', '/docs/integrations/node', '/docs/integrations/node.md']) {
       check(`${host}${path} stays put (a merged recipe redirects here, the page itself is not renamed)`, passes(host, path));
     }
-    for (const path of ['/docs/brand/tracking/tracking-overview', '/docs/brand/tracking/tracking-overview.md', '/docs/brand/tracking/payment-tracking-stripe', '/docs/brand/tracking/payment-tracking-stripe.md']) {
+    for (const path of ['/docs/tracking', '/docs/tracking.md', '/docs/tracking/stripe-payments', '/docs/tracking/stripe-payments.md']) {
       check(`${host}${path} stays put (Payment Flow merged into Tracking Overview; neither page is renamed)`, passes(host, path));
     }
-    for (const path of ['/docs/getting-started/how-it-works', '/docs/getting-started/pricing-performance-model', '/docs/getting-started/quickstart', '/docs/getting-started/quickstart.md']) {
+    for (const path of ['/docs/how-it-works', '/docs/pricing', '/docs/brand/quickstart', '/docs/brand/quickstart.md']) {
       check(`${host}${path} stays put (the getting-started folder home is exact)`, passes(host, path));
     }
     // The old docs changelog moved to the zone: absolute, permanent, on every host.
@@ -264,7 +276,7 @@ function invariants() {
       ['/docs/brand/quickstart', '/docs/brand/quickstart.md'],
       ['/docs/brand/quickstart?x=1', '/docs/brand/quickstart.md?x=1'],
       ['/docs', '/docs/index.md'],
-      ['/docs/api-reference/errors', '/docs/api-reference/errors.md'],
+      ['/docs/api/errors', '/docs/api/errors.md'],
       ['/blog/rewardful-alternatives', '/blog/rewardful-alternatives.md'],
       // The blog index has its twin since the blog index twin change (13/11/2026), like the changelog index.
       ['/blog', '/blog.md'],
@@ -311,22 +323,23 @@ mode(undefined, () => {
   check('off: docs host /blogger is a docs page path', serves('/blogger', '/docs/blogger', false));
   check('off: renamed root page -> 308 to its root-layout path', redirects(DOCS, '/advertisers/quickstart', 'https://docs.affitor.com/brand/quickstart', {}, 308));
   check('off: /advertisers -> 308 /brand/quickstart', redirects(DOCS, '/advertisers', 'https://docs.affitor.com/brand/quickstart', {}, 308));
+  check('off: renamed page targets the right section', redirects(DOCS, '/use-cases?q=a', 'https://docs.affitor.com/?q=a#workflows', {}, 308));
   check('off: /brand -> 308 /brand/quickstart', redirects(DOCS, '/brand', 'https://docs.affitor.com/brand/quickstart', {}, 308));
-  check('off: /api-reference -> 308 /api-reference/overview', redirects(DOCS, '/api-reference', 'https://docs.affitor.com/api-reference/overview', {}, 308));
-  check('off: /errors -> 308 /api-reference/errors', redirects(DOCS, '/errors', 'https://docs.affitor.com/api-reference/errors', {}, 308));
-  check('off: /docs/errors -> 308 /api-reference/errors', redirects(DOCS, '/docs/errors', 'https://docs.affitor.com/api-reference/errors', {}, 308));
+  check('off: /api-reference -> 308 /api', redirects(DOCS, '/api-reference', 'https://docs.affitor.com/api', {}, 308));
+  check('off: /errors -> 308 /api/errors', redirects(DOCS, '/errors', 'https://docs.affitor.com/api/errors', {}, 308));
+  check('off: /docs/errors -> 308 /api/errors', redirects(DOCS, '/docs/errors', 'https://docs.affitor.com/api/errors', {}, 308));
   check('off: /getting-started/what-is-affitor -> 308 /', redirects(DOCS, '/getting-started/what-is-affitor', 'https://docs.affitor.com/', {}, 308));
   check('off: /getting-started -> 308 /', redirects(DOCS, '/getting-started', 'https://docs.affitor.com/', {}, 308));
-  check('off: /getting-started/how-it-works is still served in place', serves('/getting-started/how-it-works', '/docs/getting-started/how-it-works', false));
-  check('off: /api-reference/agent-integration -> 308 /brand/cli/quickstart', redirects(DOCS, '/api-reference/agent-integration', 'https://docs.affitor.com/brand/cli/quickstart', {}, 308));
-  check('off: /api-reference/integrations/nextjs-clerk -> 308 /api-reference/integrations/nextjs', redirects(DOCS, '/api-reference/integrations/nextjs-clerk', 'https://docs.affitor.com/api-reference/integrations/nextjs', {}, 308));
-  check('off: /api-reference/integrations/fastify -> 308 /api-reference/integrations/node-express', redirects(DOCS, '/api-reference/integrations/fastify', 'https://docs.affitor.com/api-reference/integrations/node-express', {}, 308));
-  check('off: /brand/tracking/payment-flow -> 308 /brand/tracking/tracking-overview', redirects(DOCS, '/brand/tracking/payment-flow', 'https://docs.affitor.com/brand/tracking/tracking-overview', {}, 308));
+  check('off: /getting-started/how-it-works goes directly to the new guide', redirects(DOCS, '/getting-started/how-it-works', 'https://docs.affitor.com/how-it-works', {}, 308));
+  check('off: /api-reference/agent-integration -> 308 /cli', redirects(DOCS, '/api-reference/agent-integration', 'https://docs.affitor.com/cli', {}, 308));
+  check('off: /api-reference/integrations/nextjs-clerk -> 308 /integrations/nextjs', redirects(DOCS, '/api-reference/integrations/nextjs-clerk', 'https://docs.affitor.com/integrations/nextjs', {}, 308));
+  check('off: /api-reference/integrations/fastify -> 308 /integrations/node', redirects(DOCS, '/api-reference/integrations/fastify', 'https://docs.affitor.com/integrations/node', {}, 308));
+  check('off: /brand/tracking/payment-flow -> 308 /tracking', redirects(DOCS, '/brand/tracking/payment-flow', 'https://docs.affitor.com/tracking', {}, 308));
   // Served in place: negotiation on the /docs path it maps to.
   check('off: docs host page negotiates (twin / HTML, Vary: Accept)', negotiates(DOCS, '/brand/quickstart', '/docs/brand/quickstart.md', '/docs/brand/quickstart'));
   check('off: docs host / negotiates to the index twin', negotiates(DOCS, '/', '/docs/index.md', '/docs'));
   check('off: docs host /docs/<page> negotiates', negotiates(DOCS, '/docs/brand/quickstart', '/docs/brand/quickstart.md'));
-  check('off: docs host query kept on the twin', negotiates(DOCS, '/api-reference/errors?x=1', '/docs/api-reference/errors.md?x=1', '/docs/api-reference/errors?x=1'));
+  check('off: docs host query kept on the twin', negotiates(DOCS, '/api/errors?x=1', '/docs/api/errors.md?x=1', '/docs/api/errors?x=1'));
   check('off: docs host unknown page is served from /docs as before, no twin, no Vary', () => {
     for (const [path, internalPath] of [['/no-such-page', '/docs/no-such-page'], ['/docs/no-such-page', null]]) {
       const r = run(DOCS, path, MD);
@@ -360,7 +373,11 @@ for (const status of ['301', '302']) {
     invariants();
     const to = (path, location) => redirects(DOCS, path, location, {}, Number(status));
     check(`${status}: docs host / -> affitor.com/docs`, to('/', 'https://affitor.com/docs'));
-    check(`${status}: docs host page, query kept`, to('/api-reference/errors?x=1', 'https://affitor.com/docs/api-reference/errors?x=1'));
+    check(`${status}: docs host page, query kept`, to('/api-reference/errors?x=1', 'https://affitor.com/docs/api/errors?x=1'));
+    check(`${status}: case and port match the config host rule`, redirects('DOCS.affitor.com:443', '/docs/mcp', 'https://affitor.com/docs/ai/mcp', {}, Number(status)));
+    check(`${status}: /docs/mcp in one hop`, to('/docs/mcp', 'https://affitor.com/docs/ai/mcp'));
+    check(`${status}: /mcp in one hop`, to('/mcp', 'https://affitor.com/docs/ai/mcp'));
+    check(`${status}: merged page with query`, to('/docs/use-cases?a=x&b=2', 'https://affitor.com/docs?a=x&b=2#workflows'));
     check(`${status}: trailing slash dropped`, to('/brand/quickstart/', 'https://affitor.com/docs/brand/quickstart'));
     check(`${status}: /blogger is a docs page path`, to('/blogger', 'https://affitor.com/docs/blogger'));
     check(`${status}: old /docs/<page> keeps its path`, to('/docs/brand/quickstart', 'https://affitor.com/docs/brand/quickstart'));
@@ -370,15 +387,15 @@ for (const status of ['301', '302']) {
     check(`${status}: renamed /docs/advertisers/x in one hop`, to('/docs/advertisers/quickstart', 'https://affitor.com/docs/brand/quickstart'));
     check(`${status}: /advertisers lands on the brand quickstart in one hop`, to('/advertisers', 'https://affitor.com/docs/brand/quickstart'));
     check(`${status}: /brand lands on the brand quickstart`, to('/brand', 'https://affitor.com/docs/brand/quickstart'));
-    check(`${status}: /api-reference lands on the API overview`, to('/api-reference', 'https://affitor.com/docs/api-reference/overview'));
-    check(`${status}: /errors in one hop`, to('/errors', 'https://affitor.com/docs/api-reference/errors'));
+    check(`${status}: /api-reference lands on the API overview`, to('/api-reference', 'https://affitor.com/docs/api'));
+    check(`${status}: /errors in one hop`, to('/errors', 'https://affitor.com/docs/api/errors'));
     check(`${status}: /getting-started/what-is-affitor in one hop`, to('/getting-started/what-is-affitor', 'https://affitor.com/docs'));
     check(`${status}: /getting-started in one hop`, to('/getting-started', 'https://affitor.com/docs'));
-    check(`${status}: /getting-started/how-it-works keeps its path`, to('/getting-started/how-it-works', 'https://affitor.com/docs/getting-started/how-it-works'));
-    check(`${status}: /api-reference/agent-integration lands on the CLI quickstart in one hop`, to('/api-reference/agent-integration', 'https://affitor.com/docs/brand/cli/quickstart'));
-    check(`${status}: /api-reference/integrations/nextjs-nextauth lands on the Next.js guide in one hop`, to('/api-reference/integrations/nextjs-nextauth', 'https://affitor.com/docs/api-reference/integrations/nextjs'));
-    check(`${status}: /api-reference/integrations/fastify lands on the Node.js server guide in one hop`, to('/api-reference/integrations/fastify', 'https://affitor.com/docs/api-reference/integrations/node-express'));
-    check(`${status}: /brand/tracking/payment-flow lands on Tracking Overview in one hop`, to('/brand/tracking/payment-flow', 'https://affitor.com/docs/brand/tracking/tracking-overview'));
+    check(`${status}: /getting-started/how-it-works lands on the new guide`, to('/getting-started/how-it-works', 'https://affitor.com/docs/how-it-works'));
+    check(`${status}: /api-reference/agent-integration lands on the CLI quickstart in one hop`, to('/api-reference/agent-integration', 'https://affitor.com/docs/cli'));
+    check(`${status}: /api-reference/integrations/nextjs-nextauth lands on the Next.js guide in one hop`, to('/api-reference/integrations/nextjs-nextauth', 'https://affitor.com/docs/integrations/nextjs'));
+    check(`${status}: /api-reference/integrations/fastify lands on the Node.js server guide in one hop`, to('/api-reference/integrations/fastify', 'https://affitor.com/docs/integrations/node'));
+    check(`${status}: /brand/tracking/payment-flow lands on Tracking Overview in one hop`, to('/brand/tracking/payment-flow', 'https://affitor.com/docs/tracking'));
     check(`${status}: old search API`, to('/api/search?query=x', 'https://affitor.com/docs/api/search?query=x'));
     // Only Host decides: Vercel external rewrites send the alias as Host while
     // x-forwarded-host can still carry the public host, and the reverse must not matter.

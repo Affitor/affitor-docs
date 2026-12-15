@@ -1,13 +1,34 @@
 import { source } from '@/lib/source';
+import { guide, guides } from '@/lib/docs-nav';
 import { createFromSource } from 'fumadocs-core/search/server';
 
-export const { GET } = createFromSource(source, {
+const search = createFromSource(source, {
   buildIndex(page) {
+    const item = guide(page.url);
+    const content = [item?.label, page.data.description, ...(item?.keywords ?? [])].join(' ');
     return {
       id: page.url,
       title: page.data.title,
       url: page.url,
-      structuredData: { headings: [], contents: [] },
+      structuredData: {
+        headings: page.data.structuredData?.headings ?? [],
+        contents: [{ content, heading: undefined }, ...(page.data.structuredData?.contents ?? [])],
+      },
     };
   },
 });
+
+export async function GET(request: Request) {
+  const query = new URL(request.url).searchParams.get('query')?.trim().toLowerCase();
+  const response = await search.GET(request);
+  if (!response.ok || !query) return response;
+  const exact = guides.filter(item =>
+    [item.title, item.label, ...(item.keywords ?? [])].some(term => term.toLowerCase() === query)
+  );
+  if (!exact.length) return response;
+  const matches = await response.json();
+  return Response.json([
+    ...exact.map(item => ({ id: item.url, url: item.url, type: 'page', content: item.title })),
+    ...matches.filter((match: { url: string }) => !exact.some(item => item.url === match.url)),
+  ]);
+}

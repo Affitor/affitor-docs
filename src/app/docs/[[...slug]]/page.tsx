@@ -1,190 +1,118 @@
-import { source } from '@/lib/source';
-import { getDocArticle, helpCards, useCaseCards } from '@/lib/agent-md';
-import { HELP_CATEGORIES } from '@/lib/help';
-import { HelpCenter } from '@/components/help-center';
-import { UseCases } from '@/components/use-cases';
-import { DocsPage, DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/page';
-import { findPath, flattenTree, getPageTreeRoots } from 'fumadocs-core/page-tree';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { useMDXComponents } from '@/../mdx-components';
-import { formatDay } from '@/lib/changelog';
-import { shareCard } from '@/lib/site';
-import { CopyForLLM, MarkdownIcon, ShareFeedback } from '@/components/page-actions';
+import type { ComponentPropsWithoutRef } from 'react';
+import { ArrowLeft, ArrowRight, ChevronRight } from 'lucide-react';
+import type { MDXComponents } from 'mdx/types';
+import { NextStep } from '@/components/mdx/next-step';
+import { PageMeta } from '@/components/mdx/page-meta';
+import { Flow, FlowStep } from '@/components/mdx/flow';
+import { VerifySuccess } from '@/components/mdx/verify-success';
+import { ParamList, ParamField } from '@/components/mdx/param-field';
+import { CodeGroup } from '@/components/mdx/code-group';
+import { AgentPrompt } from '@/components/mdx/agent-prompt';
+import { Callout } from '@/components/mdx/callout';
+import { source } from '@/lib/source';
+import { contextFor } from '@/lib/docs-nav';
+import { getDocArticle } from '@/lib/agent-md';
+import { DOCS_URL, shareCard } from '@/lib/site';
+import { DocsShell } from '@/components/docs-shell';
+import { StepMedia } from '@/components/docs/step-media';
+import { ExploreGrid, WorkflowTable } from '@/components/docs/home';
+import { ActiveHeading, CodeBlock, PageTools } from '@/components/docs/reading';
 
-// Docs pages live under /docs: https://affitor.com/docs/<slug> proxies here
-// (dashboard multi-zone rewrite), and /docs is the landing page.
-function markdownPath(slug: string[] = []) {
-  return `/docs/${slug.join('/') || 'index'}.md`;
+type Props = { params: Promise<{ slug?: string[] }> };
+type Page = NonNullable<ReturnType<typeof source.getPage>>;
+const labels: Record<string, string> = {
+  js: 'JavaScript', javascript: 'JavaScript', ts: 'TypeScript', typescript: 'TypeScript',
+  bash: 'Bash', shell: 'Bash', json: 'JSON', html: 'HTML', python: 'Python', text: 'Text',
+};
+
+function Pre(props: ComponentPropsWithoutRef<'pre'> & { 'data-language'?: string }) {
+  const lang = props['data-language'] ?? 'text';
+  return <CodeBlock language={labels[lang] ?? lang.toUpperCase()}><pre {...props} tabIndex={0} /></CodeBlock>;
 }
 
-/** The sidebar group a page sits under (a `---Group---` separator in meta.json), shown as the eyebrow. */
-function groupLabel(url: string) {
-  const path = findPath(source.pageTree.children, (node) => node.type === 'page' && node.url === url) ?? [];
-  const separator = path.filter((node) => node.type === 'separator').pop();
-  return typeof separator?.name === 'string' ? separator.name : undefined;
-}
+const components: MDXComponents = {
+  NextStep, PageMeta, Flow, FlowStep, VerifySuccess, ParamList, ParamField, CodeGroup, AgentPrompt, Callout,
+  pre: Pre, StepMedia, ExploreGrid, WorkflowTable, HomeMarkdown: () => null,
+  h3: ({ id, children }) => <h3 id={id}><a href={'#' + id}>{children}</a></h3>,
+  a: props => <a {...props} />,
+  table: props => <div className="ad-table" tabIndex={0}><table {...props} /></div>,
+};
 
-/**
- * Previous / next in sidebar order, within the page's own tab. Only the tree's own pages count: a
- * pointer link (no $ref, e.g. MCP server under API Reference and Partners) leads into another tree.
- * The tree's `fallback` holds pages no meta.json lists, from every tab mixed together, so it is left
- * out: a page that is only there gets no neighbours instead of links into another tab.
- */
-function neighbours(url: string) {
-  for (const root of getPageTreeRoots({ ...source.pageTree, fallback: undefined })) {
-    const pages = flattenTree(root.children).filter((node) => node.$ref);
-    const i = pages.findIndex((node) => node.url === url);
-    if (i !== -1) return { previous: pages[i - 1], next: pages[i + 1] };
-  }
-  return {};
-}
-
-export default async function Page(props: { params: Promise<{ slug?: string[] }> }) {
-  const params = await props.params;
-  const page = source.getPage(params.slug);
-  if (!page) notFound();
-
-  const article = getDocArticle(page);
-
-  if (page.data.articles) {
-    // The help home: hero, search, chips and cards, full width (globals.css drops the left nav when
-    // the page carries .aff-help). Same shell, tab row on top; no rail, no page footer.
-    const cards = helpCards(page.data.articles);
-    return (
-      <DocsPage
-        data-page-id={article.id}
-        className="aff-help"
-        full
-        breadcrumb={{ enabled: false }}
-        footer={{ enabled: false }}
-        tableOfContent={{ enabled: false }}
-        tableOfContentPopover={{ enabled: false }}
-      >
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: article.jsonLd }} />
-        <HelpCenter
-          title={page.data.title}
-          description={page.data.description}
-          cards={cards}
-          categories={HELP_CATEGORIES.filter((category) => cards.some((card) => card.category === category))}
-        />
-      </DocsPage>
-    );
-  }
-
-  if (page.data.use_cases) {
-    // The use cases home: hero and one card per use case, full width with no left nav, like the
-    // help home (globals.css drops the left nav for .aff-usecases).
-    return (
-      <DocsPage
-        data-page-id={article.id}
-        className="aff-usecases"
-        full
-        breadcrumb={{ enabled: false }}
-        footer={{ enabled: false }}
-        tableOfContent={{ enabled: false }}
-        tableOfContentPopover={{ enabled: false }}
-      >
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: article.jsonLd }} />
-        <UseCases title={page.data.title} description={page.data.description} cards={useCaseCards(page.data.use_cases)} />
-      </DocsPage>
-    );
-  }
-
-  const MDX = page.data.body;
-  const md = markdownPath(params.slug);
-  const group = groupLabel(page.url);
-  // A use case page (spec §7.4, mock U2): the doc page with no left nav and no rail, a breadcrumb
-  // back to the use cases home instead of the eyebrow, and no previous / next.
-  const useCase = page.data.use_case;
-  const { previous, next } = useCase ? { previous: undefined, next: undefined } : neighbours(page.url);
-
-  return (
-    <DocsPage
-      data-page-id={article.id}
-      className={useCase ? 'aff-usecase' : undefined}
-      toc={page.data.toc}
-      full={page.data.full}
-      breadcrumb={{ enabled: false }}
-      footer={{ enabled: false }}
-      // Below the rail breakpoint the actions sit under the title (mock P1), not in an "On this page" bar.
-      tableOfContentPopover={{ enabled: false }}
-      // The right rail is "On this page" only. Each page action appears once: Copy for LLM under the title,
-      // Share feedback in the page footer, the one place it shows on every page and at every width (the rail is
-      // hidden on narrow screens and on use case pages).
-      tableOfContent={useCase ? { enabled: false } : { single: true }}
-    >
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: article.jsonLd }} />
-      <header className="aff-page-head">
-        {useCase ? (
-          <nav aria-label="Breadcrumb" className="aff-crumbs">
-            <Link href="/docs/use-cases">Use cases</Link>
-            <span aria-hidden>›</span>
-            <span aria-current="page">{useCase.name}</span>
-          </nav>
-        ) : group ? (
-          <p className="aff-eyebrow">{group}</p>
-        ) : null}
-        <DocsTitle className="aff-title">{page.data.title}</DocsTitle>
-        <DocsDescription className="aff-description">{page.data.description}</DocsDescription>
-        <div className="aff-page-actions">
-          <CopyForLLM href={md} className="aff-action" />
-          <a href={md} className="aff-action">
-            <MarkdownIcon />
-            View as Markdown
-          </a>
-        </div>
-      </header>
-      <DocsBody>
-        <MDX components={useMDXComponents({})} />
-      </DocsBody>
-      <footer className="aff-page-foot">
-        <div className="aff-page-foot-row">
-          <ShareFeedback className="aff-btn aff-btn-secondary aff-btn-sm" />
-          {/* Terms pages state their own "Last updated" in the header line (checked to match). */}
-          {page.data.kind !== 'terms' ? (
-            <p className="aff-updated">Last updated {formatDay(page.data.last_updated)}</p>
-          ) : null}
-        </div>
-        {previous || next ? (
-          <nav className="aff-page-nav" aria-label="Previous and next pages">
-            {previous ? (
-              <Link href={previous.url} className="aff-page-nav-card">
-                <span>Previous</span>
-                <span>{previous.name}</span>
-              </Link>
-            ) : null}
-            {next ? (
-              <Link href={next.url} className="aff-page-nav-card aff-page-nav-next">
-                <span>Next</span>
-                <span>{next.name}</span>
-              </Link>
-            ) : null}
-          </nav>
-        ) : null}
-      </footer>
-    </DocsPage>
+function DocsArticle({ page }: { page: Page }) {
+  const { group, section, previous, next, item } = contextFor(page.url);
+  const Body = page.data.body;
+  if (page.url === '/docs') return <article data-page-id={item?.id} className="ad-home"><Body components={components} /><PageTools href="/docs/index.md" compact /></article>;
+  const outline = page.data.toc.filter(entry => entry.depth <= 3);
+  const label = item?.breadcrumb || section?.title || item?.label || page.data.title;
+  const audience = item?.audience || group?.title;
+  const byRole: Record<string, string> = { Brands: 'run-a-program', Partners: 'earn-as-a-partner', Developers: 'connect-your-product' };
+  const roleId = audience && byRole[audience];
+  const outlineLinks = outline.map(entry =>
+    <a href={entry.url} key={entry.url} data-level={entry.depth}>{entry.title}</a>
   );
+  const articleComponents: MDXComponents = {
+    ...components,
+    h2: ({ id, children }) => <>
+      {outline[0]?.url === '#' + id && <details className="ad-small-outline">
+        <summary>On this page<ChevronRight /></summary>
+        <nav aria-label="Sections">{outlineLinks}</nav>
+      </details>}
+      <h2 id={id}><a href={'#' + id}>{children}</a></h2>
+    </>,
+  };
+  const breadcrumbs = {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Docs', item: DOCS_URL },
+      { '@type': 'ListItem', position: 2, name: page.data.title, item: getDocArticle(page).url },
+    ],
+  };
+  return <div className="ad-reader">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, '\\u003c') }} />
+    <article data-page-id={item?.id} className="ad-article">
+      <nav aria-label="Breadcrumb" className="ad-crumb">
+        <a href="/docs">Docs</a><ChevronRight />{roleId ? <a href={'/docs#' + roleId}>{audience}</a> : audience}<ChevronRight /><span>{label}</span>
+      </nav>
+      <h1>{page.data.title}</h1>
+      <div className="ad-prose"><Body components={articleComponents} /></div>
+      <nav className="ad-neighbours" aria-label="Previous and next pages">
+        {previous && <a href={previous.url}><ArrowLeft />{previous.label}</a>}
+        {next && <a href={next.url}>{next.label}<ArrowRight /></a>}
+      </nav>
+    </article>
+    <aside className="ad-toc">
+      {outline.length > 0 && <>
+        <strong>On this page</strong>
+        <nav aria-label="On this page">
+          {outlineLinks}
+        </nav>
+        <ActiveHeading />
+      </>}
+      <PageTools href={page.url + '.md'} />
+    </aside>
+  </div>;
 }
 
-export async function generateStaticParams() {
-  return source.generateParams();
-}
-
-export async function generateMetadata(props: { params: Promise<{ slug?: string[] }> }) {
-  const params = await props.params;
-  const page = source.getPage(params.slug);
+export default async function DocsPage({ params }: Props) {
+  const page = source.getPage((await params).slug);
   if (!page) notFound();
+  return <DocsShell url={page.url}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: getDocArticle(page).jsonLd }} />
+    <DocsArticle page={page} />
+  </DocsShell>;
+}
 
+export function generateStaticParams() { return source.generateParams(); }
+
+export async function generateMetadata({ params }: Props) {
+  const page = source.getPage((await params).slug);
+  if (!page) notFound();
+  const { title, description } = page.data;
   return {
-    title: page.data.title,
-    description: page.data.description,
-    openGraph: { title: page.data.title, description: page.data.description, images: [shareCard(page.data.title)] },
-    twitter: { card: 'summary_large_image', title: page.data.title, images: [shareCard(page.data.title).url] },
-    alternates: {
-      canonical: getDocArticle(page).url,
-      // machine-readable markdown twin of this page
-      types: { 'text/markdown': markdownPath(params.slug) },
-    },
+    title: { absolute: title + ' · Affitor Docs' }, description,
+    openGraph: { title, description, images: [shareCard(title)] },
+    twitter: { card: 'summary_large_image', title, description, images: [shareCard(title).url] },
+    alternates: { canonical: getDocArticle(page).url, types: { 'text/markdown': page.url === '/docs' ? '/docs/index.md' : page.url + '.md' } },
   };
 }
