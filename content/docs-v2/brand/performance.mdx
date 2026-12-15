@@ -1,0 +1,77 @@
+---
+title: "Read and compare program results"
+description: "Compare clicks, signups, revenue and commissions by partner. Use matching date ranges to explain changes in performance."
+kind: guide
+last_updated: "2026-12-15"
+---
+
+Open **Dashboard** to see how a program performed over time. To find the partners bringing in the most revenue, open **Partners → Active** and sort by **Revenue**. The dashboard's date range doesn't carry over to the partner list.
+
+## Read the chart [#read-the-chart]
+
+1. Check the program name. Choose **Last 7 days**, **Last 30 days**, **Last 90 days** or **All time**. Affitor remembers your selection in this browser.
+2. Select a metric. Hover over a point to read that day's value. Move away to return to the period total.
+3. Check what the metric counts before comparing it with another number.
+
+| Metric | What counts |
+| --- | --- |
+| Revenue | The value of paid referral sales in the period |
+| Partners | Partners who joined during the period |
+| Clicks | Recorded visits through referral links |
+| Sign Ups | Referred customers who signed up, including those who later bought |
+| Paid Customers | Customers whose first purchase fell in the period |
+
+For example, a new customer pays $50 and an existing customer renews for $50. If both payments qualify, revenue rises by $100 and **Paid Customers** rises by one.
+
+If you see clicks and no signups, [check signup tracking](/docs/tracking/signups). Test clicks and test purchases stay out of live results. In **Action Center**, choose **View all** to [review pending applications](/docs/brand/partners).
+
+## Compare partners [#compare-partners]
+
+In the table with **Status** and **Group**, select **Revenue** until the largest amounts appear first. Use search to find one partner, then open their row for details.
+
+- On desktop, **Active** sorts by **Clicks**, **Sign ups**, **Revenue** and **Date** joined. **Partner** and **Commission** are display columns.
+- On a phone, **Active** shows **Partner** and **Revenue**. You can sort by revenue.
+- In **Removed**, the date records removal and has no sort control.
+
+<StepMedia name="partners" alt="The Active partners table sorted by revenue with Matt Donahue first." />
+
+*Revenue is sorted from high to low. Compare each row with the example below.*
+
+**Partner revenue · USD**
+
+| Partner | Clicks | Revenue |
+| --- | ---: | ---: |
+| Matt Donahue | 2,147 | $3,846.75 |
+| Jess K. | 3,862 | $2,619.00 |
+| Dre Porter | 1,241 | $1,473.50 |
+| Colleen Walsh | 775 | $728.95 |
+| kev.park | 981 | $519.00 |
+| Nina Torres | 308 | $217.25 |
+
+Together these partners brought in $9,404.45. Jess had the most clicks. Matt brought in the most revenue.
+
+## Compare dates [#date-comparison]
+
+The percentage beside the chart compares the selected metric with the preceding period. Going from $80 to $100 shows a 25% increase. Growth from zero has no percentage. Two zero totals give 0%. The chart rounds to whole percentages, so small changes can also display as 0%.
+
+**Last 7 days** covers seven dates through the current time. For example, at noon UTC on May 8, it starts at noon UTC on May 2. The comparison covers the six days immediately before that start. For a campaign report, remember that the first and last dates can be partial days.
+
+### Dashboard data reference [#dashboard-data-reference]
+
+`GET /api/tracking/performance/:programId` requires an active team member's signed-in dashboard session. A program API key won't work here.
+
+| Input | How dates are calculated |
+| --- | --- |
+| Both `dateFrom` and `dateTo` | These timestamps take priority. The comparison length is the elapsed time rounded up to whole 24-hour days. The dashboard sends 6, 29 or 89 elapsed days for its three numbered presets. |
+| Only `period` | `7d` (default), `30d` and `90d` go back that many full days from now. |
+| `period=all` without dates | Starts at program creation, falling back to 365 days ago. The comparison spans 365 days before the start. |
+
+Check `meta.dateFrom`, `meta.dateTo` and `meta.previousPeriod` for the actual boundaries. The previous period ends one millisecond before the current one starts.
+
+Daily `data` rows use UTC dates. Read `metrics.totalSales` for paid transactions. The daily `sales` field stays at zero. In `metrics`, `conversionRate` divides first purchases by clicks and multiplies by 100. `averageOrderValue` divides revenue by first purchases. Both return zero when their denominator is zero.
+
+The totals include `totalClicks`, `totalLeads`, `totalConversions`, `totalRevenue`, `totalPartners` and `totalPartnersCommission`. Each comparison, such as `revenueTrend`, gives the earlier value in `previous`, the absolute percentage to one decimal in `trend` and the direction in `trendDirection` (`up`, `down` or `stable`). An increase from zero returns `null` for the percentage.
+
+If you get an access error, sign in again and check [your membership](/docs/brand/team-roles). For an invalid period, check the four accepted values above. If a server error persists, [contact support](/docs/help/contact) with the program and dates.
+
+<NextStep title="Diagnose missing tracking events" description="Find the first missing click, signup or sale and check the corresponding tracker, customer ID or payment event." href="/docs/tracking/diagnostics" />

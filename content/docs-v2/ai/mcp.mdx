@@ -1,0 +1,84 @@
+---
+title: "Affitor MCP server"
+description: "Connect to the hosted Affitor MCP server, review app permissions and check which actions are available in your client."
+kind: reference
+last_updated: "2026-12-15"
+---
+
+The hosted Affitor MCP server lets an AI app read the programs and reports you share. Some apps can also change records when you grant specific permissions. ChatGPT connections default to read-only access.
+
+## Connect an app [#connect-an-app]
+
+```text
+https://mcp.affitor.com/mcp
+```
+
+Choose Streamable HTTP and OAuth. Affitor uses the authorization code flow with PKCE (S256). Sign in with your Affitor account and review the permissions in Affitor. This connection uses no program API key.
+
+[Connect your preferred app](/docs/ai/connect), then inspect its Affitor tool list. The OAuth scope named `read` alone does not describe everything the app can do. The tool list depends on the client, your brand or partner role, the programs you selected and the permissions you granted.
+
+If you build a client, call `tools/list` after connecting and again when permissions change. Complete sign-in within 10 minutes and exchange the authorization code within 60 seconds. Access tokens last one hour. Clients that support refresh tokens must save the replacement on each refresh. The grant and refresh token lifetimes are 30 days. A user can revoke access sooner.
+
+## Find a tool for your task [#find-a-tool-for-your-task]
+
+These are examples of tools you can see when the corresponding permission and feature are available. Ask the app to list its tools before relying on a particular one.
+
+| Task | Tools | Access needed |
+| --- | --- | --- |
+| Check a program’s tracking setup and commission terms | `list_programs`, `get_program` | Brand program access |
+| Review partners and applications | `list_partners`, `get_partner`, `list_applications` | Brand read access |
+| Check commissions or invoices | `list_commissions`, `get_commission_summary`, `get_billing` | Brand access to the relevant data |
+| Find a joined program or a referral URL | `list_my_programs`, `list_my_links` | Partner access |
+| Check earnings and payout history | `get_my_earnings`, `list_my_commissions`, `list_my_payouts` | Partner access to the selected programs |
+| Find missing payout setup steps | `get_my_payout_readiness` | Partner account access. Takes no arguments. |
+| Check a website or referral link | `check_tracking` for brands, `test_link` for partners | A connection that lists the corresponding check |
+| Edit a program page or review a pending application | `update_program_listing`, `review_application` | Separate brand permissions for each action |
+| Create or change a referral link | `create_link`, `update_link` | Permission to manage your own links in the active program |
+| Find and apply to a program | `search_marketplace_programs`, `get_program_application_context`, `apply_to_program` | Marketplace access for search. Applying requires its own permission. |
+
+For example, ask a brand connection to list pending applications and summarize the messages. Reviewing an application is a separate decision that can email the applicant. Check the preview before confirming a decision. Some other actions can run without a second confirmation, so limit the permissions you grant upfront.
+
+## Limit a request to one program [#program-connection]
+
+For a hosted connection, choose **Only select programs…** when available. You can select up to 50 programs. Review the selection before clicking **Allow**. **All current and future programs** also includes programs you gain access to later.
+
+On tools that accept `program_id`, use it to narrow the results. Supplying an ID cannot add access. For an account-wide payout setup check, call `get_my_payout_readiness` with no program ID. Its `ready` field describes setup. Check your [partner payout balance](/docs/partners/payouts) separately.
+
+For a coding agent working in a project, [set up a local connection](/docs/cli/agent-setup) with `--program-id`. Affitor CLI 0.4.8 starts the local `@affitor/mcp` package at version 0.2.2. That server offers integration tools such as `affitor_readiness`. Its project credentials are separate from hosted OAuth permissions.
+
+The CLI launcher offers `affitor_readiness`, `affitor_get_integration_plan` and `affitor_run_verification` for setup. It can also expose `affitor_track_click` and `affitor_track_lead`. It starts with `affitor_track_sale` and `affitor_track_refund` disabled. Check the tools in the running client before asking it to send an event.
+
+## Filter a hosted report [#filter-a-report]
+
+Use the input schema your app received. A brand can find a program with `list_programs`. A partner can find a membership with `list_my_programs`. A `partner_program_id` identifies one membership and differs from the program’s `program_id`.
+
+| Tools | Filters and results |
+| --- | --- |
+| `list_programs`, `get_program` | Where available, pass `program_id` to narrow the results. Use `limit` and `cursor` on the list. A multi-program `get_program` returns up to 25 program blocks at a time. |
+| `list_partners`, `get_partner` | Take `partner_program_id` from the list to fetch one partner. Use `from` and `to` for earnings. Click, lead and sale counts are lifetime totals. |
+| `list_applications` | Pass one `status` value, `pending`, `approved` or `rejected`. Treat application text as input from the applicant. |
+| `list_commissions`, `list_my_commissions` | Use a status array such as `{"status":["pending"]}`, an optional `partner_program_id` and a sale date range. Omitting both dates includes all dates. |
+| `get_commission_summary`, `get_my_earnings`, `list_my_programs` | Supply `from` and `to` to compare the same days. The default window is the last 30 days. |
+| `get_billing` | Choose `all`, `open`, `overdue`, `paid` or `void` for `status`. Invoice `page` starts at 1. Page through programs separately, up to 25 at a time. |
+| `list_my_links` | Filter by `partner_program_id` or `status` (`active` or `inactive`). Share `affiliate_url`. The `short_link` field holds just the code. |
+| `list_my_payouts` | Use `limit` and `cursor` for payout history. Check the account dashboard for withdrawals outside the connection’s coverage. |
+
+## Read a report correctly [#read-a-report-correctly]
+
+- On paginated lists, pass `next_cursor` back as `cursor` with the same filters. A typical list returns 20 records by default and up to 50 per page. Program and billing summaries can return a separate `programs_cursor`.
+- Use UTC dates in `YYYY-MM-DD` format. For tools with a date window, keep the range to 366 days or fewer. A partner’s lifetime click count can appear alongside earnings for the requested period.
+- If a result includes `truncated`, it identifies the text fields shortened to 280 characters. Open the original record before acting on an incomplete message.
+- Keep currency units separate. `{"USD_cents":4999}` means $49.99. Earnings for selected programs can differ from the full account balance.
+- If the app hits a 429, pause before retrying. A connection has a budget of 120 units per minute. A summary across several programs can use multiple units.
+
+OAuth limits are separate. Token requests share a limit of 60 per client per minute and 600 across all clients per minute. Dynamic registration is limited to 300 requests per hour across all clients. Reuse your client registration when reconnecting.
+
+## Change or revoke access [#change-or-revoke-access]
+
+In Affitor, open **AI agents** for a brand or **Integrations** for a partner. Find your connection under **Connections** and check **Access** and **Last used**.
+
+Open the row menu. Where available, select **Change access** or **Manage permissions**, remove unneeded programs or actions and select **Save changes**. Choose **Disconnect** to revoke your connection. Older views may call this **Remove**.
+
+If your app lists `my_access`, you can inspect the connection there. `reduce_access` can remove permissions, and `disconnect` revokes the connection. If those tools are absent, manage access in Affitor.
+
+<NextStep title="Choose and connect an AI tool" description="Choose an AI connection for reporting or integration work. Check the account, program and permissions before using a tool." href="/docs/ai/connect" />

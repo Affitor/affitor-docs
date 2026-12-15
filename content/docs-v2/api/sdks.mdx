@@ -1,0 +1,115 @@
+---
+title: "Choose an SDK"
+description: "Choose an Affitor SDK for your app, map its fields to the HTTP API and handle rate limits and retries."
+kind: reference
+last_updated: "2026-12-15"
+---
+
+Install `@affitor/sdk` once for JavaScript or TypeScript. Load the tracker in the browser with your public program ID. Use the server client with a private program key to confirm signups, report payments and handle refunds.
+
+```bash
+npm install @affitor/sdk@2.1.5
+```
+
+## Pick the right import [#pick-the-right-import]
+
+| Where your code runs | Import | What to use |
+| --- | --- | --- |
+| Browser | `@affitor/sdk` | `loadAffitor(programId)` loads the hosted tracker. |
+| Browser with deferred loading | `@affitor/sdk/pure` | Call the same loader when you are ready to start tracking. |
+| React | `@affitor/sdk/react` | `AffitorProvider` and `useAffitor()` share the tracker with components. |
+| Node.js server | `@affitor/sdk/server` | The `Affitor` client sends tracking requests and reads readiness. |
+
+You can also [install the browser script directly](/docs/tracking/clicks) without npm. Use one installation method per page.
+
+## Capture the referral in the browser [#capture-the-referral-in-the-browser]
+
+Replace `42` with your program ID. Load the tracker on the landing page and read the click ID when the visitor signs up.
+
+```typescript
+import { loadAffitor } from '@affitor/sdk'
+
+const tracker = await loadAffitor(42)
+
+export function referralAtSignup() {
+  return tracker?.getClickId() ?? null
+}
+```
+
+The loader reuses its first promise and resolves to null during server rendering. A visitor without a tracked referral may also have no click ID. Pass an available ID to your backend with the signup.
+
+Pass an options object as the second argument to `loadAffitor`. Use `debug: true` for test tracking, `env: 'production'` (default) or `env: 'local'` for the script preset. A trusted `scriptUrl` overrides the preset. Set the options before the first call and handle a rejected promise if the script fails to load.
+
+In React, pass `programId` and the same options as props to `AffitorProvider`. Read the instance with `useAffitor()`. For a standalone component use `useLoadAffitor(programId, { debug: true })`, which also accepts `scriptUrl`. Both hooks can return `null` while loading.
+
+### Browser methods [#browser-methods]
+
+| Method | When to use it |
+| --- | --- |
+| `init({ programId, debug })` | Initialize the tracker directly. The loader already does this for you. |
+| `consent(true)`, `consent(false)` | Grant consent or withdraw it and clear tracking cookies. Set up [consent mode](/docs/tracking/clicks#consent) before loading the script when required. |
+| `getClickId()` | Read the referral click or `null`. Send it to the server when the visitor registers. |
+| `getVisitorId()` | Read the visitor ID or `null`. Use `affitor_visitor_id` in checkout metadata for source reporting. Keep the click ID for referrals. |
+| `getData()` | Read `clickId`, `programId`, `hasAttribution` and `affiliateUrl` together. |
+| `signup(customerKey, email)` | Send a browser lead when a click exists. Browser signups are provisional by default. With `debug: true` this sends a test event. |
+| `trackLead({ customer_key, email })` | Older browser alias for `signup`. Also accepts `user_id` in place of `customer_key`. Use `signup` for new browser code. |
+| `trackTest()` | Send a test click in debug mode when tracking is allowed. Use `trackTest({ step_id: 'referrals', customer_key: 'test_031' })` for a test lead. |
+
+For a cookie domain override, use the [tracker script settings](/docs/tracking/clicks).
+
+## Test a server request [#test-a-server-request]
+
+Set `AFFITOR_API_KEY` privately on your server. This example sends a test lead with synthetic values. Node.js 18 and later provide `fetch`. If your runtime lacks it, pass a compatible `fetch` implementation to the constructor.
+
+```typescript
+import Affitor from '@affitor/sdk/server'
+
+const apiKey = process.env.AFFITOR_API_KEY
+if (!apiKey) throw new Error('Missing program key')
+
+const client = new Affitor({ apiKey, maxRetries: 3 })
+const result = await client.trackLead({
+  customerExternalId: 'test_customer_031',
+  additionalData: { test_mode: true }
+})
+
+if (!result.ok) throw new Error(result.error ?? 'Request failed')
+const body = result.data as { data?: { test_mode?: boolean } } | null
+if (body?.data?.test_mode !== true) throw new Error('Expected a test lead')
+```
+
+## Choose a server method [#choose-a-server-method]
+
+| Method | Inputs and checks |
+| --- | --- |
+| `trackClick` | Supply `affiliateUrl` with the real partner code for an ordinary click. This method sends no Bearer header. Use [HTTP](/docs/api/track-click) to pass `program_id` or test a reserved link. |
+| `trackLead` | For a first live signup, send `clickId` and `customerExternalId` together. A new customer ID alone cannot match a referral. |
+| `trackSale` | Send `invoiceId`, positive integer `amount`, `currency` and a linked `customerExternalId` or `clickId`. Include tax in the amount and pass `taxCents` in the same unit. Check the [sale response](/docs/api/track-sale) even on HTTP 200. |
+| `trackRefund` | Reuse the sale’s `invoiceId`. Omit `refundAmountCents` only to refund the remaining amount. For sales recorded from November 5, 2026 at 16:00 UTC with a commission to reverse, a zero amount returns HTTP 400. Use the [refund API](/docs/api/track-refund) for distinct `refund_id` values on equal partial refunds. |
+| `readiness` | Use a full-access live key. This method returns the [program readiness result](/docs/api/readiness) directly and throws `AffitorApiError` on non-2xx responses. |
+
+The server constructor takes an `AffitorOptions` object. Supply `apiKey` and optionally `apiUrl` (defaults to `https://api.affitor.com`), `fetch` and a nonnegative integer `maxRetries`. Use a trusted API base.
+
+### Match SDK inputs to HTTP fields [#server-inputs]
+
+The server client sends `customerExternalId` as `customer_key` and `clickId` as `click_id`. For a sale or refund, `invoiceId` becomes `transaction_id`. Reuse the same ID on retries.
+
+| Method | Additional inputs |
+| --- | --- |
+| `trackClick` | `pageUrl`, `referrerUrl` and `existingClickId` carry page and prior click context. |
+| `trackLead` | `email`, `eventName` and `additionalData`. Use `additionalData.test_mode` for a test lead. |
+| `trackSale` | `amount` and `taxCents` map to `amount_cents` and `tax_cents`. Set `saleType` to `payment` or `subscription`. Other fields are `eventName`, `isRecurring`, `subscriptionId` and `subscriptionInterval` (`monthly`, `quarterly` or `annual`). |
+| `trackRefund` | `refundAmountCents` and `refundReason` map to `refund_amount_cents` and `refund_reason`. |
+| `readiness` | Call `readiness({ forceRecheck: true })` to request a fresh tracker check. |
+
+Input checks such as a missing `invoiceId` can throw before the request starts. Tracking requests return an `AffitorResponse<T>` with `ok`, `status`, nullable `data` and an optional `error` string. For a readiness HTTP error, inspect `AffitorApiError.status` and `body`, plus `code` and `retryAfterSeconds` when present.
+
+Treat sales and refunds sent with live keys as real. For a test sale with `livemode: false`, use the [HTTP example](/docs/api/test-mode).
+
+## Handle rate limits [#rate-limits]
+
+In version 2.1.5, `trackSale` and `trackRefund` retry HTTP 429 up to three times by default. The SDK uses `Retry-After`, then `error.retry_after_seconds`, then waits of 1, 2 and 4 seconds. If one wait would exceed 60 seconds, it returns the 429. Three waits can take about three minutes.
+
+Set `maxRetries: 0` to disable those retries. Clicks, leads, readiness and other HTTP statuses do not use this retry loop. For tracking methods, status 0 means the request failed at the network level. Bound any additional retries and preserve payment identifiers.
+
+<NextStep title="Connect signups to sales in Node.js" description="Use Express or Fastify to report a signup and handle a confirmed Stripe Checkout payment from a Node.js server." href="/docs/integrations/node" />

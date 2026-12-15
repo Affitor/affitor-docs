@@ -1,0 +1,43 @@
+---
+title: "How Affitor works"
+description: "Follow a customer from a partner link to a paid order. See where a click, signup, sale and commission appear in Affitor."
+kind: concept
+last_updated: "2026-12-15"
+---
+
+A brand offers a reward for bringing in customers. A partner shares a personal link. Affitor uses the referral and payment records to determine which partner, if any, earns a commission.
+
+## Follow one customer [#follow-one-customer]
+
+Visit (Matt’s link) → Signup (Customer matched) → Order ($80 eligible) → Reward ($16 at 20%)
+
+Example of a qualifying order. Commission approval and withdrawal come later.
+
+Imagine Matt shares a tutorial with his partner link. A reader clicks it, creates an account and buys a plan. Here’s the successful path for a program that pays on purchases.
+
+1. **Click**. The website reads Matt’s referral code and records the visit. The program’s attribution rules determine which referral can qualify.
+2. **Signup**. The product connects the referral to the customer’s account. The same customer identifier can connect later payments to that account.
+3. **Payment**. A connected payment provider or the brand’s server reports a successful charge. The program checks the match, the time window and the partner’s eligibility.
+4. **Commission**. Suppose the eligible amount is $80 and Matt’s group earns 20% on this purchase. His commission is $16. A refund can change the amount.
+5. **Payout**. Once the commission clears the applicable checks and the brand pays the related invoice, Matt can check his available balance. His withdrawal is a separate transaction.
+
+A program can also reward other actions. Always read the program terms before estimating a reward.
+
+## Know which record to check [#know-which-record-to-check]
+
+| Question | Look here |
+| --- | --- |
+| Did someone follow the link? | The partner’s [program results](/docs/partners/dashboard) or the brand’s [tracking diagnostics](/docs/tracking/diagnostics). |
+| Did the brand report the purchase? | The payment record and the [sale response](/docs/api/track-sale#response). |
+| Why is a reward pending? | The brand’s [commission rules](/docs/brand/commission-rules) and [approval process](/docs/brand/commissions). |
+| Was a transfer sent? | A completed withdrawal in [Payout history](/docs/partners/payouts#history). |
+
+## Choose who connects tracking [#choose-who-connects-tracking]
+
+A brand can [choose a payment integration](/docs/brand/integrations) or have a developer [report payments from a server](/docs/tracking/server). Pick one reporting path for each charge.
+
+If you work with a coding agent, the [CLI](/docs/cli) can examine your project and guide setup. You or the coding agent still need to make and review the application changes. A successful test shows that the test events reached Affitor. To check a live referral, follow a real payment through the records above.
+
+For a first launch, [start the brand checklist](/docs/brand/quickstart). To promote a product instead, [join a program](/docs/partners/join).
+
+<NextStep title="Launch your first affiliate program" description="Set a partner reward, connect your site and checkout, and verify a referral before inviting partners to your first program." href="/docs/brand/quickstart" />

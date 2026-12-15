@@ -1,0 +1,139 @@
+---
+title: "Check program readiness"
+description: "Read the first readiness blocker, correct your program settings and distinguish a passing test from a real sale."
+kind: reference
+last_updated: "2026-12-15"
+---
+
+Read `blocker` to find the first setup step that needs attention. A program can pass verification with a test chain. To check whether a real sale reached Affitor, look at `last_event_at.sale`.
+
+**GET** `https://api.affitor.com/api/v1/programs/me/readiness`
+
+## Request a status check [#request-a-status-check]
+
+Use a live [program key](/docs/brand/api-keys) with **Full access** on your server. The key selects the program, so leave `me` in the URL. There is no request body. A legacy test key or a **Tracking only** key cannot read readiness.
+
+Set `AFFITOR_API_KEY` to the full access key on your server. For Node.js 18 or later, run `npm install @affitor/sdk@2.1.5` and save the example as a `.mjs` file.
+
+<CodeGroup>
+
+```bash
+curl -sS -X GET https://api.affitor.com/api/v1/programs/me/readiness \
+  -H "Authorization: Bearer ${AFFITOR_API_KEY:?Set AFFITOR_API_KEY}"
+```
+
+```js
+import { Affitor, AffitorApiError } from '@affitor/sdk/server'
+
+const affitor = new Affitor({ apiKey: process.env.AFFITOR_API_KEY })
+
+try {
+  console.log(await affitor.readiness())
+} catch (error) {
+  if (!(error instanceof AffitorApiError)) throw error
+  console.log(error.status, error.body)
+}
+```
+
+```python
+import json
+import os
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+request = Request(
+    "https://api.affitor.com/api/v1/programs/me/readiness",
+    method="GET",
+    headers={
+        "Authorization": "Bearer " + os.environ["AFFITOR_API_KEY"],
+    },
+)
+
+try:
+    with urlopen(request, timeout=15) as response:
+        print(response.status, json.load(response))
+except HTTPError as error:
+    print(error.code, error.read().decode())
+```
+
+</CodeGroup>
+
+The check reads the program’s status without sending a new tracking event. A [connected program agent](/docs/cli/agent-setup) can check readiness with its own credentials.
+
+## Interpret a successful check [#interpret-a-successful-check]
+
+Here is a program that passed with test data. Its real event counts are still zero.
+
+```json
+{
+  "program_id": 42,
+  "state": "integration_verified",
+  "integration_verified": true,
+  "blocker": null,
+  "gates": {
+    "profile": { "status": "pass" },
+    "economics": { "status": "pass" },
+    "payout": { "status": "pass", "mode": "stripe" },
+    "payments": { "status": "pass", "method": "stripe_connect" },
+    "tracking": {
+      "status": "pass",
+      "detail": "tracker_installed",
+      "checked_at": "2026-11-16T16:30:00.000Z",
+      "last_test_click_at": null
+    },
+    "live": {
+      "status": "pass",
+      "test_chain": {
+        "click": "attributed",
+        "lead": "attributed",
+        "sale": "attributed"
+      }
+    }
+  },
+  "last_event_at": { "click": null, "lead": null, "sale": null },
+  "counts_24h": { "clicks": 0, "leads": 0, "sales": 0 },
+  "key_rotated_at": null,
+  "poll": { "retry_after_seconds": 5 }
+}
+```
+
+| State | What it means |
+| --- | --- |
+| `draft` | Check the program profile and commission policy. |
+| `configuring` | The first two checks passed. Tracking still needs verification. |
+| `ready` | Tracking passed. Run a test chain or wait for a real event. |
+| `integration_verified` | An attributed test sale satisfied the live check. |
+| `live_verified` | Affitor has received at least one real click, confirmed signup or sale. A click alone can qualify. |
+
+The last two states both set `integration_verified` to true. Compare the latest real timestamps in `last_event_at` with `counts_24h`, which covers only the past day. A sale timestamp confirms a recorded event. Check the [sale result](/docs/api/track-sale) for commission details.
+
+## Resolve the first blocker [#resolve-the-first-blocker]
+
+Each check reports `pass`, `fail` or `unknown`. Start with the check named in `blocker` and follow its `next_action` when provided. For example, if `blocker` is `economics`, read `gates.economics.next_action`.
+
+| Check, in order | How to pass |
+| --- | --- |
+| `profile` | Set a program name and website. |
+| `economics` | Set a general sale commission rule with a rate or a fixed amount and no end date. Rules limited to a product, a price or a billing interval do not pass this check on their own. |
+| `tracking` | [Install the tracker](/docs/tracking/setup), open a [test link](/docs/tracking/test#test-click) on your site or send real events. |
+| `live` | [Run a test event chain](/docs/api/test-event) with an attributed sale or confirm receipt of a real event. |
+
+Two more checks appear outside that sequence. `payout` reports the program’s Stripe connection for billing. `payments` checks for a connected Stripe account or a sale sent by your server. A server [test sale](/docs/api/test-mode) counts for payments. Affitor’s synthetic chain does not. Publishing has a separate check for profile, economics and payments.
+
+## Decide when to refresh [#decide-when-to-refresh]
+
+Wait for `poll.retry_after_seconds`, normally five seconds. A site check can return `unknown` while it runs.
+
+<ParamList>
+
+<ParamField name="force_recheck" type="boolean">
+
+After installing the tracker, append `?force_recheck=true` to refresh the cached site check. Affitor allows one forced fetch per program per minute.
+
+</ParamField>
+
+</ParamList>
+
+On 401, verify the key. On 403, check its permission. For 429 or 500, wait for `Retry-After` or `error.retry_after_seconds`. Limit polling to 30 requests per key per minute. If events are still missing, [diagnose tracking](/docs/tracking/diagnostics).
+
+<NextStep title="Verify your tracking setup" description="Test a referral click before you have a partner, run a complete test chain and verify which events reached Affitor." href="/docs/tracking/test" />

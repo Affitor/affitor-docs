@@ -1,0 +1,192 @@
+---
+title: "Find and fix an API error"
+description: "Use the HTTP status and response body to decide whether to correct a field, check an earlier order or retry later."
+kind: reference
+last_updated: "2026-12-15"
+---
+
+Check the HTTP status first. Use the [error code](#error-code-reference) to decide whether to fix the request, wait or check an earlier result. If you ran a command, see [CLI endpoint errors](#cli-endpoint-errors).
+
+## Choose the next action [#choose-the-next-action]
+
+| HTTP status | What to check | Retry? |
+| --- | --- | --- |
+| 400 or 422 | Compare the fields and units with the endpoint’s request example. | Correct the request first. |
+| 401 or 403 | Check whether the operation needs a program key or an account session. Verify the program and permissions. | Fix access first. |
+| 404 | Check the original identifier. A CLI sign-in link may have expired or been used. | Check the record or restart sign-in. |
+| 409 | Check `error.details.sale_id` for a duplicate transaction. | Stop and reconcile the order. |
+| 410 | Check for an inactive link, a removed partner or a retired endpoint. | Stop sending the same request. |
+| 429 | Check `Retry-After` or `error.retry_after_seconds`. | Wait, then limit the number of attempts. |
+| 500, 503 or timeout | The first attempt may have reached Affitor. Check the result before retrying. | Increase the delay between attempts. Reuse the original IDs. |
+
+## Error code reference [#error-code-reference]
+
+Look for `error.code` in the response. CLI sign-in failures can use `error.details.code`. A command run with `--json` can also return a string in `error`. Rows marked **CLI only** have no HTTP status of their own.
+
+| Code | HTTP | Meaning | What to do |
+| --- | --- | --- | --- |
+| <span id="invalid_request" />`invalid_request` | 400 | A field is missing or malformed. | Read the message and any field hints. Correct the payload before resending. |
+| <span id="no_attribution" />`no_attribution` | 400 | The sale has no matching referral. | Check the click ID or confirmed customer key in this program. Send the sale again only after fixing the match. |
+| <span id="validation_failed" />`validation_failed` | 400 | A value failed validation, such as the date range for a report. | Check the named field and use an accepted value. |
+| <span id="api_key_rotation_required" />`api_key_rotation_required` | 401 | The key passed its replacement deadline. | [Replace the key](/docs/brand/api-keys#replace-a-key-without-losing-events) on the server. The same code in a warning means the deadline is approaching. |
+| <span id="invalid_key" />`invalid_key` | 401 | A readiness or analytics check could not identify the program key. | Check the Bearer header and the selected program. Use a valid program key for this check. |
+| <span id="unauthorized" />`unauthorized` | 401 | A sale or refund request lacks a usable API key. | Check for an empty server variable, an invalid key or a missing `Bearer` prefix. |
+| <span id="ACCOUNT_BLOCKED" /><span id="account_blocked" />`ACCOUNT_BLOCKED` | 403 | CLI sign-in stopped because the account is suspended. | [Contact support](/docs/help/contact) before trying again. |
+| <span id="PROVIDER_EMAIL_NOT_VERIFIED" /><span id="provider_email_not_verified" />`PROVIDER_EMAIL_NOT_VERIFIED` | 403 | The sign-in provider has not verified the email address. | Verify it with the provider, then run `affitor login` again. |
+| <span id="forbidden" />`forbidden` | 403 | Your account lacks permission for the requested program action. | Check the selected program and your [team role](/docs/brand/team-roles). |
+| <span id="insufficient_key_permission" />`insufficient_key_permission` | 403 | The key cannot perform this operation. | For readiness, check whether you supplied a **Tracking only** key. Review [key access](/docs/brand/api-keys#choose-the-right-access). |
+| <span id="not_found" />`not_found` | 404 | The requested record could not be found. | For a refund, check the original sale’s `transaction_id` and program. |
+| <span id="duplicate_transaction" />`duplicate_transaction` | 409 | Affitor has seen this transaction ID before. | Stop retrying and check [the earlier sale ID](#the-platform-envelope). Keep the original transaction ID. |
+| <span id="link_disabled" />`link_disabled` | 410 | The referral link, partner or program is inactive. Affitor recorded no click. | Stop using this link. Check its status and the partner’s enrollment before sharing it again. |
+| <span id="partner_removed" />`partner_removed` | 410 | The signup refers to a removed partner. | Stop retrying this signup. For a sale, check [the 200 response](#check-a-200-response-that-looks-wrong) instead. |
+| <span id="unsupported_currency" />`unsupported_currency` | 422 | Affitor cannot accept the sale currency. | Check the original currency code and [amount units](/docs/api/track-sale#minor-units-and-conversion). |
+| <span id="rate_limited" />`rate_limited` | 429 | The request exceeded a limit. | Wait for [the retry interval](#rate-limits-429) before trying again. |
+| <span id="internal_error" />`internal_error` | 500 | The server could not complete the request. | Save the [request ID](#request-ids). Check the outcome and retry with backoff using the same identifiers. |
+| <span id="analytics_busy" />`analytics_busy` | 503 | The sources report is temporarily busy. | Wait for `Retry-After` or `error.retry_after_seconds` before requesting the report again. |
+| <span id="participation_unavailable" />`participation_unavailable` | 503 | Affitor could not verify the partner’s status. | Retry the signup or sale later with the same IDs. Follow `Retry-After` if present. |
+| <span id="already_configured" />`already_configured` | CLI only | This directory already has a program configuration. | Run `affitor status` to check it. Use `init` only to create a new program. |
+| <span id="invalid_event_type" />`invalid_event_type` | CLI only | The test command received an unknown event type. | Choose `click`, `lead` or `sale`. |
+| <span id="missing_options" />`missing_options` | CLI only | Noninteractive setup needs more input. | Supply `--name`, `--domain`, `--commission-type` and `--commission-rate`. |
+| <span id="network_error" />`network_error` | CLI only | The CLI could not obtain a usable response. | Check connectivity. If you ran `init`, run `affitor programs` before trying again. |
+| <span id="no_api_key" />`no_api_key` | CLI only | Onboarding could not find a program key. | Set `AFFITOR_API_KEY` for this program in your local environment. |
+| <span id="no_config" />`no_config` | CLI only | The command could not find the project configuration it needs. | Check your working directory and the [command’s requirements](/docs/cli/commands). |
+| <span id="not_logged_in" />`not_logged_in` | CLI only | The command needs an account session. | Run `affitor login` and repeat the command. |
+| <span id="stripe_setup_moved" />`stripe_setup_moved` | CLI only | Stripe setup moved to the dashboard. | [Connect Stripe in Affitor](/docs/tracking/connect-stripe). |
+| <span id="unexpected_error" />`unexpected_error` | CLI only | The CLI encountered an unexpected failure. | Record the command and version. Remove secrets and personal data before contacting support. |
+
+## Error response shape [#error-response-shape]
+
+Use the HTTP status even if the response body is empty. When the body contains JSON, look for a message and code in either of these formats.
+
+## The platform envelope [#the-platform-envelope]
+
+```json
+{
+  "data": null,
+  "error": {
+    "status": 409,
+    "name": "ConflictError",
+    "message": "Duplicate transaction_id. This sale has already been recorded.",
+    "details": { "sale_id": 42 },
+    "code": "duplicate_transaction"
+  }
+}
+```
+
+The platform format includes `error.status` and `error.name`. Some validation failures have no code. For a duplicate sale, a non-null sale ID confirms an earlier record in this program. A null value leaves your sale unconfirmed. Check the order before taking any further action.
+
+## The typed envelope [#the-typed-envelope]
+
+```json
+{
+  "error": {
+    "status": 429,
+    "code": "rate_limited",
+    "message": "Too many requests.",
+    "retry_after_seconds": 30
+  }
+}
+```
+
+These errors can omit `status` in the body. A partner participation error can also include `success: false`. Use the code for decisions and the message for troubleshooting.
+
+## When the code is missing [#when-the-code-is-missing]
+
+Read `error.message` alongside the status. For example, `program_id does not match the API key` is a 403 even when the response has no `error.code`. Compare the request’s program ID with the program that issued the key.
+
+| Message | Next step |
+| --- | --- |
+| `Invalid affiliate_url` or `No aff parameter found in affiliate_url` | Send the [full landing URL](/docs/api/track-click#fields) with its scheme and `?aff=` or `?via=` value. |
+| `Invalid referral link configuration` | Check that the link still belongs to a partner in the program. If it does, contact support with the request ID. |
+| `click_id is required when no API key is sent` | A signup without a usable Bearer header needs a click ID. For server confirmation, check that the backend actually sent the key. |
+| `Customer status cannot be updated to lead` | Check [the signup result](/docs/api/track-lead#decide-whether-to-retry) before repeating a request that timed out. |
+
+## Request IDs [#request-ids]
+
+Save the `X-Request-ID` response header when available. For a CLI endpoint failure with HTTP 500, check `error.details.request_id` or the ID at the end of `error.message`. You can use that ID even if your client hides the headers.
+
+A normal `GET /api/v1/cli/status` response can omit the header. If you have no ID, keep the endpoint, HTTP status and UTC time of the request.
+
+## CLI endpoint errors [#cli-endpoint-errors]
+
+The paths below start with `/api/v1/cli`. The login session identifies your account. A program key identifies one program. Check which credential your [command](/docs/cli/commands) uses before you replace anything.
+
+| Endpoint | Response | Next step |
+| --- | --- | --- |
+| `POST /auth/start` | 500 | Run `affitor login` again to get a fresh link. |
+| `POST /auth/callback` | 400 or 404 | Complete sign-in from the newest link within five minutes. Start a new login if the session expired or was already used. |
+| `POST /auth/callback` | 403 | Check `error.details.code` for [a suspended account](#ACCOUNT_BLOCKED) or [an unverified email](#PROVIDER_EMAIL_NOT_VERIFIED). |
+| `GET /auth/poll` | 400 or 404 | Check that the request uses the `state` returned by the current login. Start again if the session is missing or consumed. |
+| `GET /auth/poll` | 200 with `data.status` set to `expired` | Start a new login. A successful poll can report an expired session. |
+| `POST /init` or `GET /programs` | 401 | Run `affitor login` again to refresh the account session. |
+| `POST /init` | 403 | Check that the account has a brand profile. Omit `advertiser_id` so Affitor uses the signed-in account. |
+| `POST /init` | 400 | Check the [program options](/docs/cli/commands#create-a-program-with-init). Use a positive numeric rate, at most 100 for a percentage. |
+| `POST /init` | 500 or timeout | Run `affitor programs` to see whether Affitor already created the program. |
+| `GET /status` or `POST /test-event` | 401 or 403 | Check the key for the existing program. A test key cannot run the chain. Running `init` would create a new program. |
+| `POST /test-event` | 400 | Send `event_type` as `click`, `lead` or `sale` for a single test. For the [full chain](/docs/api/test-event), use `{"type":"chain"}` and check any product inputs. |
+| `POST /stripe-connect` | 410 | This endpoint is retired. [Connect Stripe in the dashboard](/docs/tracking/connect-stripe). |
+
+## Rate limits (429) [#rate-limits-429]
+
+| Request | Per minute | Limit applies to |
+| --- | --- | --- |
+| Click | 60 | IP address |
+| Visit | 120 | IP address |
+| Tracker configuration | 60 | IP address |
+| Signup | 30 | IP address |
+| Sale and refund combined | 120 | Key |
+| CLI requests, including the test chain | 60 | Bearer token, or IP address if absent |
+| Readiness | 30 | Key |
+| Sources report | 30 | Key |
+
+The [test chain](/docs/api/test-event) also has a limit of 10 runs per program per hour. Use `Retry-After` or `error.retry_after_seconds` for the wait. In the `RateLimit` header, `r` is the remaining allowance and `t` is seconds until reset.
+
+The [server SDK](/docs/api/sdks#rate-limits) can retry a sale or refund on 429. Check the final response before scheduling another attempt.
+
+Read `RateLimit-Policy` for the quota (`q`) and window in seconds (`w`). `X-RateLimit-Limit` and `X-RateLimit-Remaining` give the limit and remaining count. `X-RateLimit-Reset` is a Unix timestamp in seconds, unlike the relative wait in `Retry-After`. Counts are per server instance, so use the latest response to schedule retries.
+
+A per-minute limit stops the request before the endpoint handles it. The separate hourly limit stops the test chain, but Affitor may already have prepared the sample records for that run.
+
+## Check a 200 response that looks wrong [#check-a-200-response-that-looks-wrong]
+
+- **No click ID.** The reserved test link and single test events return no live referral ID. Check for `test_mode` at the top level or inside `data`.
+- **No confirmed signup.** A browser response with `provisional: true` needs [server confirmation](/docs/api/track-lead). A test event also cannot bind a live customer key.
+- **No commission.** A [sale](/docs/api/track-sale) can return `attributed: false` with `partner_removed` or `attribution_window_expired`. Stop retrying. For `fx_pending`, save the sale ID and check again later.
+- **No refund adjustment.** Check for `test: true`, `skipped` or `no_commission` in the [refund result](/docs/api/track-refund).
+
+## Check your key or client [#check-your-key-or-client]
+
+A `Deprecation` header or an entry in `warnings` can tell you a key needs replacement while requests still succeed. Check `Sunset` for the deadline. The `Link` header with `rel="deprecation"` and the warning’s `docs_url` point to the relevant instructions.
+
+If you see `api_key_rotation_required` on a 401, [replace the retired key](/docs/brand/api-keys#replace-a-key-without-losing-events) and update the server configuration. For other 401s, check that the deployed value is present and that the key is enabled for the right program.
+
+## Browser requests and CORS [#cors]
+
+If the browser reports a CORS error, open **Network** in the browser’s developer tools. Check the request URL, method and response before retrying.
+
+1. For a tracking POST, check that the path starts with `/api/v1/track/`. This path accepts requests from other origins.
+2. If the browser sends an `OPTIONS` preflight, expect HTTP 204. The tracking preflight lists `POST` and `OPTIONS` and allows `Content-Type` and `Authorization`. Check whether your HTTP client added other headers.
+3. Look for the POST itself. A successful preflight only checks permission to send the request. It does not record an event.
+
+Keep secret keys on your server. Send [sales](/docs/api/track-sale), [refunds](/docs/api/track-refund) and [confirmed signups](/docs/api/track-lead) from the backend.
+
+## Cookies blocked by the browser [#cookies-blocked-by-the-browser]
+
+If the referral disappears between the landing page and signup, compare the tracker state on both pages. Run this in the browser console after the tracker loads.
+
+```js
+const tracker = window.affitor?.getData()
+console.log({
+  programId: tracker?.programId,
+  hasClickId: Boolean(tracker?.clickId)
+})
+```
+
+- **No request.** Check the referral URL and [consent settings](/docs/tracking/clicks#consent). When consent is required, tracking waits for the visitor’s choice.
+- **Click ID on the first page only.** Look for the first-party `affitor_click_id` cookie after a real referral. Check browser storage restrictions and the cookie’s domain. The tracker can use an ID held in memory on the current page even if it cannot read it after navigation.
+- **Two subdomains.** Check that both pages load the same program. For related hosts you control, review `data-affitor-cookie-domain` on the [hosted tracker](/docs/tracking/clicks#check-for-a-click). A cookie on one domain cannot cover an unrelated domain.
+- **No live signup.** The browser skips a live signup when it has no click ID. The reserved test link returns no live ID. With `debug: true`, `signup()` sends a test event. Turn off debug mode before checking a real signup.
+
+[Contact support](/docs/help/contact) with the endpoint, UTC time, HTTP status and request ID if available. Leave out keys, cookies and personal data.
+
+<NextStep title="Contact support or report an issue" description="Reach Affitor Support, message a brand about one program or report a problem with the details needed to investigate it." href="/docs/help/contact" />

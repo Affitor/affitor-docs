@@ -1,0 +1,68 @@
+---
+title: "Install the click tracker"
+description: "Install the Affitor tracker on landing pages and check why a click might be missing after a consent or site change."
+kind: guide
+last_updated: "2026-12-15"
+---
+
+Load the Affitor tracker once on each page where a visitor can land through a partner link. Include signup and checkout pages that read the referral. If you allow [other destinations](/docs/brand/partner-links), check those hosts separately.
+
+## Get the script for your program [#get-the-script-for-your-program]
+
+Open **Program settings → Integrations**. On **Tracking script**, choose **Set up** or **Manage**. Under **Tracking**, expand **Install by hand** if it’s collapsed. Choose **Script tag** and copy the snippet for your program.
+
+Place the script in your shared `<head>`. This version waits for consent. Replace `YOUR_PROGRAM_ID` with the numeric ID shown in your snippet. The browser does not need your API key.
+
+```html
+<script defer
+  src="https://api.affitor.com/js/affitor-tracker.js"
+  data-affitor-program-id="YOUR_PROGRAM_ID"
+  data-affitor-consent="required"></script>
+```
+
+## Connect your consent banner [#consent]
+
+With `data-affitor-consent="required"`, the tracker waits before sending tracking requests or setting cookies. Call this function when the banner has a decision, including a saved decision on a return visit.
+
+```js
+function setReferralConsent(granted) {
+  if (window.affitor) {
+    window.affitor.consent(granted === true)
+  } else {
+    window.affitorQueue ??= []
+    window.affitorQueue.push(['consent', granted === true])
+  }
+}
+```
+
+Pass `true` after permission and `false` on withdrawal. Withdrawal removes Affitor cookies. Check your banner’s current decision before reading or sending a referral ID. A value from `getClickId()` alone does not indicate consent. Keep the original URL intact until permission arrives so the tracker can see the partner code.
+
+## Use npm with an app [#use-npm-with-an-app]
+
+Choose **npm** instead of installing a second script. Run `npm install @affitor/sdk`. In a browser module, including an Astro layout’s client script, you can set the consent requirement before loading the tracker.
+
+```js
+import { loadAffitor } from '@affitor/sdk'
+
+window.AFFITOR_CONSENT = 'required'
+const tracker = await loadAffitor('YOUR_PROGRAM_ID')
+```
+
+Connect the same banner callback, or call `tracker?.consent(true)` when permission arrives. For React, see [Next.js setup](/docs/integrations/nextjs).
+
+## Check for a click [#check-for-a-click]
+
+Start with [the reserved test link](/docs/tracking/test#test-click). For a real referral, the tracker reads `?aff=` first, then `?via=` if `aff` is absent. Look for `POST /api/v1/track/click` returning `click_id`, then check `window.affitor.getClickId()` and the first-party `affitor_click_id` cookie.
+
+| What you see | What to check |
+| --- | --- |
+| No request yet | Consent may be pending, the URL may have lost the code or the same referral may already be saved. |
+| 410 · `link_disabled` | Check that the link is active, the partner is still enrolled and the program accepts referrals. |
+| No cookie after `affitor-test` | Expected. This check returns no click ID. |
+| `data-affitor-clicks="off"` | Your server owns [click tracking](/docs/api/track-click). The browser skips click requests and click-cookie writes. Visit tracking can still run. |
+| A click ID on one host only | Check browser storage and cookie scope. For subdomains you control, review `data-affitor-cookie-domain`, such as `.example.com`. |
+| A debug event only | Debug mode can send test events. A real partner URL can still create a real click. |
+
+Use **Sites → Check now** for the primary site. Other hosts can show click activity without a script check. Then [track the signup](/docs/tracking/signups).
+
+<NextStep title="Track a signup on your site" description="Read the click ID during signup and send it with a stable customer key after your app creates the account." href="/docs/tracking/signups" />

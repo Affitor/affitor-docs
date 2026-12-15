@@ -1,0 +1,84 @@
+---
+title: "Choose and connect an AI tool"
+description: "Choose an AI connection for reporting or integration work. Check the account, program and permissions before using a tool."
+kind: guide
+last_updated: "2026-12-15"
+---
+
+To read Affitor reports in ChatGPT, Claude or another AI app, add the hosted MCP server and sign in with your Affitor account. To install tracking in a codebase, use a coding agent with access to that project.
+
+## Choose a tool [#choose-a-tool]
+
+| What you want to do | Where to start |
+| --- | --- |
+| Ask about sales, referrals or earnings | Connect an AI app using the hosted server below. |
+| Let an app edit a program page or manage referral links | Check the app’s available [MCP permissions](/docs/ai/mcp). Grant only the actions you intend to use. |
+| Add tracking to a project | [Set up a coding agent](/docs/cli/agent-setup) or use the installation prompt below. |
+| Verify an existing integration from a terminal | [Run the CLI verification](/docs/cli). |
+
+For a hosted connection, use this server URL. Keep API keys out of chat and client configuration.
+
+```text
+https://mcp.affitor.com/mcp
+```
+
+## Connect ChatGPT [#connect-chatgpt]
+
+1. Open [ChatGPT plugins](https://chatgpt.com/plugins) if your workspace allows custom MCP servers. Select the plus button and **Add custom MCP server**.
+2. Name it Affitor, paste the server URL into **Connection** and choose OAuth.
+3. Read the warning. If you agree, check the acknowledgment box and choose **Create as a plugin**. Sign in to Affitor when prompted.
+4. Review the account, programs and permissions before selecting **Allow**. ChatGPT defaults to read-only access.
+
+Check the tools ChatGPT found. Install the plugin, start a new chat and type `@` to select it. Try the read-only question below. If you can’t add a server, check [OpenAI’s workspace requirements](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) with your administrator.
+
+## Connect another app [#connect-another-app]
+
+In Affitor, brands can open **Program settings**, then **Developers** and **AI agents**. Partners can open **Integrations** in the account menu. Select **Connect an AI tool** and choose your client for the setup instructions available to you.
+
+| Client | How to add Affitor |
+| --- | --- |
+| Claude | Open **Connectors** and add a custom web connector. Paste the server URL and choose automatic OAuth registration if prompted. In a managed workspace, an owner may need to [add the connector for the organization](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) first. |
+| Cursor | Use **Add to Cursor** in Affitor or add the URL under `mcpServers.affitor` in `$HOME/.cursor/mcp.json`. Connect from the MCP settings. |
+| VS Code | Use **Add to VS Code** or add an HTTP server under `servers.affitor` in `.vscode/mcp.json`. Start the server to sign in. |
+| Grok or Muse Code | Select **Other** in Affitor and follow the steps for your client. |
+
+For **Claude Code**, run the following command, then choose Affitor in `/mcp` to sign in.
+
+```bash
+claude mcp add --transport http affitor https://mcp.affitor.com/mcp
+```
+
+For **Codex**, add the server and sign in if the first command has not already opened sign-in.
+
+```bash
+codex mcp add affitor --url https://mcp.affitor.com/mcp
+codex mcp login affitor
+```
+
+## Review access and verify the connection [#review-access-and-verify-the-connection]
+
+1. Check the app name and account on the Affitor consent screen. If a local app shows **Unverified**, proceed only if you recognize the connection you just started.
+2. Choose the brand or partner access you need. If offered, use **Only select permissions…** for reports and **Only select programs…** to limit the scope. Review any write permissions before choosing **Allow**.
+3. Start a new chat and try this request.
+
+```text
+List the Affitor programs this connection can access. Tell me which
+account role you used and which programs you found. Make no changes.
+```
+
+Check that the list matches your selection. If the wrong programs appear, [change or revoke access](/docs/ai/mcp) in Affitor.
+
+## Ask a coding agent to install tracking [#ask-a-coding-agent-to-install-tracking]
+
+Some tracking setup screens have **With AI**. If your program uses **Integrations** and **Tracking**, expand **Install by hand** for the snippet. Give the coding agent your public program ID and the following prompt in your project. Replace the sample domain and ID.
+
+```text
+Inspect the project for example.com. Check for an existing Affitor
+tracker. For program 42, propose the smallest change to capture referral
+clicks and pass the click ID to signup. Keep program keys server-side.
+Show me the diff and a test plan before deploying or sending live events.
+```
+
+Review the change and [test a referral on your site](/docs/tracking/test). A working AI connection alone cannot verify that your site records clicks.
+
+<NextStep title="Affitor MCP server" description="Connect to the hosted Affitor MCP server, review app permissions and check which actions are available in your client." href="/docs/ai/mcp" />

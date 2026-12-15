@@ -1,0 +1,39 @@
+---
+title: "Manage program API keys"
+description: "Choose between Full access and Tracking only, store a program key on your server and replace it when needed."
+kind: guide
+last_updated: "2026-12-15"
+---
+
+Open **Program settings → Developer → API keys** for the program that will receive your events. An Owner or Admin can manage keys in the table. The table shows a masked value. If you've lost the full key, create a replacement or rotate it.
+
+## Where to find it [#where-to-find-it]
+
+1. Check the name in the program menu. A program key works for one program.
+2. Open **API keys**. If the row has **More → View details**, check **Access**, **Status** and **Last used** to identify the deployment.
+3. Choose **Create key** and give it a recognizable name, such as *Production checkout*. If you see **Permission**, select the access your integration needs.
+4. In **Copy your key**, select **Copy** or **Copy key**. Save the value in your server's secret store before selecting **Done**. The full value is shown once.
+
+Your **Program ID** can go in a browser tracking snippet. Your secret key belongs on the server, outside browser code, source control, chat and screenshots.
+
+## Choose the right access [#choose-the-right-access]
+
+| Credential | What it can do |
+| --- | --- |
+| Program key with **Tracking only** | Send tracking events, including clicks, server signups, sales and refunds. It can't read readiness or analytics or run the CLI `status` and `test` checks. |
+| Program key with **Full access** | Send tracking events and use readiness, analytics and CLI checks. Additional read or write permissions, where offered, depend on the program and key. |
+| Coding agent key (`aff_ag_`) | Where available, the Owner manages this restricted program credential for setup checks, including readiness, status, a test sequence, clicks and test leads. It can't report live sales or refunds. |
+| Affitor-issued agent API key (`agt_`) | Gives an approved tool its assigned agent operations. The program key table does not issue this credential. |
+
+A [team role](/docs/brand/team-roles) controls who can manage a key. The key's own permissions determine which requests your server can make. For a hosted AI tool, follow [Connect an AI tool](/docs/ai/connect).
+
+## Replace a key without losing events [#replace-a-key-without-losing-events]
+
+If your server needs continuous access, create a second key, deploy it and [test the integration](/docs/api/test-mode) before retiring the old one. Check every worker and deployment that sends events. Depending on your table, you may see **Disable key** or **Expire key**.
+
+For an immediate replacement, open **More → Rotate key** and confirm. The old value stops working at once. Copy the new value and update every deployment.
+
+- **401** with a retirement message means the replacement deadline passed. Check which key is deployed.
+- **403** with `insufficient_key_permission` means the key lacks the requested permission. If a tracking call works but a [readiness check](/docs/api/readiness) fails, check **Tracking only** first.
+
+<NextStep title="Find and fix other API errors" description="Use the HTTP status and response body to decide whether to correct a field, check an earlier order or retry later." href="/docs/api/errors" />

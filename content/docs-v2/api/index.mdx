@@ -1,0 +1,68 @@
+---
+title: "API overview"
+description: "Choose the Affitor endpoint for a click, signup, sale or refund. Check authentication and test options before sending data."
+kind: concept
+last_updated: "2026-12-15"
+---
+
+Use the browser tracker to capture referral clicks. Use your server to confirm signups and report payments. To check setup without a real customer, run a test chain and read the program’s readiness.
+
+## Choose where to work [#choose-where-to-work]
+
+| Where you are working | What to use |
+| --- | --- |
+| Your website | [Browser tracker](/docs/tracking/clicks) or the public click endpoint. Keep program keys out of browser code. |
+| Your backend | The Tracking API or [server SDK](/docs/api/sdks) with a key for one program. |
+| Your terminal or coding agent | [Affitor CLI](/docs/cli) or a [program connection](/docs/cli/agent-setup) for setup and verification. |
+| Affitor dashboard | Sign in to [diagnose events](/docs/tracking/diagnostics), check redirects or [read performance reports](/docs/brand/performance). |
+
+For your own integration, use the public endpoints below. Dashboard requests use your signed-in session.
+
+## Choose an endpoint [#choose-an-endpoint]
+
+The base URL is `https://api.affitor.com`. Send JSON with `Content-Type: application/json` on POST requests. For authenticated requests, send `Authorization: Bearer YOUR_PROGRAM_API_KEY` from your server.
+
+| Task | Method and path | Authentication |
+| --- | --- | --- |
+| [Record a click](/docs/api/track-click) | `POST /api/v1/track/click` | Public. A matching key is needed to relay a visitor’s IP. |
+| [Confirm a signup](/docs/api/track-lead) | `POST /api/v1/track/lead` | Program key recommended. Browser signups are provisional by default. |
+| [Report a payment](/docs/api/track-sale) | `POST /api/v1/track/sale` | Program key |
+| [Report a refund](/docs/api/track-refund) | `POST /api/v1/track/refund` | Program key |
+| [Run a test chain](/docs/api/test-event) | `POST /api/v1/cli/test-event` | Live key with full access or an authorized program agent |
+| [Check readiness](/docs/api/readiness) | `GET /api/v1/programs/me/readiness` | Live key with full access or an authorized program agent |
+
+A live **Tracking only** key can send all four tracking events, including refunds. Use a separate [program key](/docs/brand/api-keys) with **Full access** for readiness and verification if needed.
+
+## Make a first request [#make-a-first-request]
+
+This example sends a single test sale. Keep `livemode` set to false. Replace the key placeholder on your server.
+
+```bash
+curl -X POST https://api.affitor.com/api/v1/track/sale \
+  -H 'Authorization: Bearer YOUR_PROGRAM_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{"livemode":false,"amount_cents":4999,"currency":"USD"}'
+```
+
+```json
+{
+  "success": true,
+  "message": "Test sale event tracked successfully",
+  "data": { "eventId": 12, "programId": 3, "test_mode": true }
+}
+```
+
+Check the program ID and test flag. A single test confirms event receipt. To verify attribution, [run the complete chain](/docs/api/test-event).
+
+> Refunds ignore body flags, including `livemode: false`. Read [test mode](/docs/api/test-mode) before sending a refund request.
+
+## Connect a real order to a referral [#connect-a-real-order-to-a-referral]
+
+1. Save the `click_id` returned for the visitor. If you use short links, open the program’s partner link settings, expand **Advanced** and select **Check /r/**. Verify that the redirect preserves the partner code.
+2. When your app creates an account, send the click ID with a stable `customer_key`. Confirm that the signup was accepted without `provisional: true`.
+3. For a completed payment, send that customer key, the original currency and amount, and a unique `transaction_id`. Keep the same ID on retries.
+4. Check the response for a sale ID, commission ID or reason. If a payment integration already reports that payment, skip the manual sale call.
+
+For a rejected request, [look up the HTTP status and error code](/docs/api/errors).
+
+<NextStep title="Run a test event chain" description="Run the Affitor test event chain to check a simulated referral from click to sale. Interpret what the result proves." href="/docs/api/test-event" />

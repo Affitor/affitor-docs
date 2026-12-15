@@ -1,0 +1,35 @@
+---
+title: "Find a fix or get help"
+description: "Trace missing tracking events, unexpected rewards or a blocked payout to the right guide and find who can help."
+kind: faq
+last_updated: "2026-12-15"
+---
+
+Start with the last thing you know worked. If a visit appears but the purchase is missing, investigate the payment before changing the click tracker. If a commission exists, check its status before troubleshooting a withdrawal.
+
+## Find help by symptom [#find-help]
+
+| What you see | First check | Open the guide |
+| --- | --- | --- |
+| No clicks after installation | Was the tracker present on the landing page, and did the browser have permission to run it? | [Test a click](/docs/tracking/test#test-click) |
+| Clicks, no signups | Did your server link the same click to the new customer? | [Track a signup](/docs/tracking/signups) |
+| Signup, no sale | Which system was responsible for reporting the charge? | [Diagnose a missing event](/docs/tracking/diagnostics#events) |
+| HTTP 200, no reward | Read the reason and both returned IDs. | [Interpret a sale](/docs/api/track-sale#response) |
+| A request says duplicate | Compare its transaction ID with the original payment. | [Resolve a duplicate](/docs/api/track-sale#duplicate) |
+| A program disappeared | Check **All**, search and the account you signed in with. | [Read Programs](/docs/partners/dashboard) |
+| You can’t share a link | Check for **Pending**, **Paused** or **Not active**. | [Find a saved link](/docs/partners/links) |
+| A partner can’t withdraw | Check the unpaid invoice, then the partner’s available balance. | [Brand billing](/docs/brand/payouts) or [partner payout](/docs/partners/payouts) |
+| The amount is lower than requested | Compare the latest notice with the withdrawal row. | [Canceled or reduced requests](/docs/partners/payouts#withdrawal-status) |
+| An action is missing | Check the selected program and your role. | [Team permissions](/docs/brand/team-roles) |
+
+## Search for the exact message [#search-for-the-exact-message]
+
+Use the search box and enter a short phrase such as “No link yet” or an error code like `duplicate_transaction`. For an unfamiliar term, open the [glossary](/docs/glossary). If you’re integrating an endpoint, start with [API errors](/docs/api/errors).
+
+## Decide whom to contact [#decide-whom-to-contact]
+
+For application decisions, promotion rules or participation in one program, open **Chat** and find the conversation. To start one, choose **New message** and search for the program. You can also choose **Message** if it appears on the program page. For a sign-in issue, a failed transfer or a problem affecting several programs, [contact Affitor](/docs/help/contact).
+
+If a feature appears unavailable, write down when it last worked and which page was affected. Avoid submitting a payment or withdrawal again just to see if it succeeds. [Report an incident](/docs/help/contact#report-an-issue) with the details you already have.
+
+<NextStep title="Contact support or report an issue" description="Reach Affitor Support, message a brand about one program or report a problem with the details needed to investigate it." href="/docs/help/contact" />

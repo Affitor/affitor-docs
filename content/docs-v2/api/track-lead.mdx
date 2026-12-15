@@ -1,0 +1,222 @@
+---
+title: "Track a signup"
+description: "Match a referral click to a new customer with the lead endpoint. Check the response before sending the first sale."
+kind: reference
+last_updated: "2026-12-15"
+---
+
+After your app creates an account, send the visitor’s `click_id` and your app’s stable `customer_key` from your server. This lets Affitor match later payments to that customer even when the original browser cookie is gone.
+
+**POST** `https://api.affitor.com/api/v1/track/lead`
+
+## Test event delivery [#test-event-delivery]
+
+Use a [program key](/docs/brand/api-keys) from the same program that received the click. Send JSON with a Bearer header. Keep the key on your server.
+
+Set `AFFITOR_API_KEY` in your server environment. Choose one language per request. For Node.js 18 or later, save the example as a `.mjs` file. This test uses `fetch` because `trackLead` in `@affitor/sdk@2.1.5` requires a click or customer ID.
+
+<CodeGroup>
+
+```bash
+curl -sS -X POST https://api.affitor.com/api/v1/track/lead \
+  -H "Authorization: Bearer ${AFFITOR_API_KEY:?Set AFFITOR_API_KEY}" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "additional_data": {
+      "test_mode": true
+    }
+  }'
+```
+
+```js
+const apiKey = process.env.AFFITOR_API_KEY
+if (!apiKey) throw new Error('Set AFFITOR_API_KEY')
+
+const response = await fetch('https://api.affitor.com/api/v1/track/lead', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    Authorization: 'Bearer ' + apiKey
+  },
+  body: JSON.stringify({
+    additional_data: {"test_mode": true}
+  })
+})
+console.log(response.status, await response.json())
+```
+
+```python
+import json
+import os
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+payload = {
+    "additional_data": {"test_mode": True}
+}
+request = Request(
+    "https://api.affitor.com/api/v1/track/lead",
+    method="POST",
+    data=json.dumps(payload).encode(),
+    headers={
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + os.environ["AFFITOR_API_KEY"],
+    },
+)
+
+try:
+    with urlopen(request, timeout=15) as response:
+        print(response.status, json.load(response))
+except HTTPError as error:
+    print(error.code, error.read().decode())
+```
+
+</CodeGroup>
+
+```json
+{
+  "success": true,
+  "message": "Test lead event tracked successfully",
+  "data": { "eventId": 13, "programId": 42, "test_mode": true }
+}
+```
+
+A test event can omit the click and customer IDs. It cannot link a real customer to a referral. A legacy test key also forces this response mode. For a complete test, [run a test event chain](/docs/api/test-event).
+
+## Confirm a real signup [#confirm-a-real-signup]
+
+Use the same endpoint with a live program key and remove the test flag. Replace the sample values with the [click ID](/docs/api/track-click) and the account your app just created.
+
+For Node.js, run `npm install @affitor/sdk@2.1.5`. The SDK sends `customerExternalId` as `customer_key`.
+
+<CodeGroup>
+
+```bash
+curl -sS -X POST https://api.affitor.com/api/v1/track/lead \
+  -H "Authorization: Bearer ${AFFITOR_API_KEY:?Set AFFITOR_API_KEY}" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "click_id": "cust_18_1794744000000",
+    "customer_key": "customer_031",
+    "email": "customer@example.com",
+    "additional_data": {
+      "event_name": "Signup"
+    }
+  }'
+```
+
+```js
+import { Affitor } from '@affitor/sdk/server'
+
+const affitor = new Affitor({ apiKey: process.env.AFFITOR_API_KEY })
+const result = await affitor.trackLead({
+  clickId: "cust_18_1794744000000",
+  customerExternalId: "customer_031",
+  email: "customer@example.com",
+  additionalData: {"event_name": "Signup"}
+})
+console.log(result.status, result.ok ? result.data : result.error)
+```
+
+```python
+import json
+import os
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+payload = {
+    "click_id": "cust_18_1794744000000",
+    "customer_key": "customer_031",
+    "email": "customer@example.com",
+    "additional_data": {"event_name": "Signup"}
+}
+request = Request(
+    "https://api.affitor.com/api/v1/track/lead",
+    method="POST",
+    data=json.dumps(payload).encode(),
+    headers={
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + os.environ["AFFITOR_API_KEY"],
+    },
+)
+
+try:
+    with urlopen(request, timeout=15) as response:
+        print(response.status, json.load(response))
+except HTTPError as error:
+    print(error.code, error.read().decode())
+```
+
+</CodeGroup>
+
+Check for this response after a confirmed signup.
+
+```json
+{ "success": true, "message": "Lead tracked successfully" }
+```
+
+Save the customer key with the account and use it for [the first payment](/docs/api/track-sale).
+
+<ParamList>
+
+<ParamField name="click_id" type="string" requirement="conditional">
+
+The actual ID from the visitor’s referral. Include it on the first signup. A new customer key alone cannot identify a referral.
+
+</ParamField>
+
+<ParamField name="customer_key" type="string" requirement="conditional">
+
+Your stable account ID as a string. Once linked, it can identify the customer in this program. Reuse the same value for payments.
+
+</ParamField>
+
+<ParamField name="email" type="string">
+
+Optional. When provided on a confirmed signup, Affitor can save a hash and masked address on the customer if missing. This can help match a later Stripe payment.
+
+</ParamField>
+
+<ParamField name="program_id" type="integer" requirement="conditional">
+
+On a browser request, identify the page’s program. On a server request, the Bearer key selects the program.
+
+</ParamField>
+
+<ParamField name="additional_data" type="object">
+
+Optional event metadata. For a keyless test, include `test_mode: true` and `program_id` here.
+
+</ParamField>
+
+</ParamList>
+
+## Check whether a browser signup is provisional [#lead-auth-policy]
+
+A browser request omits the Bearer header and needs a valid click ID. With the default `server_required` policy, the tracker can receive this HTTP 200 response.
+
+```json
+{
+  "success": true,
+  "provisional": true,
+  "message": "Lead recorded as provisional. This program requires server-side (Bearer) lead tracking to settle attribution."
+}
+```
+
+The event is visible but does not bind the customer key to the referral or count as a confirmed partner signup. Send the server request above with the original click ID. Only programs explicitly using `browser_allowed` can confirm the signup from the browser alone.
+
+## Decide whether to retry [#decide-whether-to-retry]
+
+| Result | Next step |
+| --- | --- |
+| 400 · Customer missing | Check the click ID and program. An email alone cannot identify the referral. |
+| 400 · Customer status cannot change | Check whether the customer already signed up or paid. Avoid replaying the same signup. |
+| 401 or 403 | Verify the key and program. An invalid key does not confirm a signup. |
+| 410 · `partner_removed` | Stop retrying. The partner was removed from the program. |
+| 429 | Wait for the rate limit to reset. |
+| 503 · `participation_unavailable` | Retry later with the same IDs. |
+| 500 or timeout | Check [tracking diagnostics](/docs/tracking/diagnostics) before trying again. |
+
+[Find and fix an API error](/docs/api/errors) if the signup still fails.
+
+<NextStep title="Track a sale" description="Send a test sale, report a paid order and distinguish a credited sale from expired, removed, duplicate or retry outcomes." href="/docs/api/track-sale" />

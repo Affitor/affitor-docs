@@ -1,0 +1,123 @@
+---
+title: "Find a CLI command"
+description: "Find the Affitor CLI command for the step you need and see which operations can change a project or a program."
+kind: reference
+last_updated: "2026-12-15"
+---
+
+Use `status` to inspect a program, `test` to send one event and `onboard` to check the complete referral flow. Run these commands from your project root. Examples use Affitor CLI 0.4.8.
+
+```bash
+npx affitor@0.4.8 --help
+npx affitor@0.4.8 agent setup --help
+```
+
+## Match the command to your task [#match-the-command-to-your-task]
+
+Append the command below to `npx affitor@0.4.8`.
+
+| Command | Requirement | Effect |
+| --- | --- | --- |
+| `login` | Browser sign-in | Saves your CLI account session. If signed in already, use `logout` to switch accounts. |
+| `whoami` | Local account session | Shows account and expiration details. |
+| `programs` | Signed-in account | Lists programs available to the account. |
+| `logout` | None | Removes the local account session. Program keys remain separate. |
+| `init` | Login and a project without an existing program configuration | Creates a program and writes configuration and credentials. |
+| `status` | Full-access live program key | Returns program details, payment setup and recent event counts. |
+| `test click`, `test lead`, `test sale` | Full-access live program key | Sends one test event. The default is `click`. Check `received`. |
+| `onboard` | Full-access live program key | Can edit a project and runs verification. |
+| `agent setup` | Client selection. Owner login for program credentials. | Previews or installs a project connection. |
+| `doctor` | Local project | Checks agent files and credential format without contacting Affitor. |
+| `setup stripe` | None | Returns `stripe_setup_moved` and exit 1. [Connect Stripe in Affitor](/docs/tracking/connect-stripe). |
+| `setup dns` | Project configuration | Returns `not_implemented` in JSON mode. No DNS record is created. |
+
+For program commands the key lookup order is `--api-key`, `AFFITOR_API_KEY`, `.affitor/.env`, then older project configuration. Prefer a private environment variable so a key stays out of shell history. Without project configuration, `status` and `test` can use the environment variable directly.
+
+The account session lives in `$HOME/.affitor/credentials.json`. A linked project has a separate `.affitor/config.json` with its program ID and settings. Keep `.affitor/.env` private. In 0.4.8 the generated `.affitor/.env.example` contains a blank key. If an earlier version put a key in that example and you shared it, [rotate the key](/docs/brand/api-keys).
+
+## Global options [#global-options]
+
+```bash
+npx affitor@0.4.8 --api-url https://api.affitor.com status --json
+```
+
+| Option | What it changes |
+| --- | --- |
+| `--api-url <url>` | Overrides the API base for requests such as `status` and `test`. The default is `https://api.affitor.com`. Use only a trusted address because requests can include credentials. |
+| `--api-key <key>` | Overrides the program key. Prefer `AFFITOR_API_KEY` in scripts. |
+| `--json` | Requests machine-readable output. Check the exit code as well as the response. |
+| `--no-interactive` | Skips prompts. Supply required inputs in advance. |
+| `--auto-confirm` | Accepts supported confirmation prompts. Review proposed changes before using it. |
+| `--quiet`, `--verbose` | Reduce routine output or enable diagnostic output. |
+| `-h`, `--help` | Show usage. Add it after a subcommand to see its options. |
+| `-V`, `--version` | Print the installed version. |
+
+## Create a program with init [#create-a-program-with-init]
+
+For a new program, add `--no-wizard` to skip the SDK installer. This still creates the program and writes files. For an existing program, use `status` with its key. If you lose the key, ask an Owner or Admin to [replace it](/docs/brand/api-keys) instead of running `init`.
+
+| Option | Value |
+| --- | --- |
+| `--name`, `--domain` | Program name and root domain |
+| `--commission-type` | `percent`, `recurring_percent`, `fixed` or `recurring_fixed` |
+| `--commission-rate` | Positive rate. Percentages cannot exceed 100. |
+| `--duration-months` | Recurring duration in months. For CLI recurring percentages, zero represents lifetime. |
+| `--cookie-duration` | 1 to 365 days. Defaults to 60. |
+
+For unattended creation, supply name, domain, type and rate with `--no-interactive`. Check the [default group’s commission rule](/docs/brand/commission-rules) afterward. Fixed amount choices can leave the default sale policy in place.
+
+## Verify the integration with onboard [#affitor-onboard]
+
+```bash
+npx affitor@0.4.8 onboard --json
+```
+
+JSON mode skips automatic project edits for this command. It still sends a synthetic chain and polls readiness up to six times. Read `program_id`, `integration_verified`, `steps`, `blocker` and `next_action`. Exit 0 means readiness verified the integration. Exit 1 means verification failed or a prerequisite is missing.
+
+Without `--json`, the wizard can install the SDK, add tracking code and write a missing environment variable. `--yes`, `--auto-confirm` and `--no-interactive` can apply changes without asking. Read each step’s status (`ok`, `already`, `manual`, `skipped` or `failed`). Follow any manual instructions before rerunning verification.
+
+A `status --json` result of `stripe_account_bound: true` means a Stripe account is already linked. A value of `false` for `stripe_connected` can also occur while setup is pending. If you cannot confirm how payments reach Affitor, [check the payment path](/docs/tracking/stripe-payments) before adding a sale call.
+
+## Interpret agent setup and doctor [#interpret-agent-setup-and-doctor]
+
+```bash
+npx affitor@0.4.8 agent setup --client cursor --program-id 42 --dry-run --json
+npx affitor@0.4.8 doctor --client cursor --json
+```
+
+Replace `42` with your program ID. Omit `--program-id` to use a linked project. Repeat `--client` to select more than one of `claude_code`, `cursor` and `codex`. [Review the client setup steps](/docs/cli/agent-setup) before applying changes.
+
+| JSON status | Exit | What to do |
+| --- | --- | --- |
+| `planned` | 0 | Review the preview. Use `--yes` to apply it. |
+| `needs_confirmation` | 1 | Select a client and confirm the intended setup. |
+| `needs_login` | 1 | Sign in as an owner before program setup. |
+| `needs_human` | 0 | Local install succeeded. Configure credentials and restart the client. |
+| `needs_next_step` | 0 | Program credentials installed. Restart the agent and call `affitor_readiness`. |
+| `aligned` | 0 | Doctor found matching files and a credential. Verify the running session separately. |
+| `needs_attention` or `error` | 1 | Review warnings and manual steps. Codex requires manual configuration. |
+
+For `agent setup`, `--json` changes the output format. It can still write files and create credentials when used with `--yes`. Use `--dry-run` for a preview.
+
+## Handle other outcomes [#handle-other-outcomes]
+
+- `whoami --json` returns `logged_in: false` and exits 1 when there is no current session.
+- Check for `status: "created"` after `init --json`. Canceling interactive creation can exit 0 without creating anything.
+- A single `test` can return `received: true` and `attributed: false`. For full verification, use [the CLI quickstart](/docs/cli).
+
+For automation, read the exit code first. Some failures produce no JSON. The `error` value for `init`, `status` or `test` can be a message alongside an HTTP `status`. For `onboard`, also check for an object with `error.code` and `error.message`.
+
+| JSON error | Next step |
+| --- | --- |
+| `not_logged_in` | Run `login` before `programs` or `init`. |
+| `no_config` | Check the project root. For `status` or `test` you can also supply a program key through the environment. |
+| `no_api_key` | Provide a key for `onboard`. |
+| `already_configured` | Check the linked program with `status` before attempting `init` again. |
+| `missing_options` | Supply the required creation options for unattended `init`. |
+| `invalid_event_type` | Use `click`, `lead` or `sale` with `test`. |
+| `network_error` | Check connectivity and confirm whether the command created anything before repeating it. |
+| `unexpected_error` | Capture the command, CLI version and redacted diagnostics for support. |
+
+For an HTTP response, [look up the API error](/docs/api/errors) before retrying.
+
+<NextStep title="Verify your first CLI integration" description="Use the Affitor CLI to check a project, verify test events and find any setup step still blocking your program." href="/docs/cli" />
