@@ -99,6 +99,11 @@
       "why": "The separate Refer a brand program uses signup first and first program creation only as a fallback."
     },
     {
+      "file": "content/docs/api/sdks.mdx",
+      "match": "90-day window",
+      "why": "Terms of Service section 4.6 measures commission reversals from payment, independently of click attribution."
+    },
+    {
       "file": "content/docs/api/track-refund.mdx",
       "match": "90-day window",
       "why": "Terms of Service section 4.6 measures commission reversals from payment, independently of click attribution."

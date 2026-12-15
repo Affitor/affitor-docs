@@ -9,7 +9,7 @@ Report a refund or chargeback against the original sale’s `transaction_id`. Th
 
 **POST** `https://api.affitor.com/api/v1/track/refund`
 
-Check the [90-day window](/docs/brand/commissions#refund-handling) from the original payment to the customer’s refund or chargeback. For an event after that window, [request manual review](/docs/help/contact) before making a live call. Include the transaction ID and both dates.
+Check the [90-day window](/docs/brand/commissions#refund-handling) from the original payment to the customer’s refund or chargeback. For an event after that window, do not send it to this endpoint. [Request manual review](/docs/help/contact) instead. Include the transaction ID and both dates.
 
 > **A live key can change a real commission.** The refund endpoint ignores `test_mode` and `livemode`. Only an active legacy test key can check authentication without processing a refund. If a Stripe webhook already reports the refund, skip this API call.
 

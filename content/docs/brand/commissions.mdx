@@ -30,9 +30,9 @@ An eligible commission normally moves from **Pending** to **Approved** after its
 
 ## Refunds before and after approval [#refund-handling]
 
-The [Terms of Service](https://affitor.com/terms#payments) set a 90-day window from the original payment. If the customer receives a refund or opens a chargeback within that window, the commission is subject to automatic reversal. The hold end date does not change this window.
+The [Terms of Service](https://affitor.com/terms#payments) set a 90-day window from the original payment. If the customer receives a refund or opens a chargeback through day 90, Affitor adjusts the commission automatically. A full refund reverses the commission. For a partial refund, check the table below. The hold end date does not change this window.
 
-**From day 91**, [contact support](/docs/help/contact) for manual review. Include the transaction ID, the payment date and the date of the refund or chargeback. If Stripe already reported the event, do not send it again.
+**From day 91**, [contact support](/docs/help/contact) for manual review instead of calling the refund API. Include the transaction ID, the payment date and the date of the refund or chargeback. If Stripe already reported the event, do not send it again.
 
 For refunds within the 90-day window, check the commission’s status at the time of the refund.
 
