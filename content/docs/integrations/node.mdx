@@ -42,7 +42,7 @@ Call `await signup(user, clickId)` after account creation. Keep tracking failure
 
 ## 2. Verify the payment [#2-verify-the-payment]
 
-This example assumes a checkout without shipping. For orders with shipping, [exclude shipping and its tax](/docs/api/track-sale) before reporting the sale.
+This test handler skips orders with shipping and logs the session ID for review. To support those orders, [exclude shipping and its tax](/docs/api/track-sale) before reporting the sale.
 
 Append this test handler to `tracking.mjs`. Set `STRIPE_TEST_KEY` and `STRIPE_TEST_WEBHOOK_SECRET` for your test endpoint. Give Stripe the raw request body for signature verification.
 
@@ -66,6 +66,10 @@ export async function receive(raw, signature) {
   const s = event.data.object
   if (s.mode !== 'payment' || s.payment_status !== 'paid') return 204
   if (s.currency !== 'usd' || !(s.amount_total > 0)) return 204
+  if (s.shipping_cost || (s.total_details?.amount_shipping ?? 0) !== 0) {
+    console.warn('Review shipping on test checkout', s.id)
+    return 204
+  }
   const invoiceId = 'test_' + s.id
   try {
     const response = await fetch('https://api.affitor.com/api/v1/track/sale', {

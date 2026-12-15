@@ -60,7 +60,7 @@ Send the discounted item total including item tax in the currency’s minor unit
 
 Check the [90-day window](/docs/brand/commissions#refund-handling) first. For later events, [request manual review](/docs/help/contact) instead of calling the refund endpoint.
 
-[Report a refund](/docs/api/track-refund) against the original transaction ID. Give each refund its own `refund_id` and send only the amount of that refund. Omit the amount only to refund the full remaining balance.
+[Report a refund](/docs/api/track-refund) against the original transaction ID. Give each refund its own `refund_id` and send only the amount refunded for the items, including their refunded tax. Exclude any shipping and shipping tax you left out of the original sale. Omit the amount only to refund the full remaining balance.
 
 An eligible pending commission can keep a reduced amount after a partial refund. Earlier commissions or programs without that treatment can show `refunded` instead. Check the resulting status and amount before reconciling [partner earnings](/docs/brand/commissions).
 
