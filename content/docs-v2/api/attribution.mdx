@@ -1,0 +1,50 @@
+---
+title: "How attribution works"
+description: "See which partner earns credit after a second click, a confirmed signup or an existing customer’s next payment."
+kind: explainer
+last_updated: "2026-12-15"
+---
+
+A second partner link can change who gets credit while a visitor is still browsing. Once Affitor has confirmed the signup or recorded a sale for that customer, a later click cannot transfer that customer to another partner.
+
+## Compare two partner links [#compare-two-partner-links]
+
+Suppose a visitor clicks Alex’s link on Monday and Blair’s on Tuesday. Both links belong to the same program. The visitor uses the same browser, and it still has Monday’s click ID.
+
+| When Blair’s link opens | What happens to this customer |
+| --- | --- |
+| Before signup, with first-click attribution | Alex keeps the referral. Blair can still get a click in the report. |
+| Before signup, where last-click attribution is active | An eligible second click can select Blair while the referral is still open. The click ID can stay the same. |
+| After a provisional browser signup | The referral may still be open. Confirm the signup from your server. |
+| After a confirmed signup or attributed purchase | The partner already linked to this customer keeps the referral. |
+
+A click report shows who brought a visit. To check credit for an order, look up the customer and the [sale result](/docs/api/track-sale). The partner code on the latest click alone cannot tell you who earned a commission.
+
+## Follow the click ID through signup [#follow-the-click-id-through-signup]
+
+1. The tracker reads the partner code in `?aff=` or `?via=`. If both appear, `aff` takes precedence.
+2. A successful [live click](/docs/api/track-click) returns a `click_id`. The tracker saves it in a first-party cookie called `affitor_click_id` and stores the landing URL in `affitor_aff_url`.
+3. On a return visit, the tracker can reuse the ID. When it detects a different partner, it sends the previous ID as `existing_click_id`. A new browser or a cleared cookie can start a separate referral.
+4. [Confirm the signup](/docs/api/track-lead) with that click ID and a stable `customer_key` from your app. Use the same key for later payments in this program.
+
+If your landing page is on `www.example.com` and signup is on `app.example.com`, check that the cookie reaches both hosts. The tracker looks for a writable parent domain. To specify one, set `data-affitor-cookie-domain=".example.com"` on the tracker script.
+
+## Check the attribution window [#check-the-attribution-window]
+
+The program’s attribution window defaults to 60 days and can range from 1 to 365. The tracker uses `cookie_window_days` from the click response for the cookie duration. A customer can still be linked by a confirmed customer key after the cookie expires.
+
+At the first payment, Affitor compares the eligible click with the recorded signup. If there is no signup, it checks the click against the payment instead. Older clicks can retain an earlier window.
+
+| With a 60-day window | Result of this check |
+| --- | --- |
+| Signup on day 20, payment on day 75 | Passes because the signup was within 60 days. |
+| No signup, first payment on day 75 | Fails. The sale response can include `attribution_window_expired`. |
+| Renewal after an attributed first payment | The same customer does not have to pass this window again. |
+
+## Check commission duration separately [#check-commission-duration-separately]
+
+A renewal can belong to the original partner and still earn no commission. A one-time rule covers the first eligible purchase. A recurring rule can limit earnings to a number of months measured from the customer’s first interaction, usually the first click. A lifetime rule has no month limit.
+
+[Check the program’s commission rules](/docs/brand/commission-rules) before estimating what a renewal will earn.
+
+<NextStep title="Set your commission rules" description="Set a one-time, recurring or lifetime commission. Work out how product rules and repeat purchases affect the reward." href="/docs/brand/commission-rules" />

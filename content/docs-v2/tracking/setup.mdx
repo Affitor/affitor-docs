@@ -1,0 +1,78 @@
+---
+title: "Connect clicks, signups, and sales"
+description: "Connect the landing page, signup and checkout using the right identifiers. Verify that the same customer reaches each step."
+kind: guide
+last_updated: "2026-12-15"
+---
+
+Capture a referral on your landing page, link it to your customer at signup and report the payment once. This walkthrough uses the hosted tracker and a server with `fetch`. You’ll need the program ID, a [program API key](/docs/brand/api-keys) and a [commission rule](/docs/brand/commission-rules).
+
+## 1. Capture the click [#1-capture-the-click]
+
+Replace `YOUR_PROGRAM_ID` with your numeric program ID. Include the script once on pages where visitors arrive or sign up.
+
+```html
+<script defer
+  src="https://api.affitor.com/js/affitor-tracker.js"
+  data-affitor-program-id="YOUR_PROGRAM_ID"
+  data-affitor-consent="required"></script>
+```
+
+With this setting, [connect your consent banner](/docs/tracking/clicks#consent) and call `window.affitor.consent(true)` only after permission. Keep the referral parameter in the URL until tracking starts.
+
+For a real referral, wait for the click request to finish. While consent is active, include `window.affitor?.getClickId() ?? null` as `clickId` in your normal signup request. A direct visitor may have no click. The [reserved test link](/docs/tracking/test#test-click) also leaves this value empty in a fresh browser.
+
+## 2. Link the signup on your server [#2-link-the-signup-on-your-server]
+
+Run this function after your app creates the account. Use the ID from your own database and the click ID from the same signup. Keep the key on the server. The function defaults to a test signup. Set `test` to false only for a real signup.
+
+```js
+async function afterSignup(user, clickId, test = true) {
+  if (!clickId) return { state: 'no_click' }
+  const key = process.env.AFFITOR_API_KEY
+  if (!key) throw new Error('Missing program key')
+  const response = await fetch('https://api.affitor.com/api/v1/track/lead', {
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer ' + key,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      click_id: clickId,
+      customer_key: String(user.id),
+      additional_data: { test_mode: test }
+    })
+  })
+  const body = await response.json()
+  if (!response.ok || !body.success) {
+    return { state: 'failed', status: response.status, error: body.error }
+  }
+  if (body.data?.test_mode) return { state: 'test' }
+  if (body.provisional) return { state: 'provisional' }
+  return { state: 'linked' }
+}
+```
+
+Keep account creation separate from tracking retries. For a timeout or 503, queue the original signup details for another attempt. A [browser signup](/docs/tracking/signups) can be provisional. Confirm it with the server call before relying on the key alone.
+
+## 3. Report a paid order [#3-report-a-paid-order]
+
+Choose one path for the payment.
+
+- **Stripe Connect.** [Pass the referral to Checkout](/docs/integrations/stripe-checkout). For subscriptions, copy it into `subscription_data.metadata` so paid invoices can carry it.
+- **Your server.** After the provider confirms payment, [send a sale](/docs/api/track-sale) with the linked customer key, a unique transaction ID and the total in minor units. The example below is a test request body for a $49.99 order.
+
+```json
+{
+  "livemode": false,
+  "customer_key": "customer_031",
+  "amount_cents": 4999,
+  "currency": "USD"
+}
+```
+
+## Check the result [#check-the-result]
+
+<VerifySuccess network={["A test returns `data.test_mode: true` without proving live attribution. For a real payment, save the sale and commission IDs. If `attributed` is false, inspect `reason`. If only the sale has an ID, check `money_status` before taking further action."]} />
+
+<NextStep title="Verify each step and run a test chain" description="Test a referral click before you have a partner, run a complete test chain and verify which events reached Affitor." href="/docs/tracking/test" />

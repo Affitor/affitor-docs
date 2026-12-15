@@ -1,0 +1,51 @@
+---
+title: "How pricing works"
+description: "See how performance-based pricing works: 3.5% of partner-driven revenue after each program's first $10,000, and where it shows on your invoice."
+kind: explainer
+last_updated: "2026-12-15"
+---
+
+Affitor uses performance-based pricing: 3.5% of partner-driven revenue. Each program's first $10,000 in partner-driven revenue is free. There is no subscription and no setup cost.
+
+While a program is free, you still pay partners the commissions they earn.
+
+## What counts toward $10,000? [#what-counts-toward-10-000]
+
+Affitor tracks cumulative partner-driven revenue in USD for each program. The allowance has no monthly reset or expiration. A second program starts with its own allowance.
+
+Test sales do not count. A sale awaiting currency conversion or held for a self-referral or a pricing check adds $0 to the total and has no 3.5% charge. A sale with no commission because a one-time reward was already earned or a recurring term ended still counts toward $10,000 but carries no 3.5% charge at that point.
+
+Under the [Terms of Service](https://affitor.com/terms#payments), the revenue basis excludes sales tax, VAT and shipping. Affitor subtracts the tax that Stripe or your API call reports. It doesn't detect shipping. If the Stripe payment includes shipping, the current calculation includes it. For API sales, remove shipping before sending the amount. If your invoice includes shipping, [contact support](/docs/help/contact). This tax calculation applies to sales recorded from November 5, 2026 at 16:00 UTC. Earlier sales used the previous calculation. Payment processing costs do not reduce the revenue basis. Affitor and your partner both use the eligible sale amount for percentage calculations.
+
+<span id="what-happens-on-the-sale-that-crosses-the-threshold" />
+
+## When does the 3.5% start? [#example]
+
+The example assumes two qualifying live sales that each earn a partner commission.
+
+In the current calculation, Affitor looks at the program's total before each sale. If that total is under $10,000, the whole sale is free, even if it takes the program past $10,000. From the next sale, 3.5% applies to the whole sale. A program at exactly $10,000 is already past the free amount.
+
+| Purchase | Revenue before | Sale | Partner earns (30%) | Affitor (3.5%) |
+| --- | --- | --- | --- | --- |
+| Crosses $10,000 | $9,950 | $100 | $30 | $0 |
+| Next sale | $10,050 | $100 | $30 | $3.50 |
+
+On the second sale, you keep $66.50 before payment processing.
+
+A recorded refund can lower the program's total by up to what that sale added. [See how refunds affect commissions](/docs/brand/commissions#partial-refunds).
+
+<span id="check-the-charge-on-an-invoice" />
+
+## See it on your invoice [#see-it-on-your-invoice]
+
+1. Open **Settings → Billing** and find **Performance-based pricing** to see the program's progress toward $10,000.
+2. Open the weekly invoice. Compare the **Commission** and **Affitor** amounts. While a program is under $10,000, the **Affitor** amount is $0 even when partner commissions are due.
+3. Pay the amount due. On invoiced programs, you pay Affitor for the included partner commissions and Affitor's 3.5%. Customers keep paying your business through your own checkout.
+
+[See when an invoice is issued and partners can withdraw](/docs/brand/payouts)
+
+**Effective date** [November 4, 2026](https://affitor.com/terms#payments) (Terms of Service). [Pricing](https://affitor.com/pricing) is stated as of October 2026.
+
+**Last updated** December 15, 2026
+
+<NextStep title="Manage payouts for your partners" description="Review what your brand owes, check the invoice and find out when a partner can request a withdrawal." href="/docs/brand/payouts" />

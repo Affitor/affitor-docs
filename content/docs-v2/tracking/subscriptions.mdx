@@ -1,0 +1,61 @@
+---
+title: "Track subscription renewals"
+description: "Report each paid renewal once, distinguish retries from new payments and check the commission term after a plan change."
+kind: guide
+last_updated: "2026-12-15"
+---
+
+Follow the paid invoice for each billing cycle. A subscription ID connects the payments, and an invoice or order ID distinguishes one payment from the next. A plan change or cancellation alone is not a paid invoice.
+
+## Keep the referral on the subscription [#keep-the-referral-on-the-subscription]
+
+First charge (Payment A) → Renewal (Payment B) → Retry of B (Reuse B)
+
+The subscription stays the same. Each distinct charge has its own transaction ID.
+
+- **Connected Stripe account.** Put the referral fields in [`subscription_data.metadata`](/docs/integrations/stripe-checkout#subscription-renewals) when you create Checkout. Affitor checks paid subscription invoices, including the first one. A zero-paid trial invoice creates no sale.
+- **Polar or your own billing system.** Save the customer key and subscription reference in your billing records. [Report each confirmed payment](/docs/tracking/server) once. For [Polar](/docs/integrations/polar), use the paid order ID.
+
+For example, a customer starts subscription `sub_07` and pays invoice `inv_01`. Your server sends `sale_type: "subscription"` and `is_recurring: false` for that first charge. The next monthly charge has a different payment ID.
+
+```json
+{
+  "transaction_id": "inv_02",
+  "customer_key": "customer_031",
+  "amount_cents": 4900,
+  "currency": "USD",
+  "sale_type": "subscription",
+  "subscription_id": "sub_07",
+  "subscription_interval": "monthly",
+  "is_recurring": true,
+  "product_id": "pro"
+}
+```
+
+If the request times out, retry `inv_02`. Use `inv_03` only for the next payment. For Stripe Connect, let Stripe report these invoices.
+
+## Check whether the renewal earns commission [#check-whether-the-renewal-earns-commission]
+
+The [attribution window](/docs/api/attribution) governs the initial referral. The [commission rule](/docs/brand/commission-rules) determines whether a later payment earns anything.
+
+| Rule | What to check |
+| --- | --- |
+| One-time | Check whether the offer pays once per customer or once per product. A per-customer rule can stop paying after the first eligible purchase in the program, even when the product changes. Under an older product-based rule, the first qualifying purchase of each product can earn a commission. Without a product or price ID, the customer’s first purchase can determine eligibility. |
+| Recurring | The term runs from the customer’s recorded first interaction when that date is available. |
+| Lifetime | No month limit applies. The payment must still match an eligible customer and rule. |
+
+Suppose the customer first clicked on January 10, subscribed on March 1 and has a 12-month recurring term. The following February’s renewal falls outside that term. Counting from March would overstate earnings.
+
+## Check plan changes and exceptions [#check-plan-changes-and-exceptions]
+
+If the customer switches from Starter to Pro, inspect the product and price on the next paid invoice. Where product rules apply, a missing, expired or ambiguous match can hold pricing. The program’s general rate does not fill that gap.
+
+For a missing Stripe sale, check for split payments or a refund issued before Affitor processed the invoice. These can prevent automatic recording. Also check whether the [partner was removed](/docs/brand/remove-partner).
+
+## Refund the right payment [#refund-the-right-payment]
+
+Match the refund to the invoice or order it reverses. A full refund reverses a matched commission. A partial refund can reduce a pending commission and leave it pending when that treatment applies. Earlier or ineligible records can move to `refunded`.
+
+For server-reported payments, [send the refund](/docs/api/track-refund) using the payment’s transaction ID and a distinct refund ID.
+
+<NextStep title="Track a refund" description="Report a full or partial refund against the original transaction, choose the correct currency unit and retry a refund safely." href="/docs/api/track-refund" />

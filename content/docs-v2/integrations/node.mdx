@@ -1,0 +1,150 @@
+---
+title: "Track signups and sales with Node.js"
+description: "Use Express or Fastify to report a signup and handle a confirmed Stripe Checkout payment from a Node.js server."
+kind: guide
+last_updated: "2026-12-15"
+---
+
+Send a signup after your app creates the user. Send the sale once your payment provider confirms the charge. These Express and Fastify examples test one-time Stripe Checkout payments in USD through your own webhook. If [Stripe Connect](/docs/tracking/stripe-payments) already reports a payment, skip the sale call.
+
+## 1. Record a signup [#1-record-a-signup]
+
+Install the server SDK. Use Node.js with built-in `fetch` and store your [program key](/docs/brand/api-keys) in `AFFITOR_API_KEY`.
+
+```bash
+npm install @affitor/sdk stripe
+```
+
+While consent is active, pass `window.affitor?.getClickId()` from the [tracked signup page](/docs/tracking/signups) to your backend. Add this function to `tracking.mjs`. It defaults to a test lead.
+
+```js
+import { Affitor } from '@affitor/sdk/server'
+
+const apiKey = process.env.AFFITOR_API_KEY
+const affitor = new Affitor({ apiKey })
+
+export async function signup(user, clickId, test = true) {
+  if (!clickId) return 'no_click'
+  const result = await affitor.trackLead({
+    customerExternalId: String(user.id),
+    clickId,
+    additionalData: { test_mode: test }
+  })
+  if (!result.ok || !result.data?.success) {
+    throw new Error('Check lead, status ' + result.status)
+  }
+  if (result.data.data?.test_mode) return 'test'
+  return result.data.provisional ? 'provisional' : 'linked'
+}
+```
+
+Call `await signup(user, clickId)` after account creation. Keep tracking failures separate from signup failures. For a real referral, pass `false` as the third argument and use the same customer ID in [Checkout metadata](/docs/integrations/stripe-checkout).
+
+## 2. Verify the payment [#2-verify-the-payment]
+
+Append this test handler to `tracking.mjs`. Set `STRIPE_TEST_KEY` and `STRIPE_TEST_WEBHOOK_SECRET` for your test endpoint. Give Stripe the raw request body for signature verification.
+
+```js
+import Stripe from 'stripe'
+
+const stripe = new Stripe(process.env.STRIPE_TEST_KEY)
+
+export async function receive(raw, signature) {
+  let event
+  try {
+    event = stripe.webhooks.constructEvent(
+      raw, signature, process.env.STRIPE_TEST_WEBHOOK_SECRET
+    )
+  } catch {
+    return 400
+  }
+  if (event.livemode !== false) return 400
+  if (!['checkout.session.completed',
+        'checkout.session.async_payment_succeeded'].includes(event.type)) return 204
+  const s = event.data.object
+  if (s.mode !== 'payment' || s.payment_status !== 'paid') return 204
+  if (s.currency !== 'usd' || !(s.amount_total > 0)) return 204
+  const invoiceId = 'test_' + s.id
+  try {
+    const response = await fetch('https://api.affitor.com/api/v1/track/sale', {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + apiKey,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        livemode: false, transaction_id: invoiceId,
+        customer_key: s.metadata?.affitor_customer_key,
+        click_id: s.metadata?.affitor_click_id,
+        amount_cents: s.amount_total, currency: 'USD',
+        tax_cents: s.total_details?.amount_tax
+      })
+    })
+    const body = await response.json()
+    if (response.status === 409) {
+      console.info('Reconcile duplicate', invoiceId, body.error?.details?.sale_id)
+      return 204
+    }
+    if (response.status === 429 || response.status >= 500) return 503
+    if (!response.ok || body.data?.test_mode !== true) {
+      console.error('Review test sale', invoiceId, response.status)
+      return 204
+    }
+    console.info('Test sale', body.data.eventId)
+    return 204
+  } catch {
+    return 503
+  }
+}
+```
+
+If Checkout completes unpaid, this handler skips it. Subscribe to both event types so a delayed success can report the same session once paid.
+
+## 3. Choose one server [#3-choose-one-server]
+
+### Express [#express]
+
+Run `npm install express`. Save as `express.mjs` and run `node express.mjs`. Mount the webhook before any JSON parser.
+
+```js
+import express from 'express'
+import { receive } from './tracking.mjs'
+
+const app = express()
+app.post('/stripe', express.raw({ type: 'application/json' }), async (req, res) => {
+  const status = await receive(req.body, req.get('stripe-signature'))
+  res.status(status).end()
+})
+app.listen(3000)
+```
+
+### Fastify [#fastify]
+
+Run `npm install fastify`. Save as `fastify.mjs` and run `node fastify.mjs`. Scope the raw parser to the webhook.
+
+```js
+import Fastify from 'fastify'
+import { receive } from './tracking.mjs'
+
+const app = Fastify()
+app.register(async scope => {
+  scope.removeContentTypeParser('application/json')
+  scope.addContentTypeParser('application/json', { parseAs: 'buffer' },
+    (req, body, done) => done(null, body))
+  scope.post('/stripe', async (req, reply) => {
+    const status = await receive(req.body, req.headers['stripe-signature'])
+    return reply.code(status).send()
+  })
+})
+await app.listen({ port: 3000 })
+```
+
+## 4. Check delivery before switching to live payments [#4-check-delivery-before-switching-to-live-payments]
+
+Forward a signed test delivery to `/stripe` on port 3000. Check the server log for a test event ID. HTTP 204 can also mean the handler skipped a payment or logged a permanent failure for review. Confirm the referral fields separately because a test sale accepts missing identifiers.
+
+For live events, use separate credentials and a verified live handler. Save the job before acknowledging delivery. Send the [sale](/docs/api/track-sale) with the payment’s real ID as `transaction_id` (`invoiceId` in the SDK). For timeouts, 429 and 5xx responses, retry the same ID and honor `Retry-After`. Reconcile duplicates, stop on `attributed: false` and check pricing if the commission ID is null.
+
+[Report subscriptions by paid invoice](/docs/tracking/subscriptions) and [refund the original payment](/docs/api/track-refund).
+
+<NextStep title="Verify your tracking setup" description="Test a referral click before you have a partner, run a complete test chain and verify which events reached Affitor." href="/docs/tracking/test" />

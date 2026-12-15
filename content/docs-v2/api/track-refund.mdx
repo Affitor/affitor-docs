@@ -1,0 +1,283 @@
+---
+title: "Track a refund"
+description: "Report a full or partial refund against the original transaction, choose the correct currency unit and retry a refund safely."
+kind: reference
+last_updated: "2026-12-15"
+---
+
+Report a refund or chargeback against the original sale’s `transaction_id`. Affitor adjusts the related partner commission. Issue the refund to your customer through your payment provider.
+
+**POST** `https://api.affitor.com/api/v1/track/refund`
+
+> **A live key can change a real commission.** The refund endpoint ignores `test_mode` and `livemode`. Only an active legacy test key can check authentication without processing a refund. If a Stripe webhook already reports the refund, skip this API call.
+
+## Check a legacy test key [#check-a-legacy-test-key]
+
+New program keys are live. If you already have an active test key, you can send this request from your server. Otherwise, test your refund handling with a mocked response and skip this request.
+
+Set `AFFITOR_TEST_API_KEY` to the legacy test key. Choose one language. For Node.js 18 or later, save the example as a `.mjs` file. This key check uses `fetch` because `trackRefund` in `@affitor/sdk@2.1.5` requires an invoice ID.
+
+<CodeGroup>
+
+```bash
+curl -sS -X POST https://api.affitor.com/api/v1/track/refund \
+  -H "Authorization: Bearer ${AFFITOR_TEST_API_KEY:?Set AFFITOR_TEST_API_KEY}" \
+  -H 'Content-Type: application/json' \
+  -d '{}'
+```
+
+```js
+const apiKey = process.env.AFFITOR_TEST_API_KEY
+if (!apiKey) throw new Error('Set AFFITOR_TEST_API_KEY')
+
+const response = await fetch('https://api.affitor.com/api/v1/track/refund', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    Authorization: 'Bearer ' + apiKey
+  },
+  body: JSON.stringify({})
+})
+console.log(response.status, await response.json())
+```
+
+```python
+import json
+import os
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+payload = {}
+request = Request(
+    "https://api.affitor.com/api/v1/track/refund",
+    method="POST",
+    data=json.dumps(payload).encode(),
+    headers={
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + os.environ["AFFITOR_TEST_API_KEY"],
+    },
+)
+
+try:
+    with urlopen(request, timeout=15) as response:
+        print(response.status, json.load(response))
+except HTTPError as error:
+    print(error.code, error.read().decode())
+```
+
+</CodeGroup>
+
+```json
+{ "success": true, "test": true }
+```
+
+Affitor replies before checking the fields or looking up the sale. This response confirms the test key worked. It cannot tell you whether a particular refund would succeed.
+
+## Report one partial refund [#report-one-partial-refund]
+
+For a real refund, use the same endpoint with a live program key for the original sale. Both **Tracking only** and **Full access** keys can report refunds.
+
+Suppose you refunded $30 on a $100 order. Send the amount of this refund, including any refunded tax.
+
+Set `AFFITOR_API_KEY` to the live key on your server. Replace the order and refund IDs with your own. The Node.js example uses `fetch` because `trackRefund` in `@affitor/sdk@2.1.5` omits `refund_id`.
+
+<CodeGroup>
+
+```bash
+curl -sS -X POST https://api.affitor.com/api/v1/track/refund \
+  -H "Authorization: Bearer ${AFFITOR_API_KEY:?Set AFFITOR_API_KEY}" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "transaction_id": "order_2001",
+    "refund_amount_cents": 3000,
+    "refund_id": "refund_2001_a",
+    "refund_reason": "One item returned",
+    "reason": "refund"
+  }'
+```
+
+```js
+const apiKey = process.env.AFFITOR_API_KEY
+if (!apiKey) throw new Error('Set AFFITOR_API_KEY')
+
+const response = await fetch('https://api.affitor.com/api/v1/track/refund', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    Authorization: 'Bearer ' + apiKey
+  },
+  body: JSON.stringify({
+    transaction_id: "order_2001",
+    refund_amount_cents: 3000,
+    refund_id: "refund_2001_a",
+    refund_reason: "One item returned",
+    reason: "refund"
+  })
+})
+console.log(response.status, await response.json())
+```
+
+```python
+import json
+import os
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+payload = {
+    "transaction_id": "order_2001",
+    "refund_amount_cents": 3000,
+    "refund_id": "refund_2001_a",
+    "refund_reason": "One item returned",
+    "reason": "refund"
+}
+request = Request(
+    "https://api.affitor.com/api/v1/track/refund",
+    method="POST",
+    data=json.dumps(payload).encode(),
+    headers={
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + os.environ["AFFITOR_API_KEY"],
+    },
+)
+
+try:
+    with urlopen(request, timeout=15) as response:
+        print(response.status, json.load(response))
+except HTTPError as error:
+    print(error.code, error.read().decode())
+```
+
+</CodeGroup>
+
+If you later refund another $20, send `2000` with a new ID such as `refund_2001_b`. Sending `5000` on the second request would report an additional $50.
+
+<ParamList>
+
+<ParamField name="transaction_id" type="string" required>
+
+Required. The original sale’s transaction ID in this program.
+
+</ParamField>
+
+<ParamField name="refund_amount_cents" type="integer" requirement="conditional">
+
+A positive integer for one partial refund. Omit the field to refund the entire remaining amount.
+
+</ParamField>
+
+<ParamField name="refund_id" type="string" requirement="conditional">
+
+A distinct string for each partial refund. Affitor trims surrounding spaces and uses the first 200 characters. Reuse it on retries.
+
+</ParamField>
+
+<ParamField name="refund_reason" type="string">
+
+Optional explanation. Avoid customer details.
+
+</ParamField>
+
+<ParamField name="reason" type="string">
+
+Optional `refund` or `chargeback`. A nonempty `refund_reason` takes precedence.
+
+</ParamField>
+
+</ParamList>
+
+Without a refund ID, two partial refunds for the same amount on one sale can count as a single refund. When you omit the amount, the request covers the rest of the sale and the refund ID is ignored.
+
+## Choose the right units [#choose-the-right-units]
+
+For sales recorded from November 5, 2026 at 16:00 UTC, use the original currency’s minor unit. A ¥1,000 JPY refund uses `1000`. A 1.234 KWD refund uses `1234`. For these sales with a commission, zero, null, negative or fractional values return 400.
+
+Older sales use hundredths of the recorded currency unit. Zero or a negative number can refund the remaining balance on those sales. For a full refund in either case, send only the original transaction ID.
+
+> **Live adjustment.** Choose this request only if you refunded the entire remaining balance. Replace `order_2001` with the original transaction ID and set `AFFITOR_API_KEY` to the program’s live key. For Node.js, run `npm install @affitor/sdk@2.1.5`.
+
+<CodeGroup>
+
+```bash
+curl -sS -X POST https://api.affitor.com/api/v1/track/refund \
+  -H "Authorization: Bearer ${AFFITOR_API_KEY:?Set AFFITOR_API_KEY}" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "transaction_id": "order_2001"
+  }'
+```
+
+```js
+import { Affitor } from '@affitor/sdk/server'
+
+const affitor = new Affitor({ apiKey: process.env.AFFITOR_API_KEY })
+const result = await affitor.trackRefund({
+  invoiceId: "order_2001"
+})
+console.log(result.status, result.ok ? result.data : result.error)
+```
+
+```python
+import json
+import os
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+payload = {
+    "transaction_id": "order_2001"
+}
+request = Request(
+    "https://api.affitor.com/api/v1/track/refund",
+    method="POST",
+    data=json.dumps(payload).encode(),
+    headers={
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + os.environ["AFFITOR_API_KEY"],
+    },
+)
+
+try:
+    with urlopen(request, timeout=15) as response:
+        print(response.status, json.load(response))
+except HTTPError as error:
+    print(error.code, error.read().decode())
+```
+
+</CodeGroup>
+
+## Read the result [#read-the-result]
+
+A $30 refund on a $100 sale with an already credited $20 commission can return the following fields.
+
+```json
+{
+  "success": true,
+  "status": "refunded",
+  "deductionAmount": 6,
+  "commission_id": 88
+}
+```
+
+| Status | What happened |
+| --- | --- |
+| `refunded` | A partial refund reduced an already credited commission. Under the older pending commission rule, a partial refund cancels the whole pending commission. |
+| `pending` | The remaining commission stays on hold. In the example, $14 would remain pending. |
+| `reversed` | Cumulative refunds cover the sale. The remaining commission was reversed. |
+| `skipped` | Read `reason`. A duplicate or an already reversed commission needs no retry. For `refund history incomplete (manual review)`, the refund was not applied. [Contact support](/docs/help/contact) with the transaction ID. |
+| `no_commission` | The sale exists but has no commission to reverse. Check the original [sale response](/docs/api/track-sale). |
+
+The rule that keeps a remainder pending applies only where enabled, to eligible commissions created on or after its activation date whose first partial refund occurs while pending. The date used for currency units above does not determine eligibility. Check the returned status.
+
+`deductionAmount` is the commission share for this adjustment in the commission’s currency. A pending commission has yet to credit the partner. For a previously credited commission, the deduction can lower the partner’s balance below zero and reduce open withdrawals.
+
+## Handle errors and retries [#handle-errors-and-retries]
+
+| Result | Next step |
+| --- | --- |
+| 400 · `invalid_request` | Check the original transaction ID, reason and amount. |
+| 401 | Check the program key. Replace a retired key. |
+| 404 · `not_found` | Match the transaction ID and program to the recorded sale. |
+| 429, 500 or timeout | Respect `Retry-After` when present. Retry with the same amount and refund ID. |
+
+[Look up the API error](/docs/api/errors) if the request still fails.
+
+<NextStep title="Follow a commission from sale to payout" description="Follow an earned commission through review, invoicing and payout. See how a partial refund changes an open commission." href="/docs/brand/commissions" />

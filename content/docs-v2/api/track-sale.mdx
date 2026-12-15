@@ -1,0 +1,385 @@
+---
+title: "Track a sale"
+description: "Send a test sale, report a paid order and distinguish a credited sale from expired, removed, duplicate or retry outcomes."
+kind: reference
+last_updated: "2026-12-15"
+---
+
+Report a completed payment from your server. Check the response to learn whether Affitor recorded a sale, credited a partner or needs you to try again.
+
+**POST** `https://api.affitor.com/api/v1/track/sale`
+
+## Send a test [#send-a-test]
+
+Use a [program API key](/docs/brand/api-keys) on your server. New keys are live, so keep `livemode` set to `false` for this test. Send JSON with a Bearer authorization header. Keep the key out of browser code. The example below records a test event when run with your own key.
+
+Set `AFFITOR_API_KEY` in your server environment and choose one language. For Node.js 18 or later, save the example as a `.mjs` file. Use `fetch` for the test because `trackSale` in `@affitor/sdk@2.1.5` omits `livemode`.
+
+<CodeGroup>
+
+```bash
+curl -sS -X POST https://api.affitor.com/api/v1/track/sale \
+  -H "Authorization: Bearer ${AFFITOR_API_KEY:?Set AFFITOR_API_KEY}" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "livemode": false,
+    "amount_cents": 4999,
+    "currency": "USD"
+  }'
+```
+
+```js
+const apiKey = process.env.AFFITOR_API_KEY
+if (!apiKey) throw new Error('Set AFFITOR_API_KEY')
+
+const response = await fetch('https://api.affitor.com/api/v1/track/sale', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    Authorization: 'Bearer ' + apiKey
+  },
+  body: JSON.stringify({
+    livemode: false,
+    amount_cents: 4999,
+    currency: "USD"
+  })
+})
+console.log(response.status, await response.json())
+```
+
+```python
+import json
+import os
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+payload = {
+    "livemode": False,
+    "amount_cents": 4999,
+    "currency": "USD"
+}
+request = Request(
+    "https://api.affitor.com/api/v1/track/sale",
+    method="POST",
+    data=json.dumps(payload).encode(),
+    headers={
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + os.environ["AFFITOR_API_KEY"],
+    },
+)
+
+try:
+    with urlopen(request, timeout=15) as response:
+        print(response.status, json.load(response))
+except HTTPError as error:
+    print(error.code, error.read().decode())
+```
+
+</CodeGroup>
+
+### Test response [#test-response]
+
+```json
+{
+  "success": true,
+  "message": "Test sale event tracked successfully",
+  "data": {
+    "eventId": 12,
+    "programId": 3,
+    "test_mode": true
+  }
+}
+```
+
+Look for `data.test_mode: true`. This checks that the endpoint accepted your event. It does not create a live commission or prove that a customer can be attributed.
+
+An existing active test key, `livemode: false` or `additional_data.test_mode: true` selects test mode. A single test event can omit the transaction, amount and customer identifiers. For a complete referral test, follow [Test your integration](/docs/tracking/test).
+
+## Report a paid order [#paid-order]
+
+> **Live request.** Use a live program key and real payment identifiers only after the charge succeeds. Choose one reporting path per payment. If an integration already sends the sale, avoid sending it a second time.
+
+For a $49.99 payment including $4.00 tax, the pre-tax amount is $45.99. Use the smallest unit of the original currency. For USD, send 4999 and 400.
+
+Replace `order_1048` and `customer_031` with your payment and customer IDs. For Node.js, run `npm install @affitor/sdk@2.1.5`. The SDK sends `invoiceId` as `transaction_id` and `amount` as `amount_cents`.
+
+<CodeGroup>
+
+```bash
+curl -sS -X POST https://api.affitor.com/api/v1/track/sale \
+  -H "Authorization: Bearer ${AFFITOR_API_KEY:?Set AFFITOR_API_KEY}" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "transaction_id": "order_1048",
+    "customer_key": "customer_031",
+    "amount_cents": 4999,
+    "tax_cents": 400,
+    "currency": "USD"
+  }'
+```
+
+```js
+import { Affitor } from '@affitor/sdk/server'
+
+const affitor = new Affitor({ apiKey: process.env.AFFITOR_API_KEY })
+const result = await affitor.trackSale({
+  invoiceId: "order_1048",
+  customerExternalId: "customer_031",
+  amount: 4999,
+  taxCents: 400,
+  currency: "USD"
+})
+console.log(result.status, result.ok ? result.data : result.error)
+```
+
+```python
+import json
+import os
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+payload = {
+    "transaction_id": "order_1048",
+    "customer_key": "customer_031",
+    "amount_cents": 4999,
+    "tax_cents": 400,
+    "currency": "USD"
+}
+request = Request(
+    "https://api.affitor.com/api/v1/track/sale",
+    method="POST",
+    data=json.dumps(payload).encode(),
+    headers={
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + os.environ["AFFITOR_API_KEY"],
+    },
+)
+
+try:
+    with urlopen(request, timeout=15) as response:
+        print(response.status, json.load(response))
+except HTTPError as error:
+    print(error.code, error.read().decode())
+```
+
+</CodeGroup>
+
+Use the customer key previously linked to the referral in this program. A provisional browser signup alone may not have established that link.
+
+## Minor units and conversion [#minor-units-and-conversion]
+
+Send the original currency’s smallest unit for both the total and the tax. USD 49.99 becomes `4999`. JPY 4,900 becomes `4900`. For a three-decimal currency such as KWD, 1.234 becomes `1234`.
+
+When Affitor prices a supported non-USD sale, it converts the pre-tax amount to USD. The rate window covers the UTC date Affitor receives the sale and the seven preceding days. Supplying `occurred_at` does not move that window.
+
+Affitor checks the newest date with a quote or a hold for the currency. It considers a secondary source only if the primary has no entry that day. A hold or an invalid quote on the selected source prevents fallback to an older day or another source. Check the **Unpriced** response before deciding whether to retry.
+
+<span id="request-fields" />
+
+## Request fields [#fields]
+
+<ParamList>
+
+<ParamField name="transaction_id" type="string" required>
+
+Required for live sales. A unique string for the payment. Reuse it only for retries of that payment.
+
+</ParamField>
+
+<ParamField name="amount_cents" type="integer" required>
+
+Required for live sales. Positive integer after discounts, including tax, in the original currency’s minor unit.
+
+</ParamField>
+
+<ParamField name="customer_key or click_id" type="string" requirement="conditional">
+
+Supply a matching identifier for live attribution. Affitor tries the customer key first and can fall back to a matching click ID.
+
+</ParamField>
+
+<ParamField name="currency" type="string">
+
+Supported currency code. Defaults to USD. Supply the original currency explicitly to avoid unit mistakes.
+
+</ParamField>
+
+<ParamField name="tax_cents" type="integer">
+
+Tax included in the amount, as an integer from zero through the total in the same unit.
+
+</ParamField>
+
+<ParamField name="product_id" type="string">
+
+Product identifier used to match product-specific commission rules.
+
+</ParamField>
+
+<ParamField name="sale_type" type="string">
+
+Use `payment` for an ordinary charge or `subscription` for a subscription payment.
+
+</ParamField>
+
+<ParamField name="is_recurring" type="boolean">
+
+Set to true for a recurring charge. Defaults to false.
+
+</ParamField>
+
+<ParamField name="subscription_id" type="string">
+
+The subscription reference. Give each renewal a unique transaction ID even when this ID stays the same.
+
+</ParamField>
+
+<ParamField name="subscription_interval" type="string">
+
+One of `monthly`, `quarterly` or `annual`.
+
+</ParamField>
+
+<ParamField name="line_items" type="object">
+
+Optional object with line-item details for the sale.
+
+</ParamField>
+
+<ParamField name="provider" type="string">
+
+Provider label for reporting. Use a supported label, such as `stripe`, `polar` or `other`.
+
+</ParamField>
+
+<ParamField name="provider_payment_id" type="string">
+
+Provider’s payment reference, 1–255 characters. Duplicate checks use `transaction_id`.
+
+</ParamField>
+
+<ParamField name="occurred_at" type="string">
+
+ISO 8601 timestamp including a time zone, up to 30 days in the past or 5 minutes in the future. Reporting only.
+
+</ParamField>
+
+<ParamField name="livemode" type="boolean">
+
+Set to false to record a test. A test key or test flag still takes precedence when this field is true.
+
+</ParamField>
+
+</ParamList>
+
+## Read the response [#response]
+
+An HTTP 200 alone does not confirm a commission. Check the IDs and the reason returned for the payment.
+
+On an HTTP error, `trackSale` returns the status and a message. If your integration needs `error.details` or `Retry-After`, send the payment through a direct HTTP client so you can read the original response.
+
+### Recorded [#recorded]
+
+```json
+{
+  "success": true,
+  "sale_id": 42,
+  "commission_id": 17,
+  "message": "Sale tracked successfully"
+}
+```
+
+Store both IDs. The commission exists. Approval and payout are separate steps.
+
+### Unpriced [#unpriced]
+
+```json
+{
+  "success": true,
+  "sale_id": 42,
+  "commission_id": null,
+  "money_status": "fx_pending"
+}
+```
+
+The sale was stored without a usable exchange rate. There is no commission or platform charge on this unpriced sale. Keep the sale ID for reconciliation. The order will not price itself on a retry. Resending it can return a duplicate.
+
+### Removed [#removed]
+
+```json
+{
+  "success": true,
+  "attributed": false,
+  "reason": "partner_removed",
+  "sale_id": null,
+  "commission_id": null
+}
+```
+
+No sale or commission was created. Record the reason and stop retrying. Check the [partner’s status](/docs/brand/remove-partner#what-changes) in this program.
+
+### Expired [#expired]
+
+```json
+{
+  "success": true,
+  "attributed": false,
+  "reason": "attribution_window_expired",
+  "click_age_days": 75,
+  "window_days": 60,
+  "sale_id": null,
+  "commission_id": null
+}
+```
+
+The click was older than the attribution window. Measure from the click to signup, or to payment if there was no signup. Compare the two values. In this example the click was 15 days too old. No sale or commission was created.
+
+### Duplicate [#duplicate]
+
+```json
+{
+  "data": null,
+  "error": {
+    "status": 409,
+    "name": "ConflictError",
+    "message": "Duplicate transaction_id. This sale has already been recorded.",
+    "details": { "sale_id": 42 },
+    "code": "duplicate_transaction"
+  }
+}
+```
+
+Stop retrying. An ID in `error.details.sale_id` confirms a previous sale for this program. A null ID does not confirm one for this program. Reconcile it with your payment record.
+
+### Retry [#retry]
+
+```json
+{
+  "success": false,
+  "error": {
+    "code": "participation_unavailable",
+    "message": "Participation could not be verified. Try again later."
+  }
+}
+```
+
+Affitor could not verify the partner’s participation. Respect the `Retry-After` header, currently 2 seconds for this response. Retry with the same transaction ID.
+
+<span id="errors" />
+
+## Errors and retries [#retry-a-sale]
+
+| Result | Action |
+| --- | --- |
+| 400 · `invalid_request` | Check the field named in the error, including the amount and any tax. |
+| 400 · `no_attribution` | Check that the customer key or click belongs to a referral in this program. |
+| 401 · `unauthorized` or `api_key_rotation_required` | Check that the key is active and belongs to this program. Replace a retired key before trying again. |
+| 409 · `duplicate_transaction` | Stop retrying and check [the earlier sale](#duplicate). |
+| 422 · `unsupported_currency` | Verify the original currency. No sale was created. |
+| 429 · `rate_limited` | Wait for the indicated retry interval before trying again. |
+| 500 or a network timeout | The earlier request may have succeeded. Retry with the same transaction ID. |
+| 503 · `participation_unavailable` | Wait for the retry interval and reuse the transaction ID. |
+
+**One ID per payment.** Retrying an order with a new ID risks recording it twice. A renewal is a different payment and needs its own ID.
+
+<NextStep title="See the API error reference" description="Use the HTTP status and response body to decide whether to correct a field, check an earlier order or retry later." href="/docs/api/errors" />
