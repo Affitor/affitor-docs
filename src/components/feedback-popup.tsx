@@ -93,11 +93,23 @@ export function FeedbackPopup({ onClose, draft }: { onClose: () => void; draft?:
     const page = pagePath();
     setSending(true);
     setError(null);
+    let posting = false;
+    const timeout = window.setTimeout(() => {
+      if (signal.aborted || request.current !== controller) return;
+      controller.abort();
+      request.current = null;
+      setSending(false);
+      setError(posting
+        ? 'We couldn’t confirm delivery. Your feedback may have been sent.'
+        : 'The account check timed out. Try again.');
+    }, 10_000);
+    signal.addEventListener('abort', () => window.clearTimeout(timeout), { once: true });
     try {
       const answer = await probeMe(signal);
       if (signal.aborted || page !== pagePath()) return;
       if (answer.kind === 'anonymous') return setState('signed-out');
       if (answer.kind === 'unavailable') return setError('Could not check your account. Try again.');
+      posting = true;
       const response = await fetch('/api/feedback', {
         signal,
         method: 'POST',
@@ -118,8 +130,11 @@ export function FeedbackPopup({ onClose, draft }: { onClose: () => void; draft?:
     } catch {
       if (!signal.aborted) setError('Could not reach the server. Try again.');
     } finally {
-      request.current = null;
-      if (!signal.aborted) setSending(false);
+      window.clearTimeout(timeout);
+      if (request.current === controller) {
+        request.current = null;
+        if (!signal.aborted) setSending(false);
+      }
     }
   }
 
