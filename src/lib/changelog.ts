@@ -8,7 +8,7 @@ export const CHANGELOG_URL = `${SITE_URL}/changelog`;
 export const CHANGELOG_TITLE = 'Changelog';
 export const CHANGELOG_SUB = 'New features, improvements and fixes in Affitor.';
 /** Entries shown at once on the index; "Older updates" reveals the next batch. */
-export const PAGE_SIZE = 30;
+export const PAGE_SIZE = 8;
 
 export type Entry = (typeof changelog)[number];
 
