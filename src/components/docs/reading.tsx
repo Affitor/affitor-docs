@@ -3,6 +3,7 @@
 import { lazy, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Check, CodeXml, Copy, FileText, SquareTerminal, X } from 'lucide-react';
 import { CopyForLLM } from '../page-actions';
+import { takeFeedbackDraft, type FeedbackDraft } from '@/lib/feedback-draft';
 
 const Feedback = lazy(() => import('../feedback-popup').then(m => ({ default: m.FeedbackPopup })));
 
@@ -64,6 +65,15 @@ function MarkdownDialog({ href, close }: { href: string; close: () => void }) {
 export function PageTools({ href, compact = false }: { href: string; compact?: boolean }) {
   const [open, setOpen] = useState<'markdown' | 'feedback' | null>(null);
   const [helpful, setHelpful] = useState<boolean | null>(null);
+  const [draft, setDraft] = useState<FeedbackDraft>();
+  useEffect(() => {
+    const saved = takeFeedbackDraft();
+    if (saved) {
+      setDraft(saved);
+      setOpen('feedback');
+    }
+  }, [href]);
+
   function vote(yes: boolean) {
     setHelpful(yes);
     if (!yes) setOpen('feedback');
@@ -82,7 +92,7 @@ export function PageTools({ href, compact = false }: { href: string; compact?: b
       <button onClick={() => vote(true)}>Yes</button><button onClick={() => vote(false)}>No</button>
     </div> : <div role="status">{helpful ? 'Thanks for letting us know.' : <>Thanks. <button onClick={() => setOpen('feedback')}>Tell us what’s missing</button></>}</div>}</>}
     {open === 'markdown' && <MarkdownDialog href={href} close={() => setOpen(null)} />}
-    {open === 'feedback' && <Feedback onClose={() => setOpen(null)} />}
+    {open === 'feedback' && <Feedback draft={draft} onClose={() => { setDraft(undefined); setOpen(null); }} />}
   </div>;
 }
 

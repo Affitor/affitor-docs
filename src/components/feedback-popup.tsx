@@ -3,22 +3,17 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { SITE_URL } from '@/lib/site';
-import { probeMe, sideOf, type Side } from '@/lib/me';
+import { probeMe, sideOf } from '@/lib/me';
+import { MAX, saveFeedbackDraft, type FeedbackDraft } from '@/lib/feedback-draft';
 
-/**
- * The feedback popup: the dashboard's own Send feedback card (apps/web FeedbackDialog: topic, a few words, four optional
- * faces, Cancel and Send) opened over the page, never a separate page or window. Signed out it says so and
- * links to sign-in, which returns to this page. The text leaves only in POST /api/feedback (same origin on affitor.com),
- * and the card is ph-no-capture so session replay and autocapture skip it.
- */
-
+// Anyone can compose a message. Only Send checks the session, and only an authenticated
+// submission posts the text. Keep the entire dialog excluded from analytics capture.
 const TOPICS = [
   { value: 'idea', label: 'Idea' },
   { value: 'bug', label: 'Bug' },
   { value: 'question', label: 'Question' },
   { value: 'other', label: 'Other' },
 ] as const;
-const MAX = 2000;
 
 const FACE = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const;
 const Eyes = () => (<><path d="M9 9h.01" /><path d="M15 9h.01" /></>);
@@ -54,21 +49,15 @@ const AlertIcon = () => (
   </svg>
 );
 
-type State = 'loading' | 'signed-out' | 'unavailable' | 'form' | 'sent';
+type State = 'signed-out' | 'form' | 'sent';
 
-/**
- * Mount it to open it; it calls onClose when it is done. It always asks the server who is signed in before it shows the
- * form (a menu or a cookie hint is not proof), and a failed check offers Retry instead of claiming the person signed out.
- * It renders into document.body, so no page rule (article headings, the rail's links) reaches the card.
- */
-export function FeedbackPopup({ onClose }: { onClose: () => void }) {
+export function FeedbackPopup({ onClose, draft }: { onClose: () => void; draft?: FeedbackDraft }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [state, setState] = useState<State>('loading');
-  const [attempt, setAttempt] = useState(0);
-  const [side, setSide] = useState<Side>(null);
-  const [topic, setTopic] = useState('');
-  const [message, setMessage] = useState('');
-  const [mood, setMood] = useState<string | null>(null);
+  const request = useRef<AbortController | null>(null);
+  const [state, setState] = useState<State>('form');
+  const [topic, setTopic] = useState(draft?.topic ?? '');
+  const [message, setMessage] = useState(draft?.message ?? '');
+  const [mood, setMood] = useState<string | null>(draft?.mood ?? null);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const done = useRef(onClose);
@@ -80,23 +69,11 @@ export function FeedbackPopup({ onClose }: { onClose: () => void }) {
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     if (dialog && !dialog.open) dialog.showModal();
     return () => {
+      request.current?.abort();
       dialog?.close();
       if (opener?.isConnected) opener.focus();
     };
   }, []);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    probeMe(controller.signal).then((answer) => {
-      if (answer.kind === 'anonymous') return setState('signed-out');
-      if (answer.kind === 'unavailable') return setState('unavailable');
-      setSide(sideOf(answer.me));
-      setState('form');
-    }, () => {});
-    return () => controller.abort();
-  }, [attempt]);
-
-  const retry = () => { setState('loading'); setAttempt((n) => n + 1); };
 
   useEffect(() => {
     if (state !== 'sent') return;
@@ -109,16 +86,26 @@ export function FeedbackPopup({ onClose }: { onClose: () => void }) {
 
   async function send(e: FormEvent) {
     e.preventDefault();
-    if (!ready) return;
+    if (!ready || request.current) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    request.current = controller;
+    const page = pagePath();
     setSending(true);
     setError(null);
     try {
+      const answer = await probeMe(signal);
+      if (signal.aborted || page !== pagePath()) return;
+      if (answer.kind === 'anonymous') return setState('signed-out');
+      if (answer.kind === 'unavailable') return setError('Could not check your account. Try again.');
       const response = await fetch('/api/feedback', {
+        signal,
         method: 'POST',
         credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ topic, message: text, mood, side, page: pagePath() }),
+        body: JSON.stringify({ topic, message: text, mood, side: sideOf(answer.me), page }),
       });
+      if (signal.aborted) return;
       if (response.ok) return setState('sent');
       if (response.status === 401) return setState('signed-out');
       setError(
@@ -129,9 +116,10 @@ export function FeedbackPopup({ onClose }: { onClose: () => void }) {
             : 'Could not send your feedback. Try again.',
       );
     } catch {
-      setError('Could not reach the server. Try again.');
+      if (!signal.aborted) setError('Could not reach the server. Try again.');
     } finally {
-      setSending(false);
+      request.current = null;
+      if (!signal.aborted) setSending(false);
     }
   }
 
@@ -154,27 +142,19 @@ export function FeedbackPopup({ onClose }: { onClose: () => void }) {
         <div id="feedback-title" role="heading" aria-level={2} className="m-0 text-base font-semibold leading-6 tracking-normal text-[#262626]">Send feedback</div>
         <p className="mb-4 mt-1 text-[13px] leading-5 text-[#6a7383]">The team reads every message and may reply by email.</p>
 
-        {state === 'loading' && <p role="status" className="py-6 text-[13px] text-[#6a7383]">Loading…</p>}
-
         {state === 'signed-out' && (
           <div className="flex flex-col gap-4">
-            <p className="m-0 text-[14px] leading-5 text-[#425466]">Sign in to send feedback. You come back to this page after.</p>
+            <p role="status" className="m-0 text-[14px] leading-5 text-[#425466]">Sign in to send your feedback. Your draft stays in this tab.</p>
             <div className="flex justify-end gap-2">
-              <button type="button" onClick={onClose} className={secondary}>Cancel</button>
-              <a href={signIn} className={`${primary} no-underline`}>Sign in</a>
-            </div>
-          </div>
-        )}
-
-        {state === 'unavailable' && (
-          <div className="flex flex-col gap-4">
-            <p role="alert" className="m-0 inline-flex items-start gap-1.5 text-[14px] leading-5 text-[#262626]">
-              <AlertIcon />
-              Could not check your account. Try again.
-            </p>
-            <div className="flex justify-end gap-2">
-              <button type="button" onClick={onClose} className={secondary}>Cancel</button>
-              <button type="button" onClick={retry} className={primary}>Retry</button>
+              <button type="button" onClick={() => setState('form')} className={secondary}>Edit</button>
+              <a href={signIn} target="_blank" rel="noopener noreferrer" className={`${primary} no-underline`}
+                onClick={event => {
+                  // Keep this tab open if another origin or unavailable storage prevents restoration.
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  if (!saveFeedbackDraft({ topic, message, mood })) return;
+                  event.preventDefault();
+                  window.location.assign(signIn);
+                }}>Sign in</a>
             </div>
           </div>
         )}
@@ -184,7 +164,7 @@ export function FeedbackPopup({ onClose }: { onClose: () => void }) {
         {state === 'form' && (
           <form onSubmit={send} className="flex flex-col gap-3">
             <div className="relative">
-              <select aria-label="Topic" value={topic} onChange={(e) => setTopic(e.target.value)} required className={select}>
+              <select disabled={sending} aria-label="Topic" value={topic} onChange={(e) => setTopic(e.target.value)} required className={select}>
                 <option value="" disabled>Pick a topic</option>
                 {TOPICS.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
               </select>
@@ -193,6 +173,7 @@ export function FeedbackPopup({ onClose }: { onClose: () => void }) {
               </svg>
             </div>
             <textarea
+              disabled={sending}
               aria-label="Your feedback"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
@@ -209,6 +190,7 @@ export function FeedbackPopup({ onClose }: { onClose: () => void }) {
                     <button
                       key={m.value}
                       type="button"
+                      disabled={sending}
                       role="radio"
                       aria-checked={picked}
                       aria-label={m.label}
