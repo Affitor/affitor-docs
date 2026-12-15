@@ -101,6 +101,12 @@ function docBody(page, media) {
   for (const [, field] of raw.matchAll(/<ParamField name="([^"]+)"/g)) {
     assert.ok(body.includes(`**\`${field}\`**`), `${page.url}: missing parameter ${field}`);
   }
+  if (page.url === '/docs/api/track-sale') {
+    for (const [name, type] of [['transaction_id', 'string'], ['amount_cents', 'integer']]) {
+      assert.ok(body.includes('**`' + name + '`** (' + type + ', conditional)'),
+        name + ' is only required for live sales, not a single test event');
+    }
+  }
   for (const [, target] of raw.matchAll(/<NextStep\b[^>]* href="([^"]+)"/g)) {
     assert.ok(body.includes(`](${decodeEntities(target)})`), `${page.url}: missing next step`);
   }

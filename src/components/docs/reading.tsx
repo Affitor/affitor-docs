@@ -26,7 +26,7 @@ function CopyButton({ labelled = false }: { labelled?: boolean }) {
     timer.current = window.setTimeout(() => setStatus('Copy'), 1800);
   }}>
     {status === 'Copied' ? <Check /> : <Copy />}
-    <span aria-live="polite" className={labelled || status === 'Copy failed' ? '' : 'sr-only'}>{status}</span>
+    <span aria-live="polite" className={labelled || status.startsWith('Press ') ? '' : 'sr-only'}>{status}</span>
   </button>;
 }
 

@@ -180,13 +180,13 @@ Affitor checks the newest date with a quote or a hold for the currency. It consi
 
 <ParamList>
 
-<ParamField name="transaction_id" type="string" required>
+<ParamField name="transaction_id" type="string" requirement="conditional">
 
 Required for live sales. A unique string for the payment. Reuse it only for retries of that payment.
 
 </ParamField>
 
-<ParamField name="amount_cents" type="integer" required>
+<ParamField name="amount_cents" type="integer" requirement="conditional">
 
 Required for live sales. Positive integer after discounts, including tax, in the original currency’s minor unit.
 
@@ -382,4 +382,4 @@ Affitor could not verify the partner’s participation. Respect the `Retry-After
 
 **One ID per payment.** Retrying an order with a new ID risks recording it twice. A renewal is a different payment and needs its own ID.
 
-<NextStep title="See the API error reference" description="Use the HTTP status and response body to decide whether to correct a field, check an earlier order or retry later." href="/docs/api/errors" />
+<NextStep title="See the API error reference" href="/docs/api/errors" />
