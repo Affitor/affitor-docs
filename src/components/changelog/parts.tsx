@@ -99,6 +99,7 @@ export async function Card({ entry, pinned, anchor }: { entry: Entry; pinned: bo
     <section
       className="cl-row"
       id={anchor ? entry.date : undefined}
+      data-date={entry.date}
       data-month={entry.date.slice(0, 7)}
       data-for={entry.audience.join(' ')}
       data-surface={entry.surfaces.join(' ') || undefined}

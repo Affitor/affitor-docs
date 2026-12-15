@@ -56,7 +56,8 @@ export function ChangelogList({ months, surfaces, pageSize, children }: { months
     const choices = new Set(rows.map(row => row.dataset.month ?? ''));
     if (!choices.has(next.month)) next.month = '';
     const hash = hashId();
-    const dateIndex = hash ? rows.findIndex(row => row.id === hash) : -1;
+    // The unique day id may belong to a filtered-out post. Land on the first matching post that day.
+    const dateIndex = hash ? rows.findIndex(row => row.dataset.date === hash) : -1;
     const index = dateIndex >= 0 ? dateIndex : rows.findIndex(row => row.dataset.month === next.month);
     const target = rows[index];
 
@@ -137,7 +138,7 @@ export function ChangelogList({ months, surfaces, pageSize, children }: { months
       // Preserve the clean index and date links until the reader crosses a month.
       const url = new URL(window.location.href);
       const date = hashId();
-      const anchor = date && rows.find(row => row.id === date);
+      const anchor = date && rows.find(row => row.dataset.date === date);
       const linkedMonth = url.searchParams.get('month');
       if (!linkedMonth && month === (anchor || starts[0])?.dataset.month) return;
       if (anchor && anchor.dataset.month !== month) url.hash = '';
