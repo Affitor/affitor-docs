@@ -22,6 +22,9 @@ const HEADING_ID = /^(#{1,6} .*?)[ \t]*\[#[a-z][a-z0-9-]*\][ \t]*$/gm;
 const DOC_KINDS = ['concept', 'quickstart', 'guide', 'reference', 'terms', 'explainer', 'faq'];
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 const read = (path) => readFileSync(path, 'utf8');
+const redirects = JSON.parse(read(join(ROOT, 'src/lib/changelog-redirects.json')));
+const originalSlugs = new Map(Object.entries(redirects).map(([old, current]) => [current, old]));
+const originalSlug = (slug) => originalSlugs.get(slug) ?? slug;
 // The .md twin URL: the docs landing (/docs) has /docs/index.md, every other page <url>.md.
 const markdownUrl = (page) => (page.id === 'index' ? `${SITE}/index.md` : `${page.url}.md`);
 const json = (path) => JSON.parse(read(path));
@@ -377,7 +380,7 @@ function changelogInventory() {
     e.learnMore = href ? (href.startsWith('/') ? `${ORIGIN}${href}` : href) : (data.context?.cta?.url ?? null);
     e.media = entryMedia(e, body);
     return e;
-  }).sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+  }).sort((a, b) => b.date.localeCompare(a.date) || originalSlug(a.slug).localeCompare(originalSlug(b.slug)));
   assert.ok(entries.length, 'Changelog source is empty');
 
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
@@ -406,6 +409,14 @@ function changelogInventory() {
 function checkChangelogData(entries, artifact) {
   const pack = read(join(ROOT, 'content/changelog/_context.md'));
   assert.equal(artifact('/changelog/context.md', 'text/markdown'), pack, '/changelog/context.md differs from content/changelog/_context.md');
+  const rss = artifact('/changelog/rss.xml', 'application/rss+xml');
+  const items = [...rss.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((match) => match[1]);
+  assert.equal(items.length, entries.length, 'RSS must include every changelog entry');
+  entries.forEach((entry, i) => {
+    const guid = `${ORIGIN}/changelog/${originalSlug(entry.slug)}`;
+    assert.ok(items[i].includes(`<link>${entry.url}</link>`), `RSS link for ${entry.slug}`);
+    assert.ok(items[i].includes(`<guid isPermaLink="true">${guid}</guid>`), `RSS GUID for ${entry.slug}`);
+  });
   const feed = JSON.parse(artifact('/changelog.json', 'application/json'));
   assert.match(feed.generated_at, /^\d{4}-\d{2}-\d{2}T/, '/changelog.json: generated_at');
   assert.equal(feed.global.context_url, `${ORIGIN}/changelog/context.md`, '/changelog.json: global.context_url');

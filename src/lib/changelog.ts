@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { changelog } from '@/../.source/server';
+import CHANGELOG_REDIRECTS from '@/lib/changelog-redirects.json';
 import { SITE_URL } from '@/lib/site';
 
 /** affitor.com/changelog: a zone of this app, like /blog. Entries live in content/changelog. */
@@ -35,9 +36,16 @@ export function todayPT() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
 }
 
-/** Newest first; same day keeps file order stable. */
+// Keep published RSS identifiers and same-day ordering stable when a URL changes.
+const originalSlugs = new Map(Object.entries(CHANGELOG_REDIRECTS).map(([old, current]) => [current, old]));
+export function originalSlug(entry: Entry) {
+  const slug = entrySlug(entry);
+  return originalSlugs.get(slug) ?? slug;
+}
+
+/** Newest first, then original file order. */
 export function sortedEntries(): Entry[] {
-  return [...changelog].sort((a, b) => b.date.localeCompare(a.date) || entrySlug(a).localeCompare(entrySlug(b)));
+  return [...changelog].sort((a, b) => b.date.localeCompare(a.date) || originalSlug(a).localeCompare(originalSlug(b)));
 }
 
 export const isPinned = (entry: Entry, today: string) => Boolean(entry.action?.by && entry.action.by >= today);
