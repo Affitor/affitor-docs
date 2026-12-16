@@ -2,12 +2,15 @@
 
 import { useEffect, useState } from 'react';
 import { SITE_URL } from '@/lib/site';
+import { probeMe } from '@/lib/me';
+import { checkSession } from '@/lib/session-check';
 
 /**
  * Signed-in check for the blog, changelog and docs headers, which share the affitor.com
- * origin with the dashboard. At login the dashboard sets the session (`auth_token`, HttpOnly,
- * unreadable here) together with `csrf_token` (readable, same lifetime, cleared at logout).
- * We only test that `csrf_token` exists; its value is never read or sent.
+ * origin with the dashboard. Signed in only when the dashboard's session check passes
+ * (session-check.ts, CORE-1326); a leftover `csrf_token` with an expired or rejected session
+ * is signed out, as on the home page. The check runs once per page view, however many
+ * headers and links ask.
  *
  * Returns the "Go to Dashboard" href when signed in, else null. null on the server and
  * first render, so hydration matches the logged-out header.
@@ -35,7 +38,13 @@ function dashboardPath(): string {
 export function useSignedIn(): boolean {
   const [signedIn, setSignedIn] = useState(false);
   useEffect(() => {
-    if (/(?:^|;\s*)csrf_token=/.test(document.cookie)) setSignedIn(true);
+    let live = true;
+    checkSession(document.cookie, () => probeMe(), window.location.pathname).then((ok) => {
+      if (live && ok) setSignedIn(true);
+    });
+    return () => {
+      live = false;
+    };
   }, []);
   return signedIn;
 }
