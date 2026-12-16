@@ -1,4 +1,5 @@
 import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server';
+import CHANGELOG_REDIRECTS from '@/lib/changelog-redirects.json';
 import { POSTHOG_PUBLIC_KEY } from '@/lib/posthog';
 import TWIN_PAGES from '@/generated/markdown-twins.json';
 
@@ -81,7 +82,13 @@ const FOLDER_HOMES: Record<string, string> = {
 const OLD_CHANGELOG = /^\/docs\/changelog(\.md)?\/?$/;
 const DOCS_HOST_CHANGELOG = /^\/changelog(?:\.md|\.json|\/rss\.xml|\/[^.]*?(?:\.md)?)?\/?$/;
 
+const changelogRenames = new Map(Object.entries(CHANGELOG_REDIRECTS));
+
 export function changelogMove(path: string, host: string | null): string | null {
+  // Send legacy entries directly to the current page or Markdown twin, leaving media alone.
+  const entry = path.match(/^\/changelog\/([a-z0-9-]+)(\.md)?\/?$/);
+  const slug = entry && changelogRenames.get(entry[1]);
+  if (entry && slug) return `${host === DOCS_HOST ? 'https://affitor.com' : ''}/changelog/${slug}${entry[2] ?? ''}`;
   const old = path.match(OLD_CHANGELOG);
   if (old) return `https://affitor.com/changelog${old[1] ?? ''}`;
   if (host === DOCS_HOST && DOCS_HOST_CHANGELOG.test(path)) return `https://affitor.com${path.replace(/(.)\/$/, '$1')}`;
@@ -237,7 +244,7 @@ export function middleware(req: NextRequest, event: NextFetchEvent) {
 
   const host = req.headers.get('host');
   const elsewhere = changelogMove(req.nextUrl.pathname, host) ?? movedOut(req.nextUrl.pathname, host);
-  if (elsewhere) return NextResponse.redirect(`${elsewhere}${req.nextUrl.search}`, 301);
+  if (elsewhere) return NextResponse.redirect(new URL(`${elsewhere}${req.nextUrl.search}`, req.url), 301);
 
   if (host === DOCS_HOST) return docsHost(req);
 

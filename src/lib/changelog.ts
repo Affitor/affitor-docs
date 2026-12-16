@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { changelog } from '@/../.source/server';
+import CHANGELOG_REDIRECTS from '@/lib/changelog-redirects.json';
 import { SITE_URL } from '@/lib/site';
 
 /** affitor.com/changelog: a zone of this app, like /blog. Entries live in content/changelog. */
@@ -8,7 +9,7 @@ export const CHANGELOG_URL = `${SITE_URL}/changelog`;
 export const CHANGELOG_TITLE = 'Changelog';
 export const CHANGELOG_SUB = 'New features, improvements and fixes in Affitor.';
 /** Entries shown at once on the index; "Older updates" reveals the next batch. */
-export const PAGE_SIZE = 30;
+export const PAGE_SIZE = 8;
 
 export type Entry = (typeof changelog)[number];
 
@@ -19,8 +20,12 @@ export const capitalize = (s: string) => s[0].toUpperCase() + s.slice(1);
 export const entrySlug = (entry: Entry) => entry.info.path.replace(/\.mdx?$/, '');
 export const entryUrl = (entry: Entry) => `${CHANGELOG_URL}/${entrySlug(entry)}`;
 
-/** Media for an entry sits in public/docs/changelog/<slug>/ and is served at /docs/changelog/<slug>/. */
-export const mediaDir = (slug: string) => `/docs/changelog/${slug}`;
+// Keep media paths, RSS identifiers and same-day ordering stable when a URL changes.
+const originalSlugs = new Map(Object.entries(CHANGELOG_REDIRECTS).map(([old, current]) => [current, old]));
+const publishedSlug = (slug: string) => originalSlugs.get(slug) ?? slug;
+export const originalSlug = (entry: Entry) => publishedSlug(entrySlug(entry));
+
+export const mediaDir = (slug: string) => `/docs/changelog/${publishedSlug(slug)}`;
 export const bannerSrc = (slug: string, theme: 'light' | 'dark') => `${mediaDir(slug)}/banner-${theme}.png`;
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -35,9 +40,9 @@ export function todayPT() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
 }
 
-/** Newest first; same day keeps file order stable. */
+/** Newest first, then original file order. */
 export function sortedEntries(): Entry[] {
-  return [...changelog].sort((a, b) => b.date.localeCompare(a.date) || entrySlug(a).localeCompare(entrySlug(b)));
+  return [...changelog].sort((a, b) => b.date.localeCompare(a.date) || originalSlug(a).localeCompare(originalSlug(b)));
 }
 
 export const isPinned = (entry: Entry, today: string) => Boolean(entry.action?.by && entry.action.by >= today);
