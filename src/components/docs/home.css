@@ -1,0 +1,243 @@
+.ad-home {
+  --adh-art: #f7f9fc;
+  --adh-card: var(--paper);
+  --adh-demo: #f3f4f6;
+  --adh-window: #fff;
+  --adh-gap: 16px;
+  container: adh / inline-size;
+}
+html[data-docs-theme=dark] .ad-home {
+  --adh-art: #121419;
+  --adh-card: #101215;
+  --adh-demo: #26282e;
+  --adh-window: #191b1f;
+}
+.ad-home .adh-main, .ad-home .adh-workflows {
+  color: var(--text);
+  font: 400 14px/1.5 var(--docs-sans), sans-serif;
+  letter-spacing: -.009em;
+}
+.ad-home :where(.adh-main, .adh-workflows) :where(p, h1, h2, h3, pre, ol, li, dl, dd) { margin: 0; padding: 0 }
+.ad-home :where(.adh-main, .adh-workflows) :where(a,button) {
+  color: inherit; font: inherit; letter-spacing: inherit; text-decoration: none;
+}
+.ad-home .adh-main button {
+  display: inline-flex; gap: 6px; align-items: center; justify-content: center;
+  color: inherit; cursor: pointer; border: 0; padding: 0; background: transparent;
+}
+.ad-home .adh-main button:hover { color: var(--ink) }
+.ad-home .adh-main [hidden] { display: none }
+.ad-home .adh-main svg:not(.ad-spot) { width: 15px; height: 15px; stroke-width: 1.7; flex: none }
+.ad-home :where(a,button):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px }
+.ad-home .adh-main { position: relative }
+.ad-home .adh-main h1 {
+  color: var(--ink); font-size: clamp(34px, 2.75vw, 41px); font-weight: 630;
+  line-height: 1.14; letter-spacing: -.054em; outline: none; scroll-margin-top: 106px;
+}
+.ad-home .adh-main .adh-lead { margin: 11px 0 0; line-height: 1.47; font-size: 16px; text-wrap: pretty }
+.ad-home .adh-filter, .adh-roles, .adh-views, .adh-library-title, .adh-toolbar,
+.adh-caption, .adh-window-head, .adh-shortcuts, .adh-all { display: flex; align-items: center }
+.ad-home .adh-filter { justify-content: space-between; margin-top: 23px; border-bottom: 1px solid var(--line) }
+.adh-roles { gap: clamp(24px,2vw,36px) }
+.ad-home .adh-roles button { height: 46px; position: relative; gap: 8px; font-weight: 510; color: var(--text) }
+.ad-home .adh-roles button[aria-pressed=true] { color: var(--accent) }
+.ad-home .adh-roles button[aria-pressed=true]::after { content: ''; position: absolute; inset: auto 0 -2px; height: 2px; background: currentColor }
+.adh-views { gap: 2px }
+.ad-home .adh-views button { width: 30px; height: 29px; color: var(--muted); border-radius: 6px }
+.ad-home .adh-views button[aria-pressed=true] { background: var(--active); color: var(--accent) }
+.ad-home .adh-views button:hover { background: var(--hover) }
+.ad-home .adh-main .adh-all { color: var(--accent); font-size: 13px; gap: 6px }
+.ad-home .adh-cards { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--adh-gap) }
+.ad-home .adh-main > .adh-cards { margin-top: 24px }
+.ad-home .adh-cards > a {
+  border: 1px solid var(--line); border-radius: 11px; overflow: hidden; min-width: 0;
+  display: flex; flex-direction: column; background: var(--adh-card);
+}
+.ad-home .adh-cards > a:is(:hover,:focus-visible) {
+  border-color: color-mix(in srgb, var(--accent) 44%, var(--line)); text-decoration: none;
+}
+.ad-home .adh-art {
+  position: relative; height: clamp(112px,9.2vw,146px); overflow: hidden;
+  border-bottom: 1px solid var(--line); background: var(--adh-art); color: var(--text);
+  --spot-paper: var(--adh-art);
+}
+.ad-home .adh-art span {
+  display: inline-flex; position: absolute; z-index: 1; inset: 15px auto auto 15px;
+  align-items: center; gap: 6px; font-size: 12px; font-weight: 510;
+}
+.ad-home .explore-card .adh-art span { inset: 19px auto auto 19px; color: var(--ink) }
+.ad-home .explore-card .adh-art span svg { width: 18px; height: 18px; stroke-width: 1.9 }
+.ad-home .adh-art .ad-spot { position: absolute; bottom: -1%; right: 0; width: 82%; height: 92%; max-width: 201px; pointer-events: none }
+.ad-home .popular-card .ad-spot { bottom: -3%; width: 76%; height: 90% }
+.ad-home .adh-label { padding: 16px 18px 19px }
+.ad-home .explore-card .adh-label { min-height: 120px; padding: 19px }
+.ad-home .adh-label strong {
+  font-size: 16px; line-height: 22px; letter-spacing: -.024em; font-weight: 590;
+  display: flex; justify-content: space-between; color: var(--ink); align-items: center;
+}
+.ad-home .explore-card .adh-label strong { font-size: 15px; font-weight: 560 }
+.ad-home .adh-label strong svg { opacity: 0; color: var(--accent) }
+.ad-home .adh-cards a:is(:hover,:focus-visible) strong svg { opacity: 1 }
+.ad-home .adh-label p { color: var(--muted); font-size: 14px; line-height: 21px; margin-top: 5px; text-wrap: pretty }
+.ad-home .adh-explore, .ad-home .adh-workflows, .ad-home .adh-library, .ad-home .adh-questions { margin-top: 46px }
+.ad-home :is(.adh-main,.adh-workflows) h2 {
+  color: var(--ink); margin: 0 0 23px; font-size: 21px; line-height: 1.35; letter-spacing: -.032em; font-weight: 570;
+}
+.ad-home :is(.adh-main,.adh-workflows) h2 a { color: inherit; text-decoration: none }
+.ad-home .adh-shortcuts { margin-top: 22px; gap: 12px 32px; flex-wrap: wrap }
+.ad-home .adh-shortcuts a, .ad-home .adh-library-title button {
+  color: var(--accent); display: inline-flex; align-items: center; gap: 6px; font-weight: 510;
+}
+.adh-main:not([data-view=all],[data-view=directory]) ~ .adh-workflows { display: none }
+.ad-home .adh-table { border: 1px solid var(--line); border-radius: 10px; overflow: hidden }
+.ad-home .adh-workflows table,.ad-home .adh-records { width: 100%; border-collapse: collapse; font-size: inherit; text-align: left; margin: 0 }
+.ad-home .adh-workflows :is(td,th) { padding: 14px 17px; vertical-align: top; border: 0; font-weight: 400 }
+.ad-home .adh-workflows tbody tr { border-top: 1px solid var(--line) }
+.ad-home .adh-workflows th { color: var(--ink); font-weight: 530 }
+.ad-home .adh-workflows thead { background: var(--adh-art) }
+.ad-home .adh-workflows a { color: var(--accent) }
+.ad-home .adh-workflows p { margin-top: 20px; text-wrap: pretty }
+.ad-home .adh-workflows a:hover,.ad-home .adh-main .adh-all:hover,.ad-home .adh-shortcuts a:hover { text-decoration: underline; text-underline-offset: 3px }
+.ad-home .adh-path { margin-top: 34px; display: grid; grid-template-columns: 1fr 1.17fr; gap: 5% }
+.ad-home .adh-steps h2 { font-size: 25px }
+.ad-home .adh-steps ol { list-style: none; counter-reset: step }
+.ad-home .adh-steps li { counter-increment: step; position: relative; padding-left: 42px }
+.ad-home .adh-steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px;
+  border-radius: 50%; background: var(--active); color: var(--accent); display: grid; place-items: center; font-weight: 580;
+}
+.ad-home .adh-steps li + li { margin-top: 25px }
+.ad-home .adh-steps li:not(:last-child)::after { content: ''; position: absolute; inset: 33px auto -19px 14px; width: 1px; background: var(--line) }
+.ad-home .adh-steps strong { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 16px; font-weight: 560 }
+.ad-home .adh-steps a { display: block; padding-top: 2px }
+.ad-home .adh-steps span { display: block; margin-top: 4px; color: var(--muted) }
+.ad-home .adh-steps svg { color: var(--muted) }
+.ad-home .adh-library-title { justify-content: space-between; margin-bottom: 20px }
+.ad-home .adh-library-title h2 { margin: 0 }
+.adh-sections { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px }
+.adh-sections > div { border: 1px solid var(--line); border-radius: 10px; padding: 18px }
+.adh-sections > div:only-child { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 5px 30px }
+.ad-home .adh-sections h3 { font-size: 16px; font-weight: 560; color: var(--ink); margin-bottom: 10px }
+.ad-home .adh-sections a, .ad-home .adh-questions a { display: block; padding: 6px 0 }
+.ad-home .adh-questions a { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding: 13px 0 }
+.ad-home .adh-steps a:hover strong,.ad-home .adh-sections a:hover,.ad-home .adh-questions a:hover { color: var(--accent) }
+.adh-main[data-layout=list] .adh-sections { display: block; border-top: 1px solid var(--line) }
+.adh-main[data-layout=list] .adh-sections > div { display: flex; flex-wrap: wrap; gap: 5px 20px; border: none; border-bottom: 1px solid var(--line); border-radius: 0; padding: 10px 0; align-items: center }
+.adh-main[data-layout=list] .adh-sections h3 { margin: 0; min-width: 150px; font-size: inherit }
+.adh-main[data-layout=list] .adh-art { display: none }
+.adh-demo { min-width: 0; container: adh-demo / inline-size }
+.adh-toolbar { gap: 3px; margin-bottom: 12px }
+.ad-home .adh-toolbar button { color: var(--muted); padding: 7px 14px; font-size: 13px; font-weight: 510; border-radius: 20px }
+.ad-home .adh-toolbar button[aria-pressed=true] { color: var(--ink); background: var(--hover) }
+.adh-stage,.adh-loading {
+  position: relative; padding: clamp(17px,5cqi,30px); border-radius: 18px; min-height: 280px;
+  display: grid; align-items: center; background: var(--adh-demo); border: 1px solid var(--line);
+}
+.ad-home .adh-stage .adh-preview {
+  position: absolute; inset: 0; cursor: zoom-in; border-radius: inherit; width: 100%; height: 100%;
+}
+.ad-home .adh-window {
+  border-radius: 13px; background: var(--adh-window); padding: clamp(14px,4cqi,22px); color: var(--ink);
+  box-shadow: 0 1px 3px #10162514, 0 12px 26px #1016250d; font-size: 14px;
+  border: 1px solid var(--line); min-width: 0; line-height: 1.4; font-variant-numeric: tabular-nums;
+}
+.ad-home .adh-capture { background: white }
+.adh-photo,.adh-photo img { width: 100%; height: auto; display: block; max-width: 100%; margin: 0; border: 0; border-radius: 0 }
+.adh-window-head { justify-content: space-between; font-size: 14px; font-weight: 560 }
+.adh-window small { font-size: 12px; font-weight: 410; color: var(--muted) }
+.adh-total { font-size: 27px; font-weight: 590; letter-spacing: -.04em; margin-top: 5px }
+.adh-total small { letter-spacing: 0 }
+.adh-bars {
+  position: relative; display: flex; justify-content: space-around; height: 121px;
+  margin: 15px 0 34px 30px; background: repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 25%); border-bottom: 1px solid var(--line);
+}
+.adh-axis { position: absolute; right: calc(100% + 8px); inset-block: -7px; font-size: 11px; display: flex; flex-direction: column; justify-content: space-between; color: var(--muted) }
+.adh-bar { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 12% }
+.adh-bar > span { background: linear-gradient(#5d91ff,#224ccf); border-radius: 5px 5px 0 0; width: 100% }
+.adh-bar small { font-size: 10px; position: absolute; top: calc(100% + 8px); border-radius: 50%; line-height: 24px; width: 24px; background: var(--active); color: var(--accent); text-align: center }
+.adh-window code { font: 13px/1.6 var(--docs-mono), monospace; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; background: transparent; border: 0; padding: 0 }
+.adh-window .adh-endpoint { display: block; margin: 14px 0; padding: 9px; border-radius: 7px; background: var(--hover); font-size: 12px }
+.adh-event { border-top: 1px solid var(--line); display: flex; align-items: center; gap: 7px; padding: 12px 0 }
+.adh-event span { margin-left: auto; color: var(--muted); font: 12px var(--docs-mono), monospace }
+.adh-event svg { color: var(--accent) }
+.adh-caption { gap: 6px 14px; margin-top: 11px; font-size: 13px; color: var(--muted); flex-wrap: wrap }
+.ad-home .adh-caption a { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); margin-left: auto; font-weight: 510 }
+.adh-caption a:hover { color: var(--accent) }
+.ad-home .adh-dialog {
+  margin: auto; position: fixed; inset: 0; color: var(--ink); border: none;
+  border-radius: 14px; padding: 44px 20px 20px; background: var(--paper);
+  max-height: 94dvh; width: min(840px,95vw); max-width: 96vw; overflow: auto;
+}
+.ad-home .adh-dialog:has(.adh-photo img[src*="balance-"]) { width: min(700px,95vw) }
+.ad-home .adh-dialog::backdrop { background: rgb(9 14 24 / .72) }
+.ad-home .adh-dialog > button { position: absolute; top: 5px; right: 8px; height: 34px; width: 34px; border-radius: 50% }
+.ad-home .adh-dialog > button:hover { background: var(--hover) }
+.ad-home .adh-dialog .adh-window { padding: clamp(15px,3vw,30px); font-size: 17px }
+.ad-home .adh-dialog .adh-window :is(code,.adh-window-head) { font-size: clamp(14px,2vw,18px) }
+.ad-home .adh-dialog .adh-bars { height: clamp(160px,31vh,360px) }
+.ad-home .adh-dialog .adh-capture { padding: 12px }
+@media (prefers-reduced-motion:no-preference) {
+  .adh-art .ad-spot { transition: transform .2s ease }
+  .adh-cards a:is(:hover,:focus-visible) .ad-spot { transform: translateY(-3px) }
+}
+@container adh (max-width: 920px) {
+  .ad-home .adh-main { --adh-gap: 12px }
+  .ad-home .adh-label,.ad-home .explore-card .adh-label { padding: 13px; min-height: 0 }
+  .ad-home .adh-art { height: 110px }
+  .ad-home .adh-art .ad-spot { width: 80%; height: 80%; bottom: -2% }
+  .ad-home .adh-label strong { font-size: 15px }
+  .ad-home .adh-label p { font-size: 13px }
+  .adh-roles { gap: 21px }
+  .adh-sections { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
+@container adh (max-width: 730px) {
+  .ad-home .adh-cards { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .ad-home .adh-art { height: 128px }
+  .ad-home .adh-path { grid-template-columns: minmax(0,1fr); gap: 28px; margin-top: 26px }
+  .ad-home .adh-steps h2 { font-size: 23px }
+  .ad-home .adh-steps li + li { margin-top: 19px }
+  .ad-home .adh-steps strong { font-size: 15px }
+  .adh-roles { width: 100%; justify-content: space-between }
+  .ad-home .adh-roles button { font-size: 13.5px; height: 42px }
+  .ad-home .adh-main .adh-roles svg { display: none }
+  .ad-home .adh-views { position: absolute; top: 3px; right: 0 }
+  .ad-home .adh-main { display: flex; flex-direction: column }
+  .ad-home .adh-filter { display: contents }
+  .adh-roles { border-bottom: 1px solid var(--line); margin-top: 16px }
+  .ad-home .adh-main .adh-all { order: 1; margin: 16px auto 0; padding: 5px }
+  .ad-home .adh-main .adh-explore { order: 2; margin-top: 30px }
+  .ad-home .adh-main h1 { font-size: 32px }
+  .ad-home .adh-main .adh-lead { font-size: 15px; line-height: 1.52 }
+  .ad-home .adh-main > .adh-cards { margin-top: 19px }
+  .ad-home .adh-table { border: 0; border-radius: 0 }
+  .ad-home .adh-workflows :is(table,tbody,tr,td,th) { display: block }
+  .ad-home .adh-workflows thead { display: none }
+  .ad-home .adh-workflows :is(td,th) { padding: 4px 0 }
+  .ad-home .adh-workflows tbody tr { padding: 12px 0 }
+  .ad-home .adh-workflows td::before { display: block; font-size: 12px; color: var(--muted) }
+  .ad-home .adh-workflows td:first-of-type::before { content: 'Start here' }
+  .ad-home .adh-workflows td:last-of-type::before { content: 'Check the result' }
+}
+@container adh (max-width: 490px) {
+  .ad-home .adh-main { --adh-gap: 11px }
+  .ad-home .adh-art { height: 102px }
+  .ad-home .adh-art span,.ad-home .explore-card .adh-art span { inset: 10px auto auto 10px }
+  .ad-home .adh-label,.ad-home .explore-card .adh-label { padding: 11px }
+  .ad-home .adh-label strong { font-size: 14px; line-height: 19px }
+  .ad-home .adh-label p { line-height: 19px }
+  .ad-home .adh-label strong svg { display: none }
+  .ad-home .adh-main h2,.ad-home .adh-workflows h2 { margin-bottom: 17px }
+  .ad-home .adh-library-title h2 { margin-bottom: 0 }
+  .adh-sections { grid-template-columns: 1fr }
+  .adh-roles { gap: 8px }
+  .ad-home .adh-dialog { padding: 42px 8px 8px }
+}
+@container adh (max-width: 315px) {
+  .ad-home .adh-roles button { font-size: 12px }
+  .ad-home .adh-main h1 { font-size: 28px }
+  .ad-home .adh-art { height: 90px }
+  .ad-home .adh-art span { font-size: 11px }
+  .ad-home .adh-label p { font-size: 12px }
+  .ad-home .adh-window code { font-size: 11px }
+  .adh-library-title { flex-wrap: wrap; gap: 8px }
+}

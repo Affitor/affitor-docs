@@ -139,13 +139,13 @@
   },
   {
     "pattern": "refunds? (do|does) not lower|does not lower the revenue",
-    "why": "Refunds lower program.total_revenue, the $10,000 fee-free counter, by the refunded amount (capped by what the sale added): affiliate-cms commission-refund.ts uncountRevenue, utils/revenue-counter.ts.",
+    "why": "Refunds lower program.total_revenue, the $10,000 fee-free counter, by the refunded amount (capped by what the sale added): CMS `src/api/affiliate-commission/services/commission-refund.ts` (uncountRevenue) and `src/utils/revenue-counter.ts` at the deployed release.",
     "since": "2026-10-24",
     "allow": []
   },
   {
     "pattern": "matches each renewal by the buyer's email or",
-    "why": "Renewal lookup (affiliate-cms webhook-distributor.ts resolveCustomerPartner): click, then email_hash, then stripe_customer_id. The email step only finds a customer whose email Affitor recorded (a settled lead or an earlier attributed payment); say so instead of an unconditional 'email or Stripe customer ID'.",
+    "why": "Renewal lookup (CMS `src/api/webhook-distributor/services/webhook-distributor.ts` (resolveCustomerPartner) at the deployed release): click, then email_hash, then stripe_customer_id. The email step only finds a customer whose email Affitor recorded (a settled lead or an earlier attributed payment); say so instead of an unconditional 'email or Stripe customer ID'.",
     "since": "2026-10-24",
     "allow": []
   },
@@ -175,43 +175,43 @@
   },
   {
     "pattern": "one program per brand connection|brand (picks|connection covers) one program|each connection holds one program|7 brand tools|for its one program",
-    "why": "MCP connections read the programs chosen at consent: all current and future programs, or up to 50 selected; a brand connection has 8 brand tools (list_programs added), each with an optional program_id. affiliate-cms src/mcp/program-scope.ts, src/mcp/tools/defs.ts MULTI_BRAND_TOOLS.",
+    "why": "MCP connections read the programs chosen at consent: all current and future programs, or up to 50 selected; a brand connection has 8 brand tools (list_programs added), each with an optional program_id. CMS `src/mcp/program-scope.ts` and `src/mcp/tools/defs.ts` (MULTI_BRAND_TOOLS) at the deployed release.",
     "since": "2026-11-07",
     "allow": []
   },
   {
     "pattern": "transaction_id`? is (still )?consumed",
-    "why": "A sale is one database transaction: when the commission cannot be created the whole sale rolls back, nothing is recorded and a retry with the same transaction_id is safe. affiliate-cms src/api/affiliate-tracking/services/sale-admission.ts (transaction, CommissionAdmissionFailure), controllers/v1-tracking.ts.",
+    "why": "A sale is one database transaction: when the commission cannot be created the whole sale rolls back, nothing is recorded and a retry with the same transaction_id is safe. CMS `src/api/affiliate-tracking/services/sale-admission.ts` (transaction, CommissionAdmissionFailure) and `src/api/affiliate-tracking/controllers/v1-tracking.ts` at the deployed release.",
     "since": "2026-11-07",
     "allow": []
   },
   {
     "pattern": "already stored, so a resend returns `?409|do not cause a 500",
-    "why": "partnerId required to create commission is answered before the sale is written, and a metric update failure rolls the whole sale back (500, nothing recorded). affiliate-cms src/api/affiliate-tracking/services/sale-admission.ts.",
+    "why": "partnerId required to create commission is answered before the sale is written, and a metric update failure rolls the whole sale back (500, nothing recorded). CMS `src/api/affiliate-tracking/services/sale-admission.ts` at the deployed release.",
     "since": "2026-11-07",
     "allow": []
   },
   {
     "pattern": "`USD`, `EUR`,? or `VND`",
-    "why": "Since November 5, 2026 (16:00 UTC) a sale accepts any supported ISO 4217 code and converts the pre-tax basis to USD; only unsupported codes answer 422. affiliate-cms controllers/v1-tracking.ts, utils/money-basis.ts.",
+    "why": "Since November 5, 2026 (16:00 UTC) a sale accepts any supported ISO 4217 code and converts the pre-tax basis to USD; only unsupported codes answer 422. CMS `src/api/affiliate-tracking/controllers/v1-tracking.ts` and `src/utils/money-basis.ts` at the deployed release.",
     "since": "2026-11-07",
     "allow": []
   },
   {
     "pattern": "accepted,? (but )?not used yet",
-    "why": "tax_cents is subtracted from the commission basis (amount - tax). affiliate-cms utils/money-basis.ts s2sAmounts.",
+    "why": "tax_cents is subtracted from the commission basis (amount - tax). CMS `src/utils/money-basis.ts` (s2sAmounts) at the deployed release.",
     "since": "2026-11-07",
     "allow": []
   },
   {
     "pattern": "\\(or pass `0`\\)|Omit or pass `0`",
-    "why": "For sales recorded since the November 5, 2026 currency change, an explicit refund amount of 0 answers 400 and nothing is refunded; omit the field to refund the rest. affiliate-cms controllers/v1-tracking.ts (refund_amount_cents presence check).",
+    "why": "For sales recorded since the November 5, 2026 currency change, an explicit refund amount of 0 answers 400 and nothing is refunded; omit the field to refund the rest. CMS `src/api/affiliate-tracking/controllers/v1-tracking.ts` (refund_amount_cents presence check) at the deployed release.",
     "since": "2026-11-07",
     "allow": []
   },
   {
     "pattern": "Verbose `console\\.log` output|for verbose logging|Enable verbose console logs",
-    "why": "debug: true also makes signup() send a test event instead of a lead, so a site that ships with it records no real leads. affiliate-cms public/js/affitor-tracker.js signup().",
+    "why": "debug: true also makes signup() send a test event instead of a lead, so a site that ships with it records no real leads. CMS `public/js/affitor-tracker.js` (signup) at the deployed release.",
     "since": "2026-11-07",
     "allow": []
   },

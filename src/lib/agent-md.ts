@@ -1,4 +1,6 @@
 import { source } from '@/lib/source';
+import docsMeta from '@/../content/docs/meta.json';
+import { docsMarkdown } from './docs-markdown.mjs';
 import { blog } from '@/../.source/server';
 import { postSlug } from '@/components/blog/post-meta';
 import { BLOG_DESCRIPTION, sortedPosts } from '@/lib/blog';
@@ -66,42 +68,11 @@ async function renderBody(slug: string[]): Promise<string | null> {
   );
   if (!page) return null;
   const raw = await page.data.getText('raw');
-  // The help and use cases homes render their cards from frontmatter; their twins list them, one
-  // line each.
-  const cards = page.data.articles
-    ? helpCards(page.data.articles).map((card) => `- [${card.title}](${SITE_URL}${card.href}.md) (${card.category}): ${card.description}`)
-    : page.data.use_cases
-      ? useCaseCards(page.data.use_cases).map((card) => `- [${card.title}](${SITE_URL}${card.href}.md): ${card.description}`)
-      : null;
-  const body = cards ? `${raw.trimEnd()}\n\n${cards.join('\n')}` : raw;
+  const body = docsMarkdown(raw.replace(FRONTMATTER, ''), docsMeta.media);
   return toMarkdown(page.data.title ?? slug.join('/'), page.data.description, body);
 }
 
 type DocPage = ReturnType<typeof source.getPages>[number];
-
-/**
- * The help home's cards (`articles` frontmatter of content/docs/help/index.mdx), with each target
- * page's own title and description, so a card never drifts from its page.
- */
-export function helpCards(articles: NonNullable<DocPage['data']['articles']>) {
-  return articles.map(({ page: path, category, tags }) => {
-    const page = source.getPage(path.split('/'));
-    if (!page) throw new Error(`help: ${path} is not a docs page`);
-    return { href: page.url, title: page.data.title, description: page.data.description ?? '', category, tags };
-  });
-}
-
-/**
- * The use cases home's cards (`use_cases` frontmatter of content/docs/use-cases/index.mdx): each use
- * case page's own title, description and step strip, so a card never drifts from its page.
- */
-export function useCaseCards(paths: string[]) {
-  return paths.map((path) => {
-    const page = source.getPage(path.split('/'));
-    if (!page?.data.use_case) throw new Error(`use cases: ${path} is not a use case page`);
-    return { href: page.url, title: page.data.title, description: page.data.description ?? '', strip: page.data.use_case.strip };
-  });
-}
 
 export type AgentPage = {
   id: string;

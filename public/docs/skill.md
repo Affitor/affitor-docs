@@ -33,7 +33,7 @@ Affitor tracks affiliate **click → lead (signup) → sale** and attributes rev
 
 ### Optional local agent connection
 
-The CLI can preview project-scoped MCP configuration and an Affitor skill with `npx affitor@0.4.8 agent setup --dry-run --json`. A detected agent selects itself and can configure only itself. Review the plan before applying it. See [Set up a coding agent](https://affitor.com/docs/brand/cli/agent-setup) for explicit client selection, private key configuration, and Codex's manual step.
+The CLI can preview project-scoped MCP configuration and an Affitor skill with `npx affitor@0.4.8 agent setup --dry-run --json`. A detected agent selects itself and can configure only itself. Review the plan before applying it. See [Set up a coding agent](https://affitor.com/docs/cli/agent-setup) for explicit client selection, private key configuration, and Codex's manual step.
 
 `affitor doctor` checks local files and credential format only; it does not authenticate the key or prove a live session. Restart the client, call `affitor_readiness`, and confirm the program identity. Ask before synthetic verification or other writes.
 
@@ -219,7 +219,7 @@ const session = await stripe.checkout.sessions.create({
 
 Missing `subscription_data.metadata` is the most common subscription-attribution bug: without it the click id never reaches the subscription's invoices (its first payment and renewals), and Affitor can only match the buyer by email or Stripe customer id.
 
-With CLI 0.4.5, `onboard` reads the selected program's `stripe_account_bound` when the app's runtime key is certain. A confirmed binding skips sale injection. A false/missing binding, failed status read, or uncertain key leaves the webhook unchanged in unattended runs; false does not rule out shared-account or delayed Connect events. An interactive manual path needs explicit confirmation. Existing calls are never removed automatically. See [the CLI binding decision](https://affitor.com/docs/brand/cli/commands#stripe-binding-in-045).
+With CLI 0.4.8, `onboard` reads the selected program's `stripe_account_bound` when the app's runtime key is certain. A confirmed binding skips sale injection. A false/missing binding, failed status read, or uncertain key leaves the webhook unchanged in unattended runs; false does not rule out shared-account or delayed Connect events. An interactive manual path needs explicit confirmation. Existing calls are never removed automatically. See [the CLI binding decision](https://affitor.com/docs/cli/commands#affitor-onboard).
 
 ### 6b. `@affitor/sdk/server` at your payment webhook (Stripe-but-custom, or non-Checkout)
 
@@ -259,7 +259,7 @@ if (stored?.code !== code) {        // same partner as last time (a reload): rec
 }
 ```
 
-The SDK call sends no key, so the click gets your server's location and User-Agent. For your visitor's, use raw HTTP: `POST /api/v1/track/click` with `affiliate_url`, `existing_click_id`, `user_agent`, plus the Bearer key and `visitor_ip`. See `/docs/api-reference/track-click`.
+The SDK call sends no key, so the click gets your server's location and User-Agent. For your visitor's, use raw HTTP: `POST /api/v1/track/click` with `affiliate_url`, `existing_click_id`, `user_agent`, plus the Bearer key and `visitor_ip`. See `/docs/api/track-click`.
 
 Then report each sale:
 

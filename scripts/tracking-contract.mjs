@@ -233,7 +233,8 @@ export function checkTrackingContract(ROOT) {
     const text = readFileSync(path, 'utf8');
     for (const block of text.matchAll(/```[^\n]*\n([\s\S]*?)```/g)) {
       const code = block[1];
-      if (/test_mode|livemode["']?\s*:\s*false/.test(code)) continue;
+      // Python spells boolean literals True and False. Only skip an explicit test, never test_mode: false.
+      if (/\b(?:test_mode["']?\s*:\s*(?:true|True)|livemode["']?\s*:\s*(?:false|False))\b/.test(code)) continue;
       if (/\/api\/v1\/track\/sale\b/.test(code) && /["']?amount_cents["']?\s*:/.test(code)) {
         examples += 1;
         if (!/transaction_id/.test(code)) problems.push(`${relative(ROOT, path)}: a /api/v1/track/sale example has no transaction_id`);

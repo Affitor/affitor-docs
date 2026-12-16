@@ -13,6 +13,7 @@ const snippet = `!function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.post
 posthog.init('${POSTHOG_PUBLIC_KEY}',{api_host:'https://us.i.posthog.com',person_profiles:'identified_only',capture_pageview:'history_change',disable_session_recording:true,disable_surveys:true,loaded:function(ph){try{ph.register({$host:location.hostname})}catch(e){}try{ph.onSessionId(function(id){var h=0;for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))>>>0;if(h%1000<500)ph.startSessionRecording();else ph.stopSessionRecording()})}catch(e){}}});`;
 
 export function PostHog() {
+  if (process.env.VERCEL_ENV === 'preview') return null;
   return (
     <Script id="posthog" strategy="afterInteractive">
       {snippet}

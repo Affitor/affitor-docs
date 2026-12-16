@@ -1,0 +1,48 @@
+---
+title: "Common questions"
+description: "Check when Affitor starts charging, how to try tracking and why a successful sale might have no commission."
+kind: faq
+last_updated: "2026-12-15"
+---
+
+Affitor helps brands attribute purchases to partners, calculate commissions and manage payouts. If you’re here to promote someone else’s product, start with [partner questions](/docs/partners/faq).
+
+## Can I try Affitor before taking a payment? [#can-i-try-affitor-before-taking-a-payment]
+
+Yes. [Create your program](/docs/brand/quickstart) and [test the tracking setup](/docs/tracking/test) before asking a customer to buy. Use a sign-in email you expect to keep. When colleagues need access, give them [their own role](/docs/brand/team-roles).
+
+Your existing checkout still collects customer payments. Affitor uses information about qualifying purchases to calculate partner rewards. Paying a customer refund, paying an Affitor invoice and withdrawing a partner balance are separate actions.
+
+<span id="when-does-affitor-charge-a-fee" />
+
+## When does Affitor start charging? [#when-does-affitor-start-charging]
+
+Pricing is performance-based: 3.5% of partner-driven revenue, counted per program. Each program's first $10,000 in partner-driven revenue is free, so the **Affitor** amount on your invoice stays $0 until then. Partner commissions are still due. After the threshold, the example assumes a qualifying live sale that earns a commission. [See an example](/docs/pricing#example).
+
+### Why didn’t an approved commission appear on this invoice? [#why-didn-t-an-approved-commission-appear-on-this-invoice]
+
+Check the program and when the commission became eligible. The weekly invoice run can carry a small total forward. With the default $10 minimum, $8 in eligible commissions waits for a later run. [Follow the payout flow](/docs/brand/payouts#payout-flow).
+
+## Do I have to replace my checkout? [#do-i-have-to-replace-my-checkout]
+
+Usually you can keep it. For Stripe, [compare the two payment paths](/docs/tracking/stripe-payments). For another provider, have your server report the confirmed payment. For example, a [Polar integration](/docs/integrations/polar) starts with the event your app receives. Choose one source for each charge so a second integration doesn’t report it again.
+
+### Which customer identifier should I send? [#which-customer-identifier-should-i-send]
+
+Use the same stable customer value at signup and purchase. The server SDK field is `customerExternalId`, the HTTP request uses `customer_key` and Stripe metadata can carry `affitor_customer_key`. A click ID identifies a referral visit. A transaction ID identifies one payment. [Compare the field names](/docs/tracking).
+
+### Who gets credit if two people shared a link? [#who-gets-credit-if-two-people-shared-a-link]
+
+It depends on the program’s attribution rule and whether the customer was already linked. Compare [the two-partner example](/docs/api/attribution) before assigning credit from a click report.
+
+## Can a sale succeed without a commission? [#can-a-sale-succeed-without-a-commission]
+
+Yes. Inspect the response body. An expired referral or removed partner can leave both IDs empty. A sale awaiting currency pricing can have a sale ID without a commission ID. [Compare the responses](/docs/api/track-sale#response) before reporting the order again.
+
+### What happens after a refund? [#what-happens-after-a-refund]
+
+Check [when the customer received the refund](/docs/brand/commissions#refund-handling) and the commission’s status. Refunds or chargebacks more than 90 days after the original payment require [manual review](/docs/help/contact). A reversal can also change an [open withdrawal](/docs/partners/payouts#withdrawal-status).
+
+For a specific incident, [find the first missing step](/docs/help).
+
+<NextStep title="Find a fix or get help" href="/docs/help" />

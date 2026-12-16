@@ -1,103 +1,38 @@
 ---
-title: Choose where partners can link
-description: Allow page destinations, set an additional-link limit, and check what recent click activity tells you.
+title: "Choose valid link destinations"
+description: "Choose which pages partners can link to. Check the website and path before sharing a new referral destination."
 kind: guide
-last_updated: 2026-11-07
+last_updated: "2026-12-15"
 ---
 
-Choose the pages partners can share and set how many additional links each partner can create in this program. Keep tracking installed on those destinations before partners send visitors there.
+Open **Program settings → Partner links** to let partners point a referral link to a particular page or anywhere on a site you manage. Use **One page** for a campaign with a specific landing page. Use **Any page** only if the whole site is ready for referred visitors.
 
-## Step 1: Open Partner links
+An Owner, Admin or Member can save destinations. A Viewer can inspect the settings.
 
-Select your program, open **Program settings**, and choose **Partner links** after **Tracking**. You need permission to update the program to save; a read-only member can view the settings.
+## Add a landing page [#add-a-landing-page]
 
-If the page says the program uses legacy link rules, the displayed controls are a draft until you save. That program has no new additional-link limit until it opts into these settings. Saving applies the policy without changing existing link keys or saved URLs.
+1. Under **Pages partners can link to**, select **Add page**.
+2. In **Site**, enter an HTTPS address such as `https://example.com`. Leave the path, query string and fragment out of this field.
+3. Choose **Any page** or **One page**. For **One page**, enter a path beginning with one slash in **Page**, such as `/pricing?plan=pro`. Check **Preview**.
+4. Confirm **I manage this site's tracking** only for a site you control. Select **Add**.
+5. Select **Save** on the pages card and wait for **Saved**. Reopen the settings to check the destination. **Main link** has its own settings.
 
-<div className="not-prose">
-  <picture className="block dark:hidden">
-    <source media="(max-width: 640px)" srcSet="/docs/brand/partner-links/page-first/settings-phone-light.png" />
-    <img src="/docs/brand/partner-links/page-first/settings-light.png" alt="Partner links settings with allowed destinations and a per-partner link limit" loading="lazy" className="h-auto w-full rounded-xl" />
-  </picture>
-  <picture className="hidden dark:block">
-    <source media="(max-width: 640px)" srcSet="/docs/brand/partner-links/page-first/settings-phone-dark.png" />
-    <img src="/docs/brand/partner-links/page-first/settings-dark.png" alt="Partner links settings with allowed destinations and a per-partner link limit" loading="lazy" className="h-auto w-full rounded-xl" />
-  </picture>
-</div>
+**Example.** A rule for `https://example.com` and `/pricing?plan=pro` allows that plan page. The query string matters. It doesn't cover `/pricing?plan=team` or `https://shop.example.com/pricing`. If an **Any page** rule already covers the same site, adding a narrower rule won't restrict it.
 
-## Step 2: Add an allowed domain
+## If you see Allowed destinations [#if-you-see-allowed-destinations]
 
-Under **Allowed destinations**, select **Add domain**. Enter an **HTTPS domain** that you manage, without a path, credentials, query string, or fragment:
+On the version with **Additional links**, use **Add domain** and choose the allowed pages there. Set **Additional links per partner** from 1 to 100, then select **Save changes**. The default link is separate. Inactive additional links still count toward this limit.
 
-```text
-https://brand.example
-```
+Lowering the limit leaves existing links in place. If a notice says you're using legacy rules, the form is a draft until you save. The newer **Add page** form has no per-partner limit field.
 
-A subdomain or a different port is a separate origin and needs its own entry. For example, allowing `https://brand.example` does not also allow `https://shop.brand.example` or `https://brand.example:8443`. You can configure up to 20 domain rules.
+## Verify a referral click [#verify-a-referral-click]
 
-Choose a value for **Pages**:
+Ask a partner to [copy their saved link](/docs/partners/links). A program may use `?via=` or `?aff=`. The preview is an example, so use the saved link to test.
 
-| Choice | What the partner can enter |
-| --- | --- |
-| **Any page on this domain** | A path or full URL on the exact allowed origin, including query parameters and a fragment |
-| **One specific page** | Only the **Allowed page** you save; the partner's path is filled in and locked |
+- **Click seen** means Affitor observed a matching click within the last 30 days. For **Any page**, that click may have landed elsewhere on the same site.
+- **No click in 30 days** means no match was found in the recent activity checked.
+- **Not available** means Affitor couldn't confirm the result.
 
-For one specific page, use a path beginning with one slash. You can include a query string but not a fragment:
+Adding a destination does not install tracking. [Check the script](/docs/brand/integrations) on the actual landing page, then [test signup and sale tracking](/docs/tracking/test).
 
-```text
-/pricing?plan=pro
-```
-
-Check **I manage this domain and will ensure tracking is installed**, then select **Add domain**. This adds the rule to your form; it does not apply the program settings until you save the page. The acknowledgement does not install the tracker or verify conversions.
-
-<div className="not-prose">
-  <picture className="block dark:hidden">
-    <img src="/docs/brand/partner-links/add-domain-light.png" alt="Add link domain dialog with One specific page and the tracking acknowledgement" loading="lazy" className="h-auto w-full rounded-xl" />
-  </picture>
-  <picture className="hidden dark:block">
-    <img src="/docs/brand/partner-links/add-domain-dark.png" alt="Add link domain dialog with One specific page and the tracking acknowledgement" loading="lazy" className="h-auto w-full rounded-xl" />
-  </picture>
-</div>
-
-## Step 3: Set the additional-link limit
-
-Under **Additional links**, enable **Allow partners to create links to your pages** and set **Additional links per partner** to a whole number from 1 to 100.
-
-The default program link is separate. Inactive additional links count toward the limit; deleted and test links do not. Lowering the limit preserves existing links and prevents new ones while the partner is at or above the new limit. Turning additional links off also preserves existing shared links.
-
-## Step 4: Save
-
-Select **Save changes**. Wait for **Partner link settings saved.** before leaving.
-
-Page links use a query URL such as:
-
-```text
-https://brand.example/pricing?plan=pro&via=partner-code
-```
-
-A program may use `aff` instead of `via`. The saved link is authoritative; partners copy it from their link list rather than building the URL by hand.
-
-## Step 5: Check tracking on the destinations
-
-Install [click tracking](/docs/brand/tracking/click-tracking) on every allowed landing page. The activity text is an observation of a bounded recent sample:
-
-| Message | What it tells you |
-| --- | --- |
-| **Click seen on this site** or **Click seen on this page** | A qualifying click was observed on that origin or page in the last 30 days |
-| **No click seen in the last 30 days** | No matching click was found in the recent sample |
-| **Tracking activity unavailable** | The available data could not establish a result; it is not a zero-click guarantee |
-
-A click on one page does not verify the rest of the site, and none of these messages verifies signup or sale tracking. Use the [integration test guide](/docs/brand/tracking/testing-integration) to check the complete flow with the appropriate test tooling.
-
-<CommonMistakes
-  items={[
-    "Adding a page path to HTTPS domain: put it in Allowed page or let the partner enter a Page path instead.",
-    "Assuming a domain acknowledgement installs tracking: the destination must actually load the tracker.",
-    "Sharing the short-format preview while it says not ready: copy the saved query link instead.",
-  ]}
-/>
-
-## Related
-
-- [Get your referral link](/docs/partners/quickstart/get-your-referral-link): the partner's create, copy, and QR flow.
-- [Click tracking](/docs/brand/tracking/click-tracking): install the tracker on each destination.
-- [Program settings](/docs/brand/settings): the rest of your program configuration.
+<NextStep title="Install the click tracker" href="/docs/tracking/clicks" />

@@ -1,9 +1,9 @@
 import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server';
 import CHANGELOG_REDIRECTS from '@/lib/changelog-redirects.json';
 import { POSTHOG_PUBLIC_KEY } from '@/lib/posthog';
+import DOCS_REDIRECTS from '@/config/docs-redirects.json';
 import TWIN_PAGES from '@/generated/markdown-twins.json';
 
-// AI-crawler tracking (AI-RANK-redesign.md, Part D2 lane 1).
 // AI crawlers don't execute JS, so client-side PostHog never sees them —
 // this middleware captures their hits server-side instead.
 const AI_BOTS =
@@ -29,17 +29,17 @@ const DOCS_HOST = 'docs.affitor.com';
 const BLOG_PAGE = /^\/blog(?:\/[^.]*)?$/;
 const FILE = /\.[^/]+$/;
 const MOVED_FILE =
-  /^\/(?:.+\.md|llms\.txt|llms-full\.txt|openapi\.yaml|affitor-logo\.svg|favicon\.svg|favicon-(?:32|64)\.png|icon-512\.png|apple-touch-icon\.png|(?:opengraph|twitter)-image\.png|images\/.+|changelog\/.+\.[^/]+)$/;
+  /^\/(?:.+\.md|llms\.txt|llms-full\.txt|openapi\.(?:yaml|json)|affitor-logo\.svg|favicon\.svg|favicon-(?:32|64)\.png|icon-512\.png|apple-touch-icon\.png|(?:opengraph|twitter)-image\.png|images\/.+|changelog\/.+\.[^/]+)$/;
 
-// Old page paths -> current path, first match wins; a prefix also covers its subpages.
+const PAGE_MOVES = new Map<string, string>(Object.entries(DOCS_REDIRECTS));
+
+// Resolve old prefixes in order. An earlier alias can point to a later one.
 const RENAMES: [string, string][] = [
   ['/docs/advertisers/tracking/pageview-tracker-click', '/docs/brand/tracking/click-tracking'],
   ['/docs/advertisers', '/docs/brand'],
   ['/docs/getting-started/what-is-affitor', '/docs'],
   ['/docs/getting-started/glossary', '/docs/support/glossary'],
   ['/docs/errors', '/docs/api-reference/errors'],
-  // The product links the MCP setup guide as /docs/mcp (06/11/2026).
-  ['/docs/mcp', '/docs/api-reference/connect-ai-tool'],
   ['/docs/blog', '/blog'],
   // Merged into the pricing comparison (13/10/2026); the .md twins follow.
   ['/blog/affiliate-software-pricing-comparison', '/blog/best-affiliate-software-saas'],
@@ -112,18 +112,31 @@ export function currentPath(path: string): string | null {
   const md = path.endsWith('.md');
   if (FILE.test(path) && !md) return null;
   const base = md ? path.slice(0, -3) : path;
-  const rename = RENAMES.find(([from]) => base === from || base.startsWith(`${from}/`));
-  const renamed = rename ? rename[1] + base.slice(rename[0].length) : base;
-  const page = FOLDER_HOMES[renamed] ?? renamed;
-  if (page === base) return null;
-  return md ? `${page === '/docs' ? '/docs/index' : page}.md` : page;
+  // Earlier aliases can land on another alias or on a page that has since moved.
+  // Resolve prefixes first, then the exact folder and page. Keep the HTTP hop count at one.
+  let renamed = base;
+  for (const [from, to] of RENAMES) {
+    if (renamed === from || renamed.startsWith(`${from}/`)) renamed = to + renamed.slice(from.length);
+  }
+  const old = FOLDER_HOMES[renamed] ?? renamed;
+  const target = PAGE_MOVES.get(old) ?? old;
+  if (target === base) return null;
+  if (!md) return target;
+  const [page] = target.split('#');
+  return `${page === '/docs' ? '/docs/index' : page}.md`;
+}
+
+// Query parameters precede a section fragment even when a redirect adds that fragment.
+function withSearch(path: string, search: string): string {
+  const hash = path.indexOf('#');
+  return hash < 0 ? path + search : path.slice(0, hash) + search + path.slice(hash);
 }
 
 /** RFC 9110 qvalue: 0 to 1, at most three decimals. */
 const QVALUE = /^(?:0(?:\.\d{0,3})?|1(?:\.0{0,3})?)$/;
 
 /**
- * Markdown content negotiation, same rule as apps/web/src/lib/agent-surface/accept.ts: true when
+ * Use the same Markdown negotiation rule as the main website. Return true when
  * Accept names `text/markdown` (q > 0) at least as much as HTML, whose weight comes from the most
  * specific of `text/html`, `text/*` and `*\/*`. An agent sends it, a browser never does.
  */
@@ -155,7 +168,7 @@ export function markdownTwin(path: string): string | null {
 
 /**
  * `Accept: text/markdown` on a page with a twin gets the twin (rewrite), anyone else gets `html`
- * (P12, CORE-690). Both get Vary: Accept here, but it does not survive on Vercel: Next 16 app-router
+ * responses. Both get Vary: Accept here, but it does not survive on Vercel: Next 16 app-router
  * pages replace Vary (build/templates/app-page.js) and the deployed twin answer carries Next's Vary
  * too (`next start` keeps it on the twin only). The answers stay apart anyway: the twin is a rewrite
  * with its own cache key, and both are max-age=0, must-revalidate with different ETags.
@@ -189,6 +202,8 @@ function serve(req: NextRequest, path: string) {
 
 function docsHost(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
+  if (pathname === '/docs.md') return serve(req, '/docs/index.md');
+  if (pathname === '/docs/api/search') return NextResponse.next();
   if (BLOG_PAGE.test(pathname)) {
     // Next already 308s /blog/ to /blog before middleware; strip it anyway so a
     // direct call never emits a trailing-slash URL. A renamed post goes to its new slug in one hop.
@@ -209,10 +224,10 @@ function docsHost(req: NextRequest) {
   if (!page) return serve(req, target);
   // The blog already moved for good (always 301); docs pages follow DOCS_HOST_REDIRECT.
   const status = target.startsWith('/blog') ? 301 : redirectStatus();
-  if (status) return NextResponse.redirect(`https://affitor.com${target}${search}`, status);
+  if (status) return NextResponse.redirect(`https://affitor.com${withSearch(target, search)}`, status);
   if (target !== inLayout) {
     // Redirects off: keep the docs host on its root layout for renamed pages.
-    return movedTo(req, `${target.replace(/^\/docs/, '') || '/'}${search}`);
+    return movedTo(req, withSearch(target.replace(/^\/docs(?=\/|#|$)/, '').replace(/^#/, '/#') || '/', search));
   }
   const html = target === pathname ? NextResponse.next() : NextResponse.rewrite(new URL(`${target}${search}`, req.url));
   return negotiate(req, target, html);
@@ -242,14 +257,14 @@ export function middleware(req: NextRequest, event: NextFetchEvent) {
     );
   }
 
-  const host = req.headers.get('host');
+  const host = req.headers.get('host')?.split(':', 1)[0].toLowerCase() ?? null;
   const elsewhere = changelogMove(req.nextUrl.pathname, host) ?? movedOut(req.nextUrl.pathname, host);
   if (elsewhere) return NextResponse.redirect(new URL(`${elsewhere}${req.nextUrl.search}`, req.url), 301);
 
   if (host === DOCS_HOST) return docsHost(req);
 
   const renamed = currentPath(req.nextUrl.pathname);
-  if (renamed) return movedTo(req, `${renamed}${req.nextUrl.search}`);
+  if (renamed) return movedTo(req, withSearch(renamed, req.nextUrl.search));
   return negotiate(req, req.nextUrl.pathname, NextResponse.next());
 }
 

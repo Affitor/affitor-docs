@@ -1,0 +1,70 @@
+---
+title: "Set up with a coding agent"
+description: "Preview the changes a coding agent will make, connect a program or configure local files only, then check the result."
+kind: guide
+last_updated: "2026-12-15"
+---
+
+Use Affitor CLI 0.4.8 to preview the files your coding agent needs, choose a program and verify the connection from a restarted agent. For reports in a chat app, use the [hosted MCP server](/docs/ai/mcp).
+
+## 1. Preview the project changes [#1-preview-the-project-changes]
+
+Run this from your project root in a terminal with Node.js 18 or later. Choose `claude_code`, `cursor` or `codex`. Replace `42` with the ID of a program you own.
+
+```bash
+npx affitor@0.4.8 agent setup --client claude_code --program-id 42 --dry-run --json
+```
+
+Look for `status: "planned"`. Check `project`, `program_id`, `clients`, `actions` and `manual`. The preview writes no project files and creates no agent credentials. In your own terminal you can repeat `--client` to select more than one. A running coding agent can configure only itself.
+
+## 2. Choose how to connect [#2-choose-how-to-connect]
+
+**For a specific program**, sign in as an active program owner. The setup command contacts Affitor and creates or reuses a separate agent credential for the selected client. Run it only after reviewing the plan.
+
+```bash
+npx affitor@0.4.8 login
+npx affitor@0.4.8 agent setup --client claude_code --program-id 42 --yes --json
+```
+
+A result of `needs_next_step` means setup installed the files. If you see `needs_login`, sign in again and repeat the command. A matching active credential can be reused. Replacing an active credential can revoke the old one after the files are saved.
+
+**For local files only**, run the following preview in an unlinked project. Omitting `--program-id` lets the CLI read the program from `.affitor/config.json` if it exists.
+
+```bash
+npx affitor@0.4.8 agent setup --client claude_code --dry-run --json
+```
+
+If `program_id` is null and you want a local installation, replace `--dry-run` with `--yes` and keep `--json`. Expect `needs_human`. Supply the program key privately through `AFFITOR_API_KEY` or `.affitor/.env` before verification. Reading readiness requires full access.
+
+## 3. Review the files [#3-review-the-files]
+
+| Client | Setup result |
+| --- | --- |
+| Claude Code | A project entry in `.mcp.json` and a skill under `.claude/skills/` |
+| Cursor | An entry in `.cursor/mcp.json` and a skill under `.cursor/skills/` |
+| Codex | A skill under `.agents/skills/`. Follow the printed manual MCP configuration step. |
+
+The launcher at `.affitor/agent-mcp.cjs` runs `@affitor/mcp@0.2.2` with sale and refund tools disabled. Keep per-client files under `.affitor/agents/`, backups and environment files private. The generated MCP entry includes an absolute project path, so regenerate it if you move the project.
+
+## 4. Check the local files [#4-check-the-local-files]
+
+```bash
+npx affitor@0.4.8 doctor --client claude_code --json
+```
+
+An `aligned` result means the local files match and the credential has a recognizable format. `present_unverified` means the key has yet to be authenticated. Codex stays `manual` in this check even after manual configuration.
+
+For `missing`, `stale` or `invalid`, inspect a fresh dry run. If you see `credential_tracked`, rotate the exposed credential and resolve the Git tracking issue before continuing.
+
+## 5. Verify from the agent [#5-verify-from-the-agent]
+
+Restart the client and give it this prompt, using your program ID.
+
+```text
+Call affitor_readiness. Verify that program_id is 42. If it differs,
+stop. Report the state, first blocker and next action. Send no events.
+```
+
+A response for the right program confirms the running connection. A separate [test chain](/docs/api/test-event) can check attribution when you are ready to create test records. If setup reports `mint_outcome_unknown` or failed revocations, review existing agent credentials before trying setup again.
+
+<NextStep title="Affitor MCP server" href="/docs/ai/mcp" />

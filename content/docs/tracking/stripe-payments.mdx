@@ -1,0 +1,94 @@
+---
+title: "Choose how to track Stripe payments"
+description: "Choose Stripe Connect or your own server to report a payment. Trace referral details and avoid sending the same sale twice."
+kind: guide
+last_updated: "2026-12-15"
+---
+
+Use Stripe Connect to track paid Checkout Sessions and subscription invoices on your connected account. Use your server for payments you confirm outside those flows. Pick one source for each payment to avoid duplicate sales and mismatched refunds. For orders with shipping, [check the eligible amount](/docs/pricing#what-counts-toward-10-000).
+
+Connecting Stripe here lets Affitor track sales. Check [how your program pays commissions](/docs/brand/payouts) separately.
+
+## Choose a path [#choose-a-path]
+
+| Your checkout | Who reports the payment |
+| --- | --- |
+| Stripe Payment Link, Buy Button or Pricing Table on your site | Stripe Connect. The tracker can add a referral reference to the link or component. |
+| A Checkout Session your server creates | Stripe Connect. Send [referral metadata](/docs/integrations/stripe-checkout) when creating the session. |
+| Stripe subscription | Stripe Connect. Put the referral on the subscription for the first invoice and renewals. |
+| A standalone PaymentIntent, or a custom billing flow | Your server, after the payment succeeds. |
+| A one-time Checkout Session that finishes unpaid | Wait for final payment confirmation. Plan server reporting for delayed payments the connected flow does not cover. |
+
+## Report from your server [#option-a-server-side-tracking]
+
+Verify the payment, then [send a sale](/docs/tracking/server) to `POST /api/v1/track/sale`. Reuse the linked customer key or send the saved referral click. This example shows the body for a confirmed $49.99 payment.
+
+```json
+{
+  "transaction_id": "order_1048",
+  "customer_key": "customer_031",
+  "amount_cents": 4999,
+  "tax_cents": 400,
+  "currency": "USD"
+}
+```
+
+Read the [sale response](/docs/api/track-sale). Both outcomes below can return HTTP 200.
+
+| Result | What to do |
+| --- | --- |
+| `sale_id: 42` and `commission_id: 17` | Store both IDs for reconciliation. |
+| `attributed: false` and both IDs null | Check `reason` for an expired window or removed partner. Stop retrying. |
+
+If pricing is pending, keep the sale ID and check `money_status`. Report refunds through the [refund endpoint](/docs/api/track-refund) for payments you reported yourself.
+
+If `customer_031` later pays for another order, keep `customer_key` and send the new order’s ID as `transaction_id`. For a retry of `order_1048`, reuse `order_1048`. Check each order separately in the program’s records.
+
+## Use Stripe Connect [#option-b-stripe-integration]
+
+Have the program owner [connect the Stripe account](/docs/tracking/connect-stripe) that takes payment. Affitor receives supported events through that connection. Skip the extra sale API call for these purchases.
+
+### Stripe events Affitor reads [#stripe-events-affitor-reads]
+
+| Event | What Affitor checks |
+| --- | --- |
+| `checkout.session.completed` | A one-time payment needs `payment_status: "paid"`. For a subscription, follow the invoice instead. |
+| `invoice.paid`, `invoice.payment_succeeded` | The first positive subscription payment and renewals. Both events can describe the same invoice. A zero-paid invoice creates no sale. |
+| `charge.refunded` | A refund on a matched payment can change the commission. Check the [commission history](/docs/brand/commissions). |
+| `charge.dispute.created`, `charge.dispute.funds_withdrawn` | Check the disputed charge against the original payment. |
+| `charge.dispute.funds_reinstated`, `charge.dispute.closed` | Check the outcome and the matching commission before adjusting anything manually. |
+| `customer.subscription.updated`, `customer.subscription.deleted` | Changes in subscription status. Look for a paid invoice to confirm a new payment. |
+| `account.updated`, `account.application.deauthorized` | Changes to the connected account or a disconnected app. Check the connection before your next test. |
+| `payment_intent.succeeded`, `charge.succeeded` | Affitor logs these events. They do not create a sale by themselves. Use server reporting for a standalone PaymentIntent. |
+
+### How Affitor resolves attribution from Stripe [#how-affitor-resolves-attribution-from-stripe]
+
+A metadata click is the first lookup in the normal Checkout flow. Without one, an existing customer on the connected account can match by email or Stripe customer ID before Affitor checks its `client_reference_id`. A linked `affitor_customer_key` can also identify a returning buyer. Keep the same customer key on repeat purchases, even after the browser cookie expires.
+
+### Subscription example [#subscription-example]
+
+A customer starts a free trial in Checkout, then pays invoice A and renews on invoice B. Put the referral values in `subscription_data.metadata` at checkout. Follow the two paid invoices separately. Reporting the session as a sale as well can count the first payment twice.
+
+Use the [Checkout Session helper](/docs/integrations/stripe-checkout#create-a-checkout-session) with a recurring test price. For example, pass these fields to `stripe.checkout.sessions.create` alongside your line items and return URLs. Replace the sample values with your program ID and the referral data from signup.
+
+```json
+{
+  "mode": "subscription",
+  "metadata": {
+    "program_id": "42",
+    "affitor_customer_key": "customer_031",
+    "affitor_click_id": "YOUR_CLICK_ID"
+  },
+  "subscription_data": {
+    "metadata": {
+      "program_id": "42",
+      "affitor_customer_key": "customer_031",
+      "affitor_click_id": "YOUR_CLICK_ID"
+    }
+  }
+}
+```
+
+Inspect the resulting subscription in Stripe. Its metadata should contain the same customer key and click as the session. Compare the invoice IDs for the first payment and the renewal, then [check renewals and plan changes](/docs/tracking/subscriptions).
+
+<NextStep title="Pass referral data to Stripe Checkout" href="/docs/integrations/stripe-checkout" />

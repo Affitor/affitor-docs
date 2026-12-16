@@ -1,0 +1,71 @@
+source,destination,fragment,markdown_source,markdown_destination,anchors
+/docs/api-reference/attribution,/docs/api/attribution,,/docs/api-reference/attribution.md,/docs/api/attribution.md,
+/docs/api-reference/connect-ai-tool,/docs/ai/connect,,/docs/api-reference/connect-ai-tool.md,/docs/ai/connect.md,
+/docs/api-reference/errors,/docs/api/errors,,/docs/api-reference/errors.md,/docs/api/errors.md,#error-response-shape #rate-limits-429 #the-platform-envelope #the-typed-envelope #api_key_rotation_required #invalid_request
+/docs/api-reference/events,/docs/tracking/diagnostics,#events,/docs/api-reference/events.md,/docs/tracking/diagnostics.md,
+/docs/api-reference/integrations/nextjs,/docs/integrations/nextjs,,/docs/api-reference/integrations/nextjs.md,/docs/integrations/nextjs.md,#1-capture-the-click #2-track-the-signup
+/docs/api-reference/integrations/node-express,/docs/integrations/node,,/docs/api-reference/integrations/node-express.md,/docs/integrations/node.md,
+/docs/api-reference/integrations/polar,/docs/integrations/polar,,/docs/api-reference/integrations/polar.md,/docs/integrations/polar.md,
+/docs/api-reference/integrations/stripe,/docs/integrations/stripe-checkout,,/docs/api-reference/integrations/stripe.md,/docs/integrations/stripe-checkout.md,#subscription-renewals
+/docs/api-reference/mcp,/docs/ai/mcp,,/docs/api-reference/mcp.md,/docs/ai/mcp.md,
+/docs/api-reference/overview,/docs/api,,/docs/api-reference/overview.md,/docs/api.md,
+/docs/api-reference/performance,/docs/brand/performance,#date-comparison,/docs/api-reference/performance.md,/docs/brand/performance.md,
+/docs/api-reference/sdks,/docs/api/sdks,,/docs/api-reference/sdks.md,/docs/api/sdks.md,
+/docs/api-reference/status,/docs/tracking/diagnostics,,/docs/api-reference/status.md,/docs/tracking/diagnostics.md,
+/docs/api-reference/test-mode,/docs/api/test-mode,,/docs/api-reference/test-mode.md,/docs/api/test-mode.md,
+/docs/api-reference/track-click,/docs/api/track-click,,/docs/api-reference/track-click.md,/docs/api/track-click.md,
+/docs/api-reference/track-lead,/docs/api/track-lead,,/docs/api-reference/track-lead.md,/docs/api/track-lead.md,#lead-auth-policy
+/docs/api-reference/track-refund,/docs/api/track-refund,,/docs/api-reference/track-refund.md,/docs/api/track-refund.md,
+/docs/api-reference/track-sale,/docs/api/track-sale,,/docs/api-reference/track-sale.md,/docs/api/track-sale.md,#minor-units-and-conversion #request-fields
+/docs/brand/api-keys,/docs/brand/api-keys,,/docs/brand/api-keys.md,/docs/brand/api-keys.md,#where-to-find-it
+/docs/brand/billing/overdue-policy,/docs/brand/overdue-invoices,,/docs/brand/billing/overdue-policy.md,/docs/brand/overdue-invoices.md,
+/docs/brand/cli/agent-setup,/docs/cli/agent-setup,,/docs/brand/cli/agent-setup.md,/docs/cli/agent-setup.md,#4-check-the-local-files
+/docs/brand/cli/commands,/docs/cli/commands,,/docs/brand/cli/commands.md,/docs/cli/commands.md,#affitor-onboard
+/docs/brand/cli/quickstart,/docs/cli,,/docs/brand/cli/quickstart.md,/docs/cli.md,
+/docs/brand/groups,/docs/brand/groups,,/docs/brand/groups.md,/docs/brand/groups.md,
+/docs/brand/marketplace-levels,/docs/brand/marketplace,,/docs/brand/marketplace-levels.md,/docs/brand/marketplace.md,
+/docs/brand/partner-links,/docs/brand/partner-links,,/docs/brand/partner-links.md,/docs/brand/partner-links.md,
+/docs/brand/quickstart/commission-approval-cash-flow,/docs/brand/commissions,,/docs/brand/quickstart/commission-approval-cash-flow.md,/docs/brand/commissions.md,#approval-and-hold-workflow #refund-handling
+/docs/brand/quickstart/create-account,/docs/brand/quickstart,#create-account,/docs/brand/quickstart/create-account.md,/docs/brand/quickstart.md,
+/docs/brand/quickstart/define-commission,/docs/brand/commission-rules,,/docs/brand/quickstart/define-commission.md,/docs/brand/commission-rules.md,
+/docs/brand/quickstart,/docs/brand/quickstart,,/docs/brand/quickstart.md,/docs/brand/quickstart.md,
+/docs/brand/quickstart/partner-approval-quality-control,/docs/brand/partners,,/docs/brand/quickstart/partner-approval-quality-control.md,/docs/brand/partners.md,
+/docs/brand/quickstart/payouts,/docs/brand/payouts,,/docs/brand/quickstart/payouts.md,/docs/brand/payouts.md,
+/docs/brand/quickstart/setup-program,/docs/brand/setup,,/docs/brand/quickstart/setup-program.md,/docs/brand/setup.md,#step-2-set-your-commission #step-4-connect-payments #step-5-go-live
+/docs/brand/quickstart/view-performance,/docs/brand/performance,,/docs/brand/quickstart/view-performance.md,/docs/brand/performance.md,
+/docs/brand/settings,/docs/brand/settings,,/docs/brand/settings.md,/docs/brand/settings.md,#step-2-find-your-api-key #step-3-rotate-the-key
+/docs/brand/team-roles,/docs/brand/team-roles,,/docs/brand/team-roles.md,/docs/brand/team-roles.md,
+/docs/brand/tracking/click-tracking,/docs/tracking/clicks,,/docs/brand/tracking/click-tracking.md,/docs/tracking/clicks.md,
+/docs/brand/tracking/connect-stripe-account,/docs/tracking/connect-stripe,,/docs/brand/tracking/connect-stripe-account.md,/docs/tracking/connect-stripe.md,#step-3-connect-it-to-your-program #step-4-test-with-stripe-test-mode
+/docs/brand/tracking/lead-tracking-signup,/docs/tracking/signups,,/docs/brand/tracking/lead-tracking-signup.md,/docs/tracking/signups.md,
+/docs/brand/tracking/payment-tracking-stripe,/docs/tracking/stripe-payments,,/docs/brand/tracking/payment-tracking-stripe.md,/docs/tracking/stripe-payments.md,#how-affitor-resolves-attribution-from-stripe #option-a-server-side-tracking #option-b-stripe-integration #stripe-events-affitor-reads #subscription-example
+/docs/brand/tracking/quickstart-integration,/docs/tracking/setup,,/docs/brand/tracking/quickstart-integration.md,/docs/tracking/setup.md,
+/docs/brand/tracking/testing-integration,/docs/tracking/test,,/docs/brand/tracking/testing-integration.md,/docs/tracking/test.md,
+/docs/brand/tracking/tracking-overview,/docs/tracking,,/docs/brand/tracking/tracking-overview.md,/docs/tracking.md,
+/docs/faq,/docs/faq,,/docs/faq.md,/docs/faq.md,
+/docs/getting-started/how-it-works,/docs/how-it-works,,/docs/getting-started/how-it-works.md,/docs/how-it-works.md,
+/docs/getting-started/pricing-performance-model,/docs/pricing,,/docs/getting-started/pricing-performance-model.md,/docs/pricing.md,
+/docs/getting-started/quickstart,/docs/brand/quickstart,#launch-checklist,/docs/getting-started/quickstart.md,/docs/brand/quickstart.md,
+/docs/help,/docs/help,,/docs/help.md,/docs/help.md,
+/docs,/docs,,/docs/index.md,/docs/index.md,
+/docs/partners/account-settings,/docs/partners/settings,,/docs/partners/account-settings.md,/docs/partners/settings.md,#username
+/docs/partners/dashboard,/docs/partners/dashboard,,/docs/partners/dashboard.md,/docs/partners/dashboard.md,#chat
+/docs/partners/faq,/docs/partners/faq,,/docs/partners/faq.md,/docs/partners/faq.md,
+/docs/partners,/docs/partners,,/docs/partners.md,/docs/partners.md,
+/docs/partners/payouts,/docs/partners/payouts,,/docs/partners/payouts.md,/docs/partners/payouts.md,#1-get-ready-to-be-paid #2-withdraw #3-when-you-get-paid
+/docs/partners/quickstart/create-account,/docs/partners,#create-account,/docs/partners/quickstart/create-account.md,/docs/partners.md,
+/docs/partners/quickstart/find-and-join-programs,/docs/partners/join,,/docs/partners/quickstart/find-and-join-programs.md,/docs/partners/join.md,
+/docs/partners/quickstart/get-your-referral-link,/docs/partners/links,,/docs/partners/quickstart/get-your-referral-link.md,/docs/partners/links.md,#link-to-a-specific-page #refer-a-brand-to-affitor
+/docs/partners/quickstart/promote-your-link,/docs/partners/links,#share,/docs/partners/quickstart/promote-your-link.md,/docs/partners/links.md,
+/docs/partners/referral-rewards,/docs/partners/referral-rewards,,/docs/partners/referral-rewards.md,/docs/partners/referral-rewards.md,
+/docs/support/contact,/docs/help/contact,,/docs/support/contact.md,/docs/help/contact.md,
+/docs/support/glossary,/docs/glossary,,/docs/support/glossary.md,/docs/glossary.md,
+/docs/support,/docs/help,#find-help,/docs/support.md,/docs/help.md,
+/docs/support/status,/docs/help/contact,#report-an-issue,/docs/support/status.md,/docs/help/contact.md,
+/docs/use-cases/ai-agent-setup,/docs/ai/connect,#choose-a-tool,/docs/use-cases/ai-agent-setup.md,/docs/ai/connect.md,
+/docs/use-cases/any-payment-provider,/docs/tracking/server,,/docs/use-cases/any-payment-provider.md,/docs/tracking/server.md,
+/docs/use-cases,/docs,#workflows,/docs/use-cases.md,/docs/index.md,
+/docs/use-cases/partner-payouts,/docs/brand/payouts,#payout-flow,/docs/use-cases/partner-payouts.md,/docs/brand/payouts.md,
+/docs/use-cases/sell-on-stripe,/docs/tracking/stripe-payments,#choose-a-path,/docs/use-cases/sell-on-stripe.md,/docs/tracking/stripe-payments.md,
+/docs/use-cases/subscriptions,/docs/tracking/subscriptions,,/docs/use-cases/subscriptions.md,/docs/tracking/subscriptions.md,
+/docs/mcp,/docs/ai/mcp,,/docs/mcp.md,/docs/ai/mcp.md,

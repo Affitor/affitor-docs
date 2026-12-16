@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 .next/
 .source/
 .turbo/
@@ -7,6 +7,6 @@ node_modules/
 .env.local
 .playwright-mcp/
 .vercel
-.internal/
+.internal
 .claude/
 .content-factory/

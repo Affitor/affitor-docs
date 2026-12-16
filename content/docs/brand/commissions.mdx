@@ -1,0 +1,56 @@
+---
+title: "Follow a commission from sale to payout"
+description: "Follow an earned commission through review, invoicing and payout. See how a partial refund changes an open commission."
+kind: explainer
+last_updated: "2026-12-15"
+---
+
+An eligible commission normally moves from **Pending** to **Approved** after its hold period. Approval credits the partner's balance. For current invoiced sales, the partner can withdraw that money once Affitor records your invoice payment and the partner meets the withdrawal requirements.
+
+## Review a pending commission [#approval-and-hold-workflow]
+
+1. Open **Commissions** in the program that recorded the sale. Match the partner, date and sale amount. **Commission** is the partner's share.
+2. Select the row or choose **View Details** from its menu. Check **Hold period**, the end date and any reason shown with the status.
+3. For a routine **Pending** sale, leave the row for automatic approval. An Owner or Admin can choose **Extend Hold** if more time is needed, or **Reject** if the order doesn't qualify.
+4. To approve early, verify the order and any refunds first. **Approve** on a single row submits the decision. Reopen the row to check the result.
+
+## Read the status [#read-the-status]
+
+| Status | What to check |
+| --- | --- |
+| Pending | The hold end date, including any extension. Eligible rows are approved on a scheduled check. Automatic approval waits while the partner is under fraud review. |
+| On hold | Read the reason. A team purchase may need review. If a product rule could not price the sale, **Approve** and **Extend Hold** are unavailable. |
+| Not eligible | Check the customer's [commission terms](/docs/brand/commission-rules). A one-time reward may already have been earned, or a recurring term may have ended. |
+| Test | This row verifies tracking and earns no payout. |
+| Rejected | The commission was declined. Check the decision before responding to the partner. |
+| Approved | The partner earned a credit. This label can remain while its invoice is unpaid. |
+| Paid by brand | Affitor collected the invoiced amount from your business. |
+| Marked paid | The commission was recorded as paid. For a particular transfer, the partner should check **Payout history**. |
+| Refunded | Check the refund amount and timing below. |
+
+## Refunds before and after approval [#refund-handling]
+
+The [Terms of Service](https://affitor.com/terms#payments) set a 90-day window from the original payment. If the customer receives a refund or opens a chargeback through day 90, Affitor adjusts the commission automatically once Stripe or [your server](/docs/api/track-refund) reports the event. A full refund reverses the commission. For a partial refund, check the table below. The hold end date does not change this window.
+
+**From day 91**, [contact support](/docs/help/contact) for manual review instead of calling the refund API. Include the transaction ID, the payment date and the date of the refund or chargeback. If Stripe already reported the event, do not send it again.
+
+For refunds within the 90-day window, check the commission’s status at the time of the refund.
+
+| Timing | Full refund | Partial refund |
+| --- | --- | --- |
+| Before approval | No commission reaches the balance. | An eligible row can stay pending for the reduced amount. Under the earlier rule, the row closes as **Refunded** with no credit. |
+| After approval | Affitor reverses the remaining credit. | Affitor deducts the refunded share from the partner's balance. The rest can still show **Approved** or **Paid by brand**. |
+
+A reversal can reduce an open withdrawal. If the partner has already received the money, the deduction comes out of their next payout. Their balance can go below zero in the meantime.
+
+Affitor’s 3.5% is separate from the partner commission. A full refund before invoicing can remove that charge. Once invoiced, it stays on that invoice.
+
+## Check a partial refund [#partial-refunds]
+
+The reduced pending amount applies only to qualifying commissions created after that option took effect. Look for **Partly refunded** and the amount left.
+
+For example, a $100 sale earned $30. A $20 refund leaves $24 commission under the proportional rule. A second $10 refund brings the total refunded to $30 and leaves **$21**. Match both refunds to the original order before comparing the balance.
+
+[Report a refund through the API](/docs/api/track-refund) or [check when a partner can withdraw](/docs/brand/payouts).
+
+<NextStep title="Manage payouts for your partners" href="/docs/brand/payouts" />

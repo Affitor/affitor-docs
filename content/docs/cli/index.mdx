@@ -1,0 +1,71 @@
+---
+title: "Verify your first CLI integration"
+description: "Use the Affitor CLI to check a project, verify test events and find any setup step still blocking your program."
+kind: quickstart
+last_updated: "2026-12-15"
+---
+
+Run Affitor from your project root with Node.js 18 or later and npm. You can use `npx` without a global installation. Start by checking your program, then send a test event and verify a full referral chain.
+
+```bash
+node --version
+npx affitor@0.4.8 --version
+```
+
+The second command should print `0.4.8`. The examples below use that version.
+
+## 1. Choose your program [#1-choose-your-program]
+
+**If you already have a program**, make its live [API key](/docs/brand/api-keys) available to your terminal as `AFFITOR_API_KEY`. Use **Full access** for status and verification. Skip `init`, which creates a new program.
+
+**If you need a new program**, sign in through your browser, check the account and follow the creation prompts.
+
+```bash
+npx affitor@0.4.8 login
+npx affitor@0.4.8 whoami
+npx affitor@0.4.8 init --no-wizard
+```
+
+Review the name, domain, commission settings and cookie duration before confirming. The CLI writes `.affitor/config.json` and stores the new program key in `.affitor/.env`. Keep that file out of Git. Check the [default commission rule](/docs/brand/commission-rules) in Affitor before inviting partners.
+
+## 2. Check the program and add tracking [#2-check-the-program-and-add-tracking]
+
+```bash
+npx affitor@0.4.8 status --json
+```
+
+Confirm that `program_id`, name and domain match your project. If another program appears, check whether an environment variable is taking precedence over the project key.
+
+Choose how to install tracking.
+
+- **Manual setup.** [Capture clicks](/docs/tracking/clicks) on landing pages, [confirm signups](/docs/api/track-lead) on your server and choose a [payment integration](/docs/brand/integrations). Use one reporting path per payment.
+- **Guided setup.** For a new program, omitting `--no-wizard` during interactive creation offers SDK installation. The wizard can create a tracker component and server client, then show a proposed edit to a supported app entry file. Declining that edit can leave already created files in place.
+
+For an existing project, running `onboard` without `--json` can also install dependencies, add a missing environment variable and propose changes to a recognized Stripe handler. Check the program ID in generated tracker code before deploying. If Stripe already reports payments, avoid adding a duplicate sale call.
+
+## 3. Send one test event [#3-send-one-test-event]
+
+```bash
+npx affitor@0.4.8 test click --json
+```
+
+Look for `received: true` and an event ID. A single test normally returns `attributed: false`. The same applies to `test lead` and `test sale`. Three separate commands do not link the events to one test customer.
+
+## 4. Verify the referral chain [#4-verify-the-referral-chain]
+
+```bash
+npx affitor@0.4.8 onboard --json
+```
+
+For this command, JSON mode leaves project files alone. It still requests a [synthetic chain](/docs/api/test-event) and checks [readiness](/docs/api/readiness). Review these fields in the output.
+
+| Field | What to check |
+| --- | --- |
+| `program_id` | Matches the program from step 2. |
+| `integration_verified` | True means the program passed readiness. Test data can satisfy this check. |
+| `steps` | Resolve any manual or skipped installation steps that apply to your site. |
+| `blocker`, `next_action` | If verification failed, fix the named step before running the check again. |
+
+<VerifySuccess network={["Exit 0 means readiness passed. It cannot confirm that a customer has paid or that this particular chain produced a new sale. For an end-to-end check, [test the tracker on your own site](/docs/tracking/test) and confirm the click ID reaches signup."]} />
+
+<NextStep title="Find a CLI command" href="/docs/cli/commands" />

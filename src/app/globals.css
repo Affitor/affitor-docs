@@ -46,7 +46,7 @@
 }
 
 /* ── Design Tokens: Dark Mode ──
-   The approved docs dark set (docs-skeleton STYLE-STUDY.md, Sơn 17/10): bg #111214 · surface #17181b ·
+   The original documentation dark palette: bg #111214 · surface #17181b ·
    hairline #2a2d33 · control #3a3e46 · ink #f5f6f8 · text #c7ccd4 · muted #8e94a0 · link #6b9bff.
    Primary buttons stay #155dfc (set on the button, not here). */
 .dark {
@@ -91,14 +91,14 @@
 }
 
 /* Article body — Linear editorial measure (15px / 1.6) */
-article {
+article:where(:not(.ad-article, .ad-home)) {
   font-size: 0.9375rem;        /* 15px */
   line-height: 1.6;
   color: var(--aff-body);
 }
 
 /* Headings — Linear scale: tight tracking, variable weight 590 */
-article :where(h1) {
+article:where(:not(.ad-article, .ad-home)) :where(h1) {
   font-size: 2rem;             /* 32px */
   line-height: 1.15;
   font-weight: 590;
@@ -106,7 +106,7 @@ article :where(h1) {
   color: var(--color-fd-foreground);
 }
 
-article :where(h2) {
+article:where(:not(.ad-article, .ad-home)) :where(h2) {
   font-size: 1.375rem;         /* 22px */
   line-height: 1.3;
   font-weight: 590;
@@ -116,7 +116,7 @@ article :where(h2) {
   margin-bottom: 0.875rem;
 }
 
-article :where(h3) {
+article:where(:not(.ad-article, .ad-home)) :where(h3) {
   font-size: 1.0625rem;        /* 17px */
   line-height: 1.4;
   font-weight: 590;
@@ -127,12 +127,12 @@ article :where(h3) {
 }
 
 /* Paragraphs */
-article :where(p) {
+article:where(:not(.ad-article, .ad-home)) :where(p) {
   margin-bottom: 1rem;
 }
 
 /* ── Links — monochrome (Linear): inherit color, subtle rest underline, ink on hover ── */
-article :where(p, li, td):where(:not(.compare-frame *)) a {
+article:where(:not(.ad-article, .ad-home)) :where(p, li, td):where(:not(.compare-frame *)) a {
   color: inherit;
   text-decoration: none !important;
   font-weight: 400;
@@ -140,14 +140,14 @@ article :where(p, li, td):where(:not(.compare-frame *)) a {
   transition: border-color 0.15s ease, color 0.15s ease;
 }
 
-article :where(p, li, td):where(:not(.compare-frame *)) a:hover {
+article:where(:not(.ad-article, .ad-home)) :where(p, li, td):where(:not(.compare-frame *)) a:hover {
   color: var(--color-fd-foreground);
   border-bottom-color: var(--color-fd-foreground);
   opacity: 1;
 }
 
 /* Heading anchors — inherit color */
-article :where(h1, h2, h3, h4, h5, h6) a {
+article:where(:not(.ad-article, .ad-home)) :where(h1, h2, h3, h4, h5, h6) a {
   color: inherit !important;
   text-decoration: none !important;
 }
@@ -155,7 +155,7 @@ article :where(h1, h2, h3, h4, h5, h6) a {
 /* ── Tables — Mintlify-clean: no wrapper box, hairline rows only ── */
 /* Kill the Fumadocs bordered/rounded wrapper around tables. A `.compare-frame` (comparison tables in an
    article, src/components/blog/comparison/article-tables.tsx) keeps its own styles: none of these rules apply in it. */
-article :where(figure, div):has(> table):where(:not(.compare-frame)) {
+article:where(:not(.ad-article, .ad-home)) :where(figure, div):has(> table):where(:not(.compare-frame)) {
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
@@ -163,14 +163,14 @@ article :where(figure, div):has(> table):where(:not(.compare-frame)) {
   margin: 18px 0;
   overflow-x: auto;
 }
-article table:where(:not(.compare-frame *)) {
+article:where(:not(.ad-article, .ad-home)) table:where(:not(.compare-frame *)) {
   border-collapse: collapse;
   width: 100%;
   font-size: 0.875rem;
   line-height: 1.55;
   border: 0 !important;
 }
-article table:where(:not(.compare-frame *)) thead th {
+article:where(:not(.ad-article, .ad-home)) table:where(:not(.compare-frame *)) thead th {
   font-weight: 600;
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -182,15 +182,15 @@ article table:where(:not(.compare-frame *)) thead th {
   text-align: left;
   white-space: nowrap;
 }
-article table:where(:not(.compare-frame *)) tbody td {
+article:where(:not(.ad-article, .ad-home)) table:where(:not(.compare-frame *)) tbody td {
   padding: 13px 18px 13px 0;
   border: 0 !important;
   border-bottom: 1px solid var(--color-fd-border) !important;
   color: var(--aff-body);
   vertical-align: top;
 }
-article table:where(:not(.compare-frame *)) :where(th, td):first-child { padding-left: 0; }
-article table:where(:not(.compare-frame *)) tbody tr:last-child td { border-bottom: 0 !important; }
+article:where(:not(.ad-article, .ad-home)) table:where(:not(.compare-frame *)) :where(th, td):first-child { padding-left: 0; }
+article:where(:not(.ad-article, .ad-home)) table:where(:not(.compare-frame *)) tbody tr:last-child td { border-bottom: 0 !important; }
 
 /* ── `look: accent` blog posts (.aff-accent on the article body): blue links like the comparison layout,
    and plain tables in a bordered box with ruled cells. Comparison tables (.compare-frame) are untouched. ── */
@@ -226,7 +226,7 @@ article table:where(:not(.compare-frame *)) tbody tr:last-child td { border-bott
 
 /* ── Code blocks — the Fumadocs <figure> wrapper IS the dark surface; the
    <pre> fills it edge-to-edge (kills the white "box-in-box" + shadow). ── */
-article figure:has(pre) {
+article:where(:not(.ad-article, .ad-home)) figure:has(pre) {
   background: var(--aff-code-bg) !important;
   border: 1px solid var(--color-fd-border) !important;
   border-radius: var(--aff-radius) !important;
@@ -235,7 +235,7 @@ article figure:has(pre) {
   margin: 18px 0 !important;
 }
 /* Filename / title strip on the figure */
-article figure:has(pre) figcaption {
+article:where(:not(.ad-article, .ad-home)) figure:has(pre) figcaption {
   background: rgba(255, 255, 255, 0.03) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   color: rgba(199, 210, 230, 0.72) !important;
@@ -245,8 +245,8 @@ article figure:has(pre) figcaption {
   margin: 0 !important;
 }
 /* kill Fumadocs' inner scroll-div padding so only <pre> pads the code */
-article figure:has(pre) > div { padding: 0 !important; }
-article pre {
+article:where(:not(.ad-article, .ad-home)) figure:has(pre) > div { padding: 0 !important; }
+article:where(:not(.ad-article, .ad-home)) pre {
   font-size: 0.84rem !important;
   line-height: 1.6 !important;
   border-radius: 0 !important;
@@ -256,13 +256,13 @@ article pre {
   padding: 13px 16px !important;
 }
 /* Standalone <pre> with no figure wrapper still gets the dark surface */
-article pre:not(figure pre) {
+article:where(:not(.ad-article, .ad-home)) pre:not(figure pre) {
   border: 1px solid var(--color-fd-border) !important;
   border-radius: var(--aff-radius) !important;
   background: var(--aff-code-bg) !important;
 }
-article pre,
-article pre code {
+article:where(:not(.ad-article, .ad-home)) pre,
+article:where(:not(.ad-article, .ad-home)) pre code {
   font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   /* Light base text so untokened/plain code (e.g. ASCII diagrams) is never
      dark-on-dark. Shiki's per-token inline colors still win for highlighted code. */
@@ -270,7 +270,7 @@ article pre code {
 }
 
 /* Inline code — minimal chip, mono carries it */
-article :where(p, li, td) code {
+article:where(:not(.ad-article, .ad-home)) :where(p, li, td) code {
   font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.82em;
   padding: 0.12em 0.4em;
@@ -280,19 +280,19 @@ article :where(p, li, td) code {
   font-weight: 500;
   letter-spacing: -0.01em;
 }
-.dark article :where(p, li, td) code {
+.dark article:where(:not(.ad-article, .ad-home)) :where(p, li, td) code {
   background: rgba(255, 255, 255, 0.07);
   color: #c7d2e6;
 }
 /* Inside links: drop chip, keep mono + link treatment */
-article :where(p, li, td) a code {
+article:where(:not(.ad-article, .ad-home)) :where(p, li, td) a code {
   background: transparent;
   color: inherit;
   padding: 0;
 }
 
 /* ── Callouts — blockquotes become Linear left-stripe marginalia ── */
-article blockquote {
+article:where(:not(.ad-article, .ad-home)) blockquote {
   border-left: 3px solid var(--aff-info-solid);
   background: var(--aff-info-bg);
   border-radius: var(--aff-radius);
@@ -305,14 +305,14 @@ article blockquote {
   /* Kill Tailwind prose curly quotes */
   quotes: none;
 }
-article blockquote p::before,
-article blockquote p::after {
+article:where(:not(.ad-article, .ad-home)) blockquote p::before,
+article:where(:not(.ad-article, .ad-home)) blockquote p::after {
   content: none;
 }
-article blockquote p { margin: 0; }
-article blockquote p + p { margin-top: 8px; }
-article blockquote strong { color: var(--color-fd-foreground); font-weight: 600; }
-article blockquote a { border-bottom-color: var(--aff-border-strong); }
+article:where(:not(.ad-article, .ad-home)) blockquote p { margin: 0; }
+article:where(:not(.ad-article, .ad-home)) blockquote p + p { margin-top: 8px; }
+article:where(:not(.ad-article, .ad-home)) blockquote strong { color: var(--color-fd-foreground); font-weight: 600; }
+article:where(:not(.ad-article, .ad-home)) blockquote a { border-bottom-color: var(--aff-border-strong); }
 
 /* ── Layout ── */
 :root { --aff-topbar: 112px; } /* the affitor.com header 64 + the docs row 48 */
@@ -347,7 +347,7 @@ article blockquote a { border-bottom-color: var(--aff-border-strong); }
   scrollbar-width: none; /* TOC fits — no scrollbar gutter */
 }
 #nd-toc::-webkit-scrollbar, [data-toc]::-webkit-scrollbar { display: none; }
-/* TOC indicator bar: was a full-height brand bar ("thanh trượt"); make it a
+/* TOC indicator bar: was a full-height brand bar; make it a
    thin muted track — the active item's accent+bold text is the position cue. */
 #nd-toc [class*="bg-fd-primary"],
 [data-toc] [class*="bg-fd-primary"] {
@@ -1045,7 +1045,7 @@ article blockquote a { border-bottom-color: var(--aff-border-strong); }
 }
 
 /* ── Section dividers (---) — unnecessary; sections separate by heading rhythm ── */
-article hr { display: none; }
+article:where(:not(.ad-article, .ad-home)) hr { display: none; }
 
 /* ── Search dialog — centered (Mintlify pattern) ── */
 div[role="dialog"][data-state="open"] {
@@ -1071,20 +1071,20 @@ a[data-card]:hover {
   transform: translateY(-1px);
 }
 /* Heading self-anchors carry data-card too — never box / lift them */
-article :where(h1, h2, h3, h4, h5, h6) a[data-card] {
+article:where(:not(.ad-article, .ad-home)) :where(h1, h2, h3, h4, h5, h6) a[data-card] {
   border: 0;
   border-radius: 0;
   box-shadow: none;
   transition: none;
 }
-article :where(h1, h2, h3, h4, h5, h6) a[data-card]:hover {
+article:where(:not(.ad-article, .ad-home)) :where(h1, h2, h3, h4, h5, h6) a[data-card]:hover {
   border: 0;
   transform: none;
 }
 
 /* ── Callout/Admonition refinements ── */
-article [class*="callout"],
-article [class*="Callout"] {
+article:where(:not(.ad-article, .ad-home)) [class*="callout"],
+article:where(:not(.ad-article, .ad-home)) [class*="Callout"] {
   border-radius: var(--aff-radius);
   font-size: 0.9375rem;
 }
@@ -1126,7 +1126,7 @@ article [class*="Callout"] {
 
 /* Sidebar / nav item hover — color only, fast */
 #nd-sidebar a,
-article [data-card] {
+article:where(:not(.ad-article, .ad-home)) [data-card] {
   transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -1336,12 +1336,10 @@ article [data-card] {
 .docs-flow-title { color: var(--c-ink); }
 .docs-flow-body { color: var(--c-muted); }
 
-/* ── Card-surface blocks (checklist / mistakes / next / recommended / verify) ── */
+/* ── Card-surface blocks (checklist / mistakes / recommended) ── */
 .docs-checklist,
 .docs-common-mistakes,
-.docs-next-step,
-.docs-recommended-path,
-.docs-verify {
+.docs-recommended-path {
   border: 1px solid var(--color-fd-border);
   border-radius: var(--aff-radius);
   padding: 20px 22px;
@@ -1400,8 +1398,7 @@ article [data-card] {
 
 /* Inline markdown inside string-prop blocks (<CommonMistakes>, <VerifySuccess>).
    These sit in .not-prose, so the article typography rules never reach them. */
-.docs-common-mistakes code,
-.docs-verify-card code {
+.docs-common-mistakes code {
   font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.85em;
   padding: 0.1em 0.35em;
@@ -1410,45 +1407,24 @@ article [data-card] {
   color: var(--aff-body);
   font-weight: 500;
 }
-.dark .docs-common-mistakes code,
-.dark .docs-verify-card code {
+.dark .docs-common-mistakes code {
   background: rgba(255, 255, 255, 0.07);
   color: var(--aff-code-text);
 }
-.docs-common-mistakes strong,
-.docs-verify-card strong {
+.docs-common-mistakes strong {
   font-weight: 600;
   color: var(--color-fd-foreground);
 }
-.docs-common-mistakes a,
-.docs-verify-card a {
+.docs-common-mistakes a {
   color: var(--color-fd-primary);
   text-decoration: none;
 }
-.docs-common-mistakes a:hover,
-.docs-verify-card a:hover { opacity: 0.8; }
-.docs-common-mistakes a code,
-.docs-verify-card a code {
+.docs-common-mistakes a:hover { opacity: 0.8; }
+.docs-common-mistakes a code {
   background: transparent;
   color: inherit;
   padding: 0;
 }
-
-/* Next step */
-.docs-next-step { display: flex; flex-direction: column; gap: 6px; }
-.docs-next-title { font-size: 15px; font-weight: 600; color: var(--color-fd-foreground); }
-.docs-next-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--color-fd-primary);
-  text-decoration: none;
-  width: fit-content;
-}
-.docs-next-link::after { content: '\2192'; transition: transform 0.15s ease; }
-.docs-next-link:hover::after { transform: translateX(3px); }
 
 /* Recommended path */
 .docs-recommended-body {
@@ -1458,49 +1434,6 @@ article [data-card] {
 }
 .docs-recommended-body p { margin: 0 0 10px; }
 .docs-recommended-body p:last-child { margin-bottom: 0; }
-
-/* Verify success */
-.docs-verify-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-}
-.docs-verify-card {
-  border: 1px solid var(--color-fd-border);
-  border-radius: var(--r-sm, 6px);
-  padding: 14px 16px;
-}
-.docs-verify-title {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--color-fd-foreground);
-  margin-bottom: 8px;
-}
-.docs-verify-card ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.docs-verify-card li {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--color-fd-muted-foreground);
-  padding-left: 14px;
-  position: relative;
-}
-.docs-verify-card li::before {
-  content: '';
-  position: absolute;
-  left: 2px;
-  top: 8px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--color-fd-muted-foreground);
-}
 
 /* ── <FeatureCards> — line-icon feature grid (replaces emoji card divs) ── */
 .docs-feature-grid {

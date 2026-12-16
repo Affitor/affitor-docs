@@ -2,10 +2,986 @@
   "title": "Documentation",
   "root": true,
   "pages": [
-    "brand",
-    "partners",
-    "api-reference",
-    "support",
-    "use-cases"
-  ]
+    "---Get started---",
+    "index",
+    "how-it-works",
+    "pricing",
+    "faq",
+    "---Brands---",
+    "brand/quickstart",
+    "brand/setup",
+    "brand/settings",
+    "brand/team-roles",
+    "brand/marketplace",
+    "brand/integrations",
+    "brand/api-keys",
+    "brand/partners",
+    "brand/remove-partner",
+    "brand/groups",
+    "brand/partner-links",
+    "brand/performance",
+    "brand/commission-rules",
+    "brand/commissions",
+    "brand/payouts",
+    "brand/overdue-invoices",
+    "---Partners---",
+    "partners/index",
+    "partners/join",
+    "partners/links",
+    "partners/dashboard",
+    "partners/settings",
+    "partners/faq",
+    "partners/payouts",
+    "partners/referral-rewards",
+    "---Developers---",
+    "tracking/index",
+    "tracking/setup",
+    "tracking/clicks",
+    "tracking/signups",
+    "tracking/test",
+    "tracking/diagnostics",
+    "tracking/server",
+    "tracking/subscriptions",
+    "tracking/stripe-payments",
+    "tracking/connect-stripe",
+    "integrations/stripe-checkout",
+    "integrations/polar",
+    "integrations/nextjs",
+    "integrations/node",
+    "api/index",
+    "api/attribution",
+    "api/test-mode",
+    "api/track-click",
+    "api/track-lead",
+    "api/track-sale",
+    "api/track-refund",
+    "api/test-event",
+    "api/readiness",
+    "api/errors",
+    "api/sdks",
+    "cli/index",
+    "cli/commands",
+    "ai/connect",
+    "cli/agent-setup",
+    "ai/mcp",
+    "---Resources---",
+    "glossary",
+    "help/index",
+    "help/contact"
+  ],
+  "groups": [
+    {
+      "title": "Get started",
+      "sections": [
+        {
+          "title": "",
+          "items": [
+            {
+              "id": "49",
+              "title": "What do you want to do?",
+              "label": "All guides",
+              "url": "/docs",
+              "description": "Choose a guide to launch an affiliate program, join as a partner, connect tracking or find the right Affitor API.",
+              "breadcrumb": "Affitor",
+              "audience": "Start here",
+              "keywords": [],
+              "kind": "concept"
+            },
+            {
+              "id": "45",
+              "title": "How Affitor works",
+              "label": "How Affitor works",
+              "url": "/docs/how-it-works",
+              "description": "Follow a customer from a partner link to a paid order. See where a click, signup, sale and commission appear in Affitor.",
+              "breadcrumb": "Affitor",
+              "audience": "Start here",
+              "keywords": [],
+              "kind": "concept"
+            },
+            {
+              "id": "46",
+              "title": "How pricing works",
+              "label": "Pricing",
+              "url": "/docs/pricing",
+              "description": "See how performance-based pricing works: 3.5% of partner-driven revenue after each program's first $10,000, and where it shows on your invoice.",
+              "breadcrumb": "Affitor",
+              "audience": "Start here",
+              "keywords": [
+                "fee",
+                "fees",
+                "platform fee"
+              ],
+              "kind": "explainer"
+            },
+            {
+              "id": "44",
+              "title": "Common questions",
+              "label": "Common questions",
+              "url": "/docs/faq",
+              "description": "Check when Affitor starts charging, how to try tracking and why a successful sale might have no commission.",
+              "breadcrumb": "Affitor",
+              "audience": "Start here",
+              "keywords": [],
+              "kind": "faq"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Brands",
+      "sections": [
+        {
+          "title": "Program setup",
+          "items": [
+            {
+              "id": "30",
+              "title": "Launch your first affiliate program",
+              "label": "Launch a program",
+              "url": "/docs/brand/quickstart",
+              "description": "Set a partner reward, connect your site and checkout, and verify a referral before inviting partners to your first program.",
+              "breadcrumb": "Launch & manage",
+              "audience": "Brands",
+              "keywords": [],
+              "kind": "quickstart"
+            },
+            {
+              "id": "33",
+              "title": "Set up your program",
+              "label": "Program overview",
+              "url": "/docs/brand/setup",
+              "description": "Choose a program website, attribution window, commission hold period and application rules. Check the settings before launch.",
+              "breadcrumb": "Launch & manage",
+              "audience": "Brands",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "35",
+              "title": "Change program settings",
+              "label": "Settings & branding",
+              "url": "/docs/brand/settings",
+              "description": "Change your logo, program details and shared resources. Check what partners will see after you save each change.",
+              "breadcrumb": "Launch & manage",
+              "audience": "Brands",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "36",
+              "title": "Check who can change a setting",
+              "label": "Team permissions",
+              "url": "/docs/brand/team-roles",
+              "description": "Compare Owner, Admin, Member and Viewer permissions. Invite teammates, change a role or check who can open partner chats.",
+              "breadcrumb": "Launch & manage",
+              "audience": "Brands",
+              "keywords": [],
+              "kind": "reference"
+            },
+            {
+              "id": "25",
+              "title": "Check your marketplace listing and Verified badge",
+              "label": "Marketplace listing",
+              "url": "/docs/brand/marketplace",
+              "description": "Check whether your program can appear in the Marketplace and what the Verified badge tells a prospective partner.",
+              "breadcrumb": "Launch & manage",
+              "audience": "Brands",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "71",
+              "title": "Check your tracking and payment integrations",
+              "label": "Integrations",
+              "url": "/docs/brand/integrations",
+              "description": "Check the tracker on your main site, review Stripe or server payment status and diagnose a missing sale.",
+              "breadcrumb": "Launch & manage",
+              "audience": "Brands",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "19",
+              "title": "Manage program API keys",
+              "label": "API keys",
+              "url": "/docs/brand/api-keys",
+              "description": "Choose between Full access and Tracking only, store a program key on your server and replace it when needed.",
+              "breadcrumb": "Launch & manage",
+              "audience": "Brands",
+              "keywords": [],
+              "kind": "guide"
+            }
+          ]
+        },
+        {
+          "title": "Manage partners",
+          "items": [
+            {
+              "id": "31",
+              "title": "Review applications and manage partners",
+              "label": "Applications",
+              "url": "/docs/brand/partners",
+              "description": "Review an application, find the partner’s original answer, confirm their group after approval or explain a decline.",
+              "breadcrumb": "Partners & results",
+              "audience": "Brands",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "70",
+              "title": "Remove or restore a partner",
+              "label": "Remove or restore a partner",
+              "url": "/docs/brand/remove-partner",
+              "description": "Remove or restore a partner as an Owner or Admin. Check what changes for referral links, new sales and existing earnings.",
+              "breadcrumb": "Partners & results",
+              "audience": "Brands",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "24",
+              "title": "Group your partners",
+              "label": "Partner groups",
+              "url": "/docs/brand/groups",
+              "description": "Create a partner group, compare rewards and move one or more partners. Verify the terms that apply to the next payment.",
+              "breadcrumb": "Partners & results",
+              "audience": "Brands",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "26",
+              "title": "Choose valid link destinations",
+              "label": "Link destinations",
+              "url": "/docs/brand/partner-links",
+              "description": "Choose which pages partners can link to. Check the website and path before sharing a new referral destination.",
+              "breadcrumb": "Partners & results",
+              "audience": "Brands",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "34",
+              "title": "Read and compare program results",
+              "label": "Program performance",
+              "url": "/docs/brand/performance",
+              "description": "Compare clicks, signups, revenue and commissions by partner. Use matching date ranges to explain changes in performance.",
+              "breadcrumb": "Partners & results",
+              "audience": "Brands",
+              "keywords": [],
+              "kind": "guide"
+            }
+          ]
+        },
+        {
+          "title": "Commissions & billing",
+          "items": [
+            {
+              "id": "29",
+              "title": "Set your commission rules",
+              "label": "Commission rules",
+              "url": "/docs/brand/commission-rules",
+              "description": "Set a one-time, recurring or lifetime commission. Work out how product rules and repeat purchases affect the reward.",
+              "breadcrumb": "Commissions & billing",
+              "audience": "Brands",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "27",
+              "title": "Follow a commission from sale to payout",
+              "label": "Commission status",
+              "url": "/docs/brand/commissions",
+              "description": "Follow an earned commission through review, invoicing and payout. See how a partial refund changes an open commission.",
+              "breadcrumb": "Commissions & billing",
+              "audience": "Brands",
+              "keywords": [],
+              "kind": "explainer"
+            },
+            {
+              "id": "32",
+              "title": "Manage payouts for your partners",
+              "label": "Pay your partners",
+              "url": "/docs/brand/payouts",
+              "description": "Review what your brand owes, check the invoice and find out when a partner can request a withdrawal.",
+              "breadcrumb": "Commissions & billing",
+              "audience": "Brands",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "20",
+              "title": "Resolve an overdue invoice",
+              "label": "Overdue invoices",
+              "url": "/docs/brand/overdue-invoices",
+              "description": "Trace an unpaid invoice from reminder to possible program pause. Pay the balance and check what resumes afterward.",
+              "breadcrumb": "Commissions & billing",
+              "audience": "Brands",
+              "keywords": [],
+              "kind": "guide"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Partners",
+      "sections": [
+        {
+          "title": "Promote a product",
+          "items": [
+            {
+              "id": "53",
+              "title": "Get started as a partner",
+              "label": "Become a partner",
+              "url": "/docs/partners",
+              "description": "Create a partner account, verify your email, join an affiliate program and find your first referral link.",
+              "breadcrumb": "Promote a product",
+              "audience": "Partners",
+              "keywords": [],
+              "kind": "quickstart"
+            },
+            {
+              "id": "56",
+              "title": "Find and join a program",
+              "label": "Join a program",
+              "url": "/docs/partners/join",
+              "description": "Compare programs in the Marketplace, submit an application and check its status if you are still waiting for a link.",
+              "breadcrumb": "Promote a product",
+              "audience": "Partners",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "57",
+              "title": "Get and share your referral link",
+              "label": "Referral links",
+              "url": "/docs/partners/links",
+              "description": "Copy your main link or create a link with a private label and an available key. Compare results for different placements.",
+              "breadcrumb": "Promote a product",
+              "audience": "Partners",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "51",
+              "title": "Read your Programs table",
+              "label": "Programs dashboard",
+              "url": "/docs/partners/dashboard",
+              "description": "Find your applications and active programs, compare clicks with earnings and contact a brand from Chat.",
+              "breadcrumb": "Promote a product",
+              "audience": "Partners",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "50",
+              "title": "Manage your account and payout settings",
+              "label": "Account settings",
+              "url": "/docs/partners/settings",
+              "description": "Change your username, switch back to a previous link, manage product emails or check your sign-in and payout settings.",
+              "breadcrumb": "Promote a product",
+              "audience": "Partners",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "52",
+              "title": "Partner questions",
+              "label": "Partner questions",
+              "url": "/docs/partners/faq",
+              "description": "Find out why a program is missing, a link is unavailable or earnings have not reached your withdrawal balance.",
+              "breadcrumb": "Promote a product",
+              "audience": "Partners",
+              "keywords": [],
+              "kind": "faq"
+            }
+          ]
+        },
+        {
+          "title": "Earnings",
+          "items": [
+            {
+              "id": "54",
+              "title": "Get paid as a partner",
+              "label": "Get paid",
+              "url": "/docs/partners/payouts",
+              "description": "Check your available balance, request a withdrawal and use Payout history to investigate a canceled or reduced transfer.",
+              "breadcrumb": "Earnings",
+              "audience": "Partners",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "59",
+              "title": "How referral rewards work",
+              "label": "Refer a brand",
+              "url": "/docs/partners/referral-rewards",
+              "description": "Check which referred brands qualify, calculate milestone and 12-month rewards and see when the funds reach your wallet.",
+              "breadcrumb": "Earnings",
+              "audience": "Partners",
+              "keywords": [],
+              "kind": "explainer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Developers",
+      "sections": [
+        {
+          "title": "Tracking",
+          "items": [
+            {
+              "id": "43",
+              "title": "Tracking overview",
+              "label": "Tracking overview",
+              "url": "/docs/tracking",
+              "description": "Choose a tracking setup for your site and checkout. Follow the referral from the first click to a recorded sale.",
+              "breadcrumb": "Tracking",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "concept"
+            },
+            {
+              "id": "41",
+              "title": "Connect clicks, signups, and sales",
+              "label": "Connect events",
+              "url": "/docs/tracking/setup",
+              "description": "Connect the landing page, signup and checkout using the right identifiers. Verify that the same customer reaches each step.",
+              "breadcrumb": "Tracking",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "37",
+              "title": "Install the click tracker",
+              "label": "Track clicks",
+              "url": "/docs/tracking/clicks",
+              "description": "Install the Affitor tracker on landing pages and check why a click might be missing after a consent or site change.",
+              "breadcrumb": "Tracking",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "39",
+              "title": "Track a signup on your site",
+              "label": "Track signups",
+              "url": "/docs/tracking/signups",
+              "description": "Read the click ID during signup and send it with a stable customer key after your app creates the account.",
+              "breadcrumb": "Tracking",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "42",
+              "title": "Verify your tracking setup",
+              "label": "Test your setup",
+              "url": "/docs/tracking/test",
+              "description": "Test a referral click before you have a partner, run a complete test chain and verify which events reached Affitor.",
+              "breadcrumb": "Tracking",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "13",
+              "title": "Diagnose missing tracking events",
+              "label": "Missing events",
+              "url": "/docs/tracking/diagnostics",
+              "description": "Find the first missing click, signup or sale and check the corresponding tracker, customer ID or payment event.",
+              "breadcrumb": "Tracking",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "faq"
+            },
+            {
+              "id": "65",
+              "title": "Track sales from your server",
+              "label": "Server tracking",
+              "url": "/docs/tracking/server",
+              "description": "Report a confirmed sale from your server with the correct amount, tax and transaction ID. Reuse that ID on retries.",
+              "breadcrumb": "Tracking",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "69",
+              "title": "Track subscription renewals",
+              "label": "Subscriptions",
+              "url": "/docs/tracking/subscriptions",
+              "description": "Report each paid renewal once, distinguish retries from new payments and check the commission term after a plan change.",
+              "breadcrumb": "Tracking",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "guide"
+            }
+          ]
+        },
+        {
+          "title": "Integrations",
+          "items": [
+            {
+              "id": "40",
+              "title": "Choose how to track Stripe payments",
+              "label": "Stripe payments",
+              "url": "/docs/tracking/stripe-payments",
+              "description": "Choose Stripe Connect or your own server to report a payment. Trace referral details and avoid sending the same sale twice.",
+              "breadcrumb": "Integrations",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "38",
+              "title": "Connect a Stripe account",
+              "label": "Connect Stripe",
+              "url": "/docs/tracking/connect-stripe",
+              "description": "Connect your Stripe account to the right program, check payment status and confirm checkout carries the referral.",
+              "breadcrumb": "Integrations",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "08",
+              "title": "Pass referral data to Stripe Checkout",
+              "label": "Stripe Checkout",
+              "url": "/docs/integrations/stripe-checkout",
+              "description": "Attach Affitor referral fields to a Stripe Checkout Session and carry them forward to paid subscription invoices.",
+              "breadcrumb": "Integrations",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "07",
+              "title": "Track paid orders from Polar",
+              "label": "Polar",
+              "url": "/docs/integrations/polar",
+              "description": "Handle a paid Polar order, match it to a referred customer and report the sale once using the order ID.",
+              "breadcrumb": "Integrations",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "05",
+              "title": "Add tracking to Next.js",
+              "label": "Next.js",
+              "url": "/docs/integrations/nextjs",
+              "description": "Load the tracker in Next.js, read referral data in the browser and send signup or purchase events from your server.",
+              "breadcrumb": "Integrations",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "06",
+              "title": "Track signups and sales with Node.js",
+              "label": "Node.js",
+              "url": "/docs/integrations/node",
+              "description": "Use Express or Fastify to report a signup and handle a confirmed Stripe Checkout payment from a Node.js server.",
+              "breadcrumb": "Integrations",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "guide"
+            }
+          ]
+        },
+        {
+          "title": "API reference",
+          "items": [
+            {
+              "id": "10",
+              "title": "API overview",
+              "label": "API basics",
+              "url": "/docs/api",
+              "description": "Choose the Affitor endpoint for a click, signup, sale or refund. Check authentication and test options before sending data.",
+              "breadcrumb": "API reference",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "concept"
+            },
+            {
+              "id": "01",
+              "title": "How attribution works",
+              "label": "Attribution",
+              "url": "/docs/api/attribution",
+              "description": "See which partner earns credit after a second click, a confirmed signup or an existing customer’s next payment.",
+              "breadcrumb": "API reference",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "explainer"
+            },
+            {
+              "id": "14",
+              "title": "Test mode",
+              "label": "Test mode",
+              "url": "/docs/api/test-mode",
+              "description": "Distinguish a test event from a live request. Check how the endpoint handles your key before sending a sale or refund.",
+              "breadcrumb": "API reference",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "concept"
+            },
+            {
+              "id": "15",
+              "title": "Track a click",
+              "label": "Track a click",
+              "url": "/docs/api/track-click",
+              "description": "Send a landing URL to the click endpoint, try the reserved test link and save the click ID for a later signup.",
+              "breadcrumb": "API reference",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "reference"
+            },
+            {
+              "id": "16",
+              "title": "Track a signup",
+              "label": "Track a signup",
+              "url": "/docs/api/track-lead",
+              "description": "Match a referral click to a new customer with the lead endpoint. Check the response before sending the first sale.",
+              "breadcrumb": "API reference",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "reference"
+            },
+            {
+              "id": "18",
+              "title": "Track a sale",
+              "label": "Track a sale",
+              "url": "/docs/api/track-sale",
+              "description": "Send a test sale, report a paid order and distinguish a credited sale from expired, removed, duplicate or retry outcomes.",
+              "breadcrumb": "API reference",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "reference"
+            },
+            {
+              "id": "17",
+              "title": "Track a refund",
+              "label": "Track a refund",
+              "url": "/docs/api/track-refund",
+              "description": "Report a full or partial refund against the original transaction, choose the correct currency unit and retry a refund safely.",
+              "breadcrumb": "API reference",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "reference"
+            },
+            {
+              "id": "72",
+              "title": "Run a test event chain",
+              "label": "Test event chain",
+              "url": "/docs/api/test-event",
+              "description": "Run the Affitor test event chain to check a simulated referral from click to sale. Interpret what the result proves.",
+              "breadcrumb": "API reference",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "reference"
+            },
+            {
+              "id": "73",
+              "title": "Check program readiness",
+              "label": "Program readiness",
+              "url": "/docs/api/readiness",
+              "description": "Read the first readiness blocker, correct your program settings and distinguish a passing test from a real sale.",
+              "breadcrumb": "API reference",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "reference"
+            },
+            {
+              "id": "03",
+              "title": "Find and fix an API error",
+              "label": "Errors & retries",
+              "url": "/docs/api/errors",
+              "description": "Use the HTTP status and response body to decide whether to correct a field, check an earlier order or retry later.",
+              "breadcrumb": "API reference",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "reference"
+            },
+            {
+              "id": "12",
+              "title": "Choose an SDK",
+              "label": "SDKs",
+              "url": "/docs/api/sdks",
+              "description": "Choose an Affitor SDK for your app, map its fields to the HTTP API and handle rate limits and retries.",
+              "breadcrumb": "API reference",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "reference"
+            }
+          ]
+        },
+        {
+          "title": "CLI & AI",
+          "items": [
+            {
+              "id": "23",
+              "title": "Verify your first CLI integration",
+              "label": "CLI quickstart",
+              "url": "/docs/cli",
+              "description": "Use the Affitor CLI to check a project, verify test events and find any setup step still blocking your program.",
+              "breadcrumb": "CLI & AI",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "quickstart"
+            },
+            {
+              "id": "22",
+              "title": "Find a CLI command",
+              "label": "Command reference",
+              "url": "/docs/cli/commands",
+              "description": "Find the Affitor CLI command for the step you need and see which operations can change a project or a program.",
+              "breadcrumb": "CLI & AI",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "reference"
+            },
+            {
+              "id": "02",
+              "title": "Choose and connect an AI tool",
+              "label": "Connect an AI app",
+              "url": "/docs/ai/connect",
+              "description": "Choose an AI connection for reporting or integration work. Check the account, program and permissions before using a tool.",
+              "breadcrumb": "CLI & AI",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "21",
+              "title": "Set up with a coding agent",
+              "label": "Set up a coding agent",
+              "url": "/docs/cli/agent-setup",
+              "description": "Preview the changes a coding agent will make, connect a program or configure local files only, then check the result.",
+              "breadcrumb": "CLI & AI",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "guide"
+            },
+            {
+              "id": "09",
+              "title": "Affitor MCP server",
+              "label": "MCP server & permissions",
+              "url": "/docs/ai/mcp",
+              "description": "Connect to the hosted Affitor MCP server, review app permissions and check which actions are available in your client.",
+              "breadcrumb": "CLI & AI",
+              "audience": "Developers",
+              "keywords": [],
+              "kind": "reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Resources",
+      "sections": [
+        {
+          "title": "",
+          "items": [
+            {
+              "id": "61",
+              "title": "Glossary",
+              "label": "Glossary",
+              "url": "/docs/glossary",
+              "description": "Look up Affitor terms for partner links, attribution, tracking events, commission review, invoices and withdrawals.",
+              "breadcrumb": "Support",
+              "audience": "Help",
+              "keywords": [],
+              "kind": "reference"
+            },
+            {
+              "id": "48",
+              "title": "Find a fix or get help",
+              "label": "Troubleshooting",
+              "url": "/docs/help",
+              "description": "Trace missing tracking events, unexpected rewards or a blocked payout to the right guide and find who can help.",
+              "breadcrumb": "Support",
+              "audience": "Help",
+              "keywords": [],
+              "kind": "faq"
+            },
+            {
+              "id": "60",
+              "title": "Contact support or report an issue",
+              "label": "Contact support",
+              "url": "/docs/help/contact",
+              "description": "Reach Affitor Support, message a brand about one program or report a problem with the details needed to investigate it.",
+              "breadcrumb": "Support",
+              "audience": "Help",
+              "keywords": [],
+              "kind": "guide"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "media": {
+    "webhooks": {
+      "desktop": {
+        "src": "/docs/brand/webhooks-desktop.webp",
+        "width": 1496,
+        "height": 766
+      },
+      "mobile": {
+        "src": "/docs/brand/webhooks-mobile.webp",
+        "width": 716,
+        "height": 798
+      },
+      "alt": "Integrations showing Stripe under Needs attention, the installed script and the Polar setup option."
+    },
+    "menu": {
+      "desktop": {
+        "src": "/docs/brand/menu-desktop.webp",
+        "width": 2100,
+        "height": 476
+      },
+      "mobile": {
+        "src": "/docs/brand/menu-mobile.webp",
+        "width": 716,
+        "height": 650
+      },
+      "alt": "The More menu on Matt Donahue’s row with Remove partner at the bottom."
+    },
+    "dialog": {
+      "desktop": {
+        "src": "/docs/brand/dialog-desktop.webp",
+        "width": 880,
+        "height": 682
+      },
+      "mobile": {
+        "src": "/docs/brand/dialog-mobile.webp",
+        "width": 780,
+        "height": 722
+      },
+      "alt": "The confirmation lists what changes, what stays and how to restore Matt."
+    },
+    "restore": {
+      "desktop": {
+        "src": "/docs/brand/restore-desktop.webp",
+        "width": 2100,
+        "height": 362
+      },
+      "mobile": {
+        "src": "/docs/brand/restore-mobile.webp",
+        "width": 716,
+        "height": 362
+      },
+      "alt": "Matt in Removed with Restore partner visible in the row menu."
+    },
+    "partners": {
+      "desktop": {
+        "src": "/docs/brand/partners-desktop.webp",
+        "width": 2100,
+        "height": 650
+      },
+      "mobile": {
+        "src": "/docs/brand/partners-mobile.webp",
+        "width": 716,
+        "height": 650
+      },
+      "alt": "The Active partners table sorted by revenue with Matt Donahue first."
+    },
+    "application": {
+      "desktop": {
+        "src": "/docs/partners/application-desktop.webp",
+        "width": 1040,
+        "height": 634
+      },
+      "mobile": {
+        "src": "/docs/partners/application-mobile.webp",
+        "width": 780,
+        "height": 634
+      },
+      "alt": "A signed-in partner applying to Northline with a sample note and unchecked terms."
+    },
+    "dashboard": {
+      "desktop": {
+        "src": "/docs/partners/dashboard-desktop.webp",
+        "width": 1630,
+        "height": 822
+      },
+      "mobile": {
+        "src": "/docs/partners/dashboard-mobile.webp",
+        "width": 716,
+        "height": 982
+      },
+      "alt": "Programs table showing three active programs and one pending application for Northline."
+    },
+    "settings": {
+      "desktop": {
+        "src": "/docs/partners/settings-desktop.webp",
+        "width": 1350,
+        "height": 520
+      },
+      "mobile": {
+        "src": "/docs/partners/settings-mobile.webp",
+        "width": 716,
+        "height": 536
+      },
+      "alt": "Email settings with Product emails off and Account and billing marked Always on."
+    },
+    "balance": {
+      "desktop": {
+        "src": "/docs/partners/balance-desktop.webp",
+        "width": 1788,
+        "height": 228
+      },
+      "mobile": {
+        "src": "/docs/partners/balance-mobile.webp",
+        "width": 716,
+        "height": 492
+      },
+      "alt": "Four balance cards showing $187.35 ready to withdraw, $63 pending, $94 awaiting brand payment and $660.35 in completed earnings."
+    },
+    "history": {
+      "desktop": {
+        "src": "/docs/partners/history-desktop.webp",
+        "width": 1456,
+        "height": 520
+      },
+      "mobile": {
+        "src": "/docs/partners/history-mobile.webp",
+        "width": 716,
+        "height": 520
+      },
+      "alt": "A pending bank withdrawal for $48, a rejected Wise request for $86 and two completed withdrawals."
+    },
+    "earnings": {
+      "desktop": {
+        "src": "/docs/partners/earnings-desktop.webp",
+        "width": 1416,
+        "height": 248
+      },
+      "mobile": {
+        "src": "/docs/partners/earnings-mobile.webp",
+        "width": 716,
+        "height": 248
+      },
+      "alt": "Referral earnings with $362 on hold, $50 released and $412 lifetime."
+    },
+    "contact": {
+      "desktop": {
+        "src": "/docs/help/contact-desktop.webp",
+        "width": 880,
+        "height": 776
+      },
+      "mobile": {
+        "src": "/docs/help/contact-mobile.webp",
+        "width": 716,
+        "height": 818
+      },
+      "alt": "A draft bug report in the Send feedback dialog with the affected page and time."
+    }
+  }
 }

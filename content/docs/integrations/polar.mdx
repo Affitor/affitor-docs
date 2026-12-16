@@ -1,0 +1,82 @@
+---
+title: "Track paid orders from Polar"
+description: "Handle a paid Polar order, match it to a referred customer and report the sale once using the order ID."
+kind: guide
+last_updated: "2026-12-15"
+---
+
+Point Polar’s webhooks at your app. Your server verifies each delivery and sends paid orders to Affitor. **Integrations → Polar → Set up** opens setup guidance. You do not need a Stripe connection.
+
+## 1. Carry the referral into checkout [#1-carry-the-referral-into-checkout]
+
+[Capture the click](/docs/tracking/clicks) and [report the signup](/docs/api/track-lead) with the original click ID and your app’s customer key. Save that key with the billing account.
+
+When creating a Polar checkout, set metadata like this for a referred customer. Use the actual values from your app.
+
+```json
+{
+  "metadata": {
+    "user_id": "customer_031",
+    "affitor_click_id": "CLICK_ID_FROM_THE_VISIT"
+  }
+}
+```
+
+For a Checkout Link that uses `reference_id`, put the click ID there and check that it reaches the order. Keep your own subscription-to-customer mapping for renewals. A Polar customer UUID only works as your customer key if you used that exact value at signup.
+
+## 2. Test a sandbox delivery [#2-test-a-sandbox-delivery]
+
+Create a separate sandbox webhook endpoint in your Polar organization. Subscribe to `order.paid`. Verify incoming deliveries with that endpoint’s signing secret before processing the order. Skip unpaid and zero-value orders.
+
+This example uses a sandbox order without shipping. It accepts the raw JSON from a verified delivery. The raw fields use snake case. If your Polar SDK parses them into camel case, use its corresponding properties, such as `totalAmount` and `taxAmount`.
+
+```js
+async function testPolarSale(event) {
+  const order = event.data
+  if (event.type !== 'order.paid' || order?.paid !== true) return
+  if (!order.id || !order.currency || !Number.isSafeInteger(order.total_amount)) {
+    throw new Error('Check the Polar order fields')
+  }
+  if (order.total_amount <= 0) return
+  const key = process.env.AFFITOR_API_KEY
+  if (!key) throw new Error('Missing program key')
+  const response = await fetch('https://api.affitor.com/api/v1/track/sale', {
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer ' + key,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      livemode: false,
+      provider: 'polar',
+      transaction_id: 'sandbox_' + order.id,
+      amount_cents: order.total_amount,
+      tax_cents: order.tax_amount,
+      currency: order.currency,
+      customer_key: order.metadata?.user_id,
+      click_id: order.metadata?.affitor_click_id ?? order.metadata?.reference_id
+    })
+  })
+  const body = await response.json()
+  if (!response.ok || body.data?.test_mode !== true) {
+    throw new Error('Check Polar test sale, HTTP ' + response.status)
+  }
+  return body.data.eventId
+}
+```
+
+Make a sandbox purchase with a new buyer. Compare the order ID, total, tax, currency and referral fields in the delivery with the request sent to Affitor. Check for a test event ID. Test mode can succeed with missing referral data. A replay can return 409 for the same transaction ID.
+
+## 3. Report live orders [#3-report-live-orders]
+
+Use a separate production endpoint and signing secret. For a verified live payment, [send a live sale](/docs/api/track-sale) with the real order ID as `transaction_id`, the original currency and the discounted item total including item tax. Send item tax separately in the same units. Exclude shipping and its tax from both amounts.
+
+For subscriptions, include `subscription_id`, set `sale_type` to `subscription` and mark a renewal such as `subscription_cycle` with `is_recurring: true`. Keep one transaction ID per paid order. Check for `attributed: false`, missing commission IDs and retryable errors before marking the job complete.
+
+## 4. Keep refund tests separate [#4-keep-refund-tests-separate]
+
+> **A sale test flag cannot protect a refund.** Keep sandbox refund deliveries away from live Affitor keys. Mock the refund call locally. A retained program test key returns `test: true` without applying a refund.
+
+For live `refund.created` or `refund.updated` events, wait for `succeeded`. [Report the individual refund](/docs/api/track-refund) with the order ID, the same refund ID on repeat deliveries and the amount refunded for the reported items, including their refunded tax. Avoid sending the order’s cumulative refunded total.
+
+<NextStep title="Verify your tracking setup" href="/docs/tracking/test" />

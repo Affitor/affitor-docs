@@ -1,0 +1,134 @@
+---
+title: "Run a test event chain"
+description: "Run the Affitor test event chain to check a simulated referral from click to sale. Interpret what the result proves."
+kind: reference
+last_updated: "2026-12-15"
+---
+
+Send one request to check whether Affitor can attribute a click, signup and sale to the same test partner. The chain creates test records and runs the commission calculation without paying a partner or adding revenue to your program.
+
+**POST** `https://api.affitor.com/api/v1/cli/test-event`
+
+## Start the chain [#start-the-chain]
+
+Test click (Demo referral) → Test signup (Linked customer) → Test sale (Test response)
+
+A simulated chain. Real payment reporting needs its own check.
+
+Use a live [program API key](/docs/brand/api-keys) with **Full access** on your server. The endpoint determines the program from the key. The `chain` request itself creates test data. A legacy test key or a **Tracking only** key cannot run it.
+
+Set `AFFITOR_API_KEY` to the full access key on your server and run one example. For Node.js 18 or later, save the example as a `.mjs` file. It uses `fetch` because `@affitor/sdk@2.1.5` has no method to start a test chain.
+
+<CodeGroup>
+
+```bash
+curl -sS -X POST https://api.affitor.com/api/v1/cli/test-event \
+  -H "Authorization: Bearer ${AFFITOR_API_KEY:?Set AFFITOR_API_KEY}" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "type": "chain"
+  }'
+```
+
+```js
+const apiKey = process.env.AFFITOR_API_KEY
+if (!apiKey) throw new Error('Set AFFITOR_API_KEY')
+
+const response = await fetch('https://api.affitor.com/api/v1/cli/test-event', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    Authorization: 'Bearer ' + apiKey
+  },
+  body: JSON.stringify({
+    type: "chain"
+  })
+})
+console.log(response.status, await response.json())
+```
+
+```python
+import json
+import os
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+payload = {
+    "type": "chain"
+}
+request = Request(
+    "https://api.affitor.com/api/v1/cli/test-event",
+    method="POST",
+    data=json.dumps(payload).encode(),
+    headers={
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + os.environ["AFFITOR_API_KEY"],
+    },
+)
+
+try:
+    with urlopen(request, timeout=15) as response:
+        print(response.status, json.load(response))
+except HTTPError as error:
+    print(error.code, error.read().decode())
+```
+
+</CodeGroup>
+
+A [coding agent connected to this program](/docs/cli/agent-setup) can also run the chain with its own verification tools. Keep the program key out of chat.
+
+## Check all three results [#check-all-three-results]
+
+```json
+{
+  "data": {
+    "type": "chain",
+    "short_code": "afftest42",
+    "customer_key": "aff_test_ck_42_1714000000000_ab12cd",
+    "verdict": {
+      "click": "attributed",
+      "lead": "attributed",
+      "sale": "attributed"
+    },
+    "attributed": true
+  }
+}
+```
+
+`data.attributed` reports the sale result. Save the test customer key alongside the verdict for this run. Keep that key separate from customer IDs used for real payments.
+
+Read the verdict in order. If one step fails, the following steps can still show `pending`.
+
+| First step without `attributed` | What to check |
+| --- | --- |
+| `click` | Confirm you chose the right program and check its setup. The chain uses its own test partner link. |
+| `lead` | Check that the click passed. Keep the returned customer key if you need help matching the signup. |
+| `sale` | Review the program’s [sale commission rules](/docs/brand/commission-rules). A sale that cannot be priced can return `unattributed`. |
+
+<ParamList>
+
+<ParamField name="type" type="string" requirement="conditional">
+
+A request such as `{"event_type":"sale"}` records a single test event and returns `attributed: false`. Use `{"type":"chain"}` for verification.
+
+</ParamField>
+
+</ParamList>
+
+## Confirm the program is ready [#confirm-the-program-is-ready]
+
+1. [Check program readiness](/docs/api/readiness) with the same key. Follow `blocker` and the corresponding `next_action`.
+2. Wait for `poll.retry_after_seconds` before checking again. Poll readiness without submitting another chain.
+3. [Test your own site](/docs/tracking/test). The synthetic chain runs inside Affitor and cannot confirm that a visitor’s browser reached your signup page or that your server sends payments.
+
+## Handle a rejected request [#handle-a-rejected-request]
+
+| Result | What to do |
+| --- | --- |
+| 400 | Check the JSON body and use `"type": "chain"`. |
+| 401 | Check that the Bearer key is active, live and belongs to the intended program. |
+| 403 · `insufficient_key_permission` | Use a key with full access or a program agent authorized to run verification. |
+| 429 · `rate_limited` | Wait for `Retry-After`. Each server limits a program to 10 runs per hour. CLI requests also share a limit of 60 per key per minute. |
+| 500 or timeout | Check readiness for the latest verdict before starting another run. Save the request ID for [support](/docs/help/contact). |
+
+<NextStep title="Check program readiness" href="/docs/api/readiness" />

@@ -3,6 +3,7 @@
 // check-docs-host.mjs cannot see. Needs a finished `npm run build`. Starts `next start`
 // once per DOCS_HOST_REDIRECT mode on a local port and probes with forced Host headers.
 // Run: node scripts/check-docs-host-http.mjs  (CI: .github/workflows/agent-surface.yml)
+import { checkRedirects } from './check-docs-redirects.mjs';
 import { spawn } from 'node:child_process';
 import { readdirSync } from 'node:fs';
 import { request } from 'node:http';
@@ -17,14 +18,14 @@ const slugs = (dir) => readdirSync(join(ROOT, dir)).filter((f) => f.endsWith('.m
 // Zone pages proxied by affitor.com: their root-relative URLs must stay inside the zones.
 const BLOG_PAGES = ['/blog', ...slugs('content/blog').map((s) => `/blog/${s}`), '/changelog', ...slugs('content/changelog').map((s) => `/changelog/${s}`)];
 
-// Markdown negotiation (P12, CORE-690): request headers and what the response must show.
+// Markdown negotiation: request headers and what the response must show.
 // md: Accept: text/markdown, twin body (frontmatter) and Vary: Accept.
 // html: a browser's Accept gets the real HTML page (text/html, `<html` body), not the twin.
 //   Vary is NOT asserted on HTML: Next 16 app-router pages replace any Vary the middleware set
 //   (next/dist/build/templates/app-page.js `res.setHeader('Vary', routeModule.getVaryHeader(...))`),
 //   so no middleware or next.config header can reach it under `next start`. The two answers are
 //   still never mixed: middleware runs before Vercel's cache and the twin is a rewrite, so the cache
-//   key differs; downstream the HTML is `public, max-age=0, must-revalidate` (see CHANGE.md, CORE-690).
+//   key differs; downstream the HTML is `public, max-age=0, must-revalidate`.
 //   check-docs-host.mjs still pins that the middleware sets Vary: Accept on both answers.
 // none: Accept: text/markdown on a page without a twin, Accept not in Vary.
 const MD = { accept: 'text/markdown', vary: true, md: true };
@@ -42,6 +43,11 @@ const ALWAYS = [
   [DOCS, '/llms-full.txt', 200, null, 'text/plain'],
   [DOCS, '/openapi.yaml', 200, null, 'text/yaml'],
   [DOCS, '/index.md', 200, null, 'text/markdown'],
+  [DOCS, '/docs.md', 200, null, 'text/markdown'],
+  [DOCS, '/docs/api/search?query=click', 200, null, 'application/json'],
+  [DOCS, '/openapi.json', 200, null, 'application/json'],
+  [DOCS, '/docs/api-reference/errors.md', 200, null, 'text/markdown'],
+  [DOCS, '/mcp.md', 200, null, 'text/markdown'],
   [DOCS, '/brand/quickstart.md', 200, null, 'text/markdown'],
   [DOCS, '/advertisers/quickstart.md', 200, null, 'text/markdown'],
   [DOCS, '/docs/advertisers/quickstart.md', 200, null, 'text/markdown'],
@@ -100,44 +106,44 @@ const ALWAYS = [
   [PROXY, '/docs/advertisers.md', 308, '/docs/brand/quickstart.md'],
   [PROXY, '/docs/brand', 308, '/docs/brand/quickstart'],
   // /docs/api-reference has no page: it opens the API overview (it was a 404 until 17/10/2026).
-  [PROXY, '/docs/api-reference', 308, '/docs/api-reference/overview'],
-  [PROXY, '/docs/api-reference.md', 308, '/docs/api-reference/overview.md'],
-  [PROXY, '/docs/api-reference/overview', 200, null, 'text/html'],
+  [PROXY, '/docs/api-reference', 308, '/docs/api'],
+  [PROXY, '/docs/api-reference.md', 308, '/docs/api.md'],
+  [PROXY, '/docs/api', 200, null, 'text/html'],
   // Sub-folders with no page open their first sidebar page (all were 404 until 18/10/2026).
-  [PROXY, '/docs/brand/tracking', 308, '/docs/brand/tracking/quickstart-integration'],
-  [PROXY, '/docs/brand/billing', 308, '/docs/brand/billing/overdue-policy'],
-  [PROXY, '/docs/brand/cli', 308, '/docs/brand/cli/quickstart'],
-  [PROXY, '/docs/partners/quickstart', 308, '/docs/partners/quickstart/create-account'],
-  [PROXY, '/docs/api-reference/integrations', 308, '/docs/api-reference/integrations/stripe'],
-  [PROXY, '/docs/brand/tracking/quickstart-integration', 200, null, 'text/html'],
+  [PROXY, '/docs/brand/tracking', 308, '/docs/tracking/setup'],
+  [PROXY, '/docs/brand/billing', 308, '/docs/brand/overdue-invoices'],
+  [PROXY, '/docs/brand/cli', 308, '/docs/cli'],
+  [PROXY, '/docs/partners/quickstart', 308, '/docs/partners#create-account'],
+  [PROXY, '/docs/api-reference/integrations', 308, '/docs/integrations/stripe-checkout'],
+  [PROXY, '/docs/tracking/setup', 200, null, 'text/html'],
   [DOCS, '/api-reference.md', 200, null, 'text/markdown'],
-  [PROXY, '/docs/errors', 308, '/docs/api-reference/errors'],
-  [PROXY, '/docs/getting-started/glossary', 308, '/docs/support/glossary'],
+  [PROXY, '/docs/errors', 308, '/docs/api/errors'],
+  [PROXY, '/docs/getting-started/glossary', 308, '/docs/glossary'],
   [PROXY, '/docs/getting-started/what-is-affitor', 308, '/docs'],
   // The getting-started index merged into the docs home (07/11/2026): the folder URL only.
   [PROXY, '/docs/getting-started', 308, '/docs'],
   [PROXY, '/docs/getting-started.md', 308, '/docs/index.md'],
-  [PROXY, '/docs/getting-started/how-it-works', 200, null, 'text/html'],
+  [PROXY, '/docs/how-it-works', 200, null, 'text/html'],
   [DOCS, '/getting-started.md', 200, null, 'text/markdown'],
   // Agent Integration merged into the CLI quickstart (07/11/2026).
-  [PROXY, '/docs/api-reference/agent-integration', 308, '/docs/brand/cli/quickstart'],
-  [PROXY, '/docs/api-reference/agent-integration.md', 308, '/docs/brand/cli/quickstart.md'],
+  [PROXY, '/docs/api-reference/agent-integration', 308, '/docs/cli'],
+  [PROXY, '/docs/api-reference/agent-integration.md', 308, '/docs/cli.md'],
   [DOCS, '/api-reference/agent-integration.md', 200, null, 'text/markdown'],
   // Framework recipes merged (08/11/2026): auth providers into the Next.js guide, Fastify into Node.js server.
-  [PROXY, '/docs/api-reference/integrations/nextjs-clerk', 308, '/docs/api-reference/integrations/nextjs'],
-  [PROXY, '/docs/api-reference/integrations/nextjs-clerk.md', 308, '/docs/api-reference/integrations/nextjs.md'],
-  [PROXY, '/docs/api-reference/integrations/nextjs-nextauth', 308, '/docs/api-reference/integrations/nextjs'],
-  [PROXY, '/docs/api-reference/integrations/nextjs-nextauth.md', 308, '/docs/api-reference/integrations/nextjs.md'],
-  [PROXY, '/docs/api-reference/integrations/nextjs-supabase', 308, '/docs/api-reference/integrations/nextjs'],
-  [PROXY, '/docs/api-reference/integrations/nextjs-supabase.md', 308, '/docs/api-reference/integrations/nextjs.md'],
-  [PROXY, '/docs/api-reference/integrations/fastify', 308, '/docs/api-reference/integrations/node-express'],
-  [PROXY, '/docs/api-reference/integrations/fastify.md', 308, '/docs/api-reference/integrations/node-express.md'],
-  [PROXY, '/docs/api-reference/integrations/nextjs', 200, null, 'text/html'],
+  [PROXY, '/docs/api-reference/integrations/nextjs-clerk', 308, '/docs/integrations/nextjs'],
+  [PROXY, '/docs/api-reference/integrations/nextjs-clerk.md', 308, '/docs/integrations/nextjs.md'],
+  [PROXY, '/docs/api-reference/integrations/nextjs-nextauth', 308, '/docs/integrations/nextjs'],
+  [PROXY, '/docs/api-reference/integrations/nextjs-nextauth.md', 308, '/docs/integrations/nextjs.md'],
+  [PROXY, '/docs/api-reference/integrations/nextjs-supabase', 308, '/docs/integrations/nextjs'],
+  [PROXY, '/docs/api-reference/integrations/nextjs-supabase.md', 308, '/docs/integrations/nextjs.md'],
+  [PROXY, '/docs/api-reference/integrations/fastify', 308, '/docs/integrations/node'],
+  [PROXY, '/docs/api-reference/integrations/fastify.md', 308, '/docs/integrations/node.md'],
+  [PROXY, '/docs/integrations/nextjs', 200, null, 'text/html'],
   [DOCS, '/api-reference/integrations/fastify.md', 200, null, 'text/markdown'],
   // Payment Flow merged into Tracking Overview (08/11/2026).
-  [PROXY, '/docs/brand/tracking/payment-flow', 308, '/docs/brand/tracking/tracking-overview'],
-  [PROXY, '/docs/brand/tracking/payment-flow.md', 308, '/docs/brand/tracking/tracking-overview.md'],
-  [PROXY, '/docs/brand/tracking/tracking-overview', 200, null, 'text/html'],
+  [PROXY, '/docs/brand/tracking/payment-flow', 308, '/docs/tracking'],
+  [PROXY, '/docs/brand/tracking/payment-flow.md', 308, '/docs/tracking.md'],
+  [PROXY, '/docs/tracking', 200, null, 'text/html'],
   [DOCS, '/brand/tracking/payment-flow.md', 200, null, 'text/markdown'],
   [PROXY, '/docs/blog/rewardful-alternatives', 308, '/blog/rewardful-alternatives'],
   [PROXY, '/blog/rewardful-alternatives', 200, null, 'text/html'],
@@ -188,13 +194,13 @@ const MODES = {
     [DOCS, '/docs/api/search?query=payout', 200, null, 'application/json'],
     [DOCS, '/advertisers/quickstart', 308, '/brand/quickstart'],
     [DOCS, '/advertisers', 308, '/brand/quickstart'],
-    [DOCS, '/errors', 308, '/api-reference/errors'],
-    [DOCS, '/api-reference', 308, '/api-reference/overview'],
+    [DOCS, '/errors', 308, '/api/errors'],
+    [DOCS, '/api-reference', 308, '/api'],
     [DOCS, '/getting-started', 308, '/'],
-    [DOCS, '/api-reference/agent-integration', 308, '/brand/cli/quickstart'],
-    [DOCS, '/api-reference/integrations/nextjs-clerk', 308, '/api-reference/integrations/nextjs'],
-    [DOCS, '/api-reference/integrations/fastify', 308, '/api-reference/integrations/node-express'],
-    [DOCS, '/brand/tracking/payment-flow', 308, '/brand/tracking/tracking-overview'],
+    [DOCS, '/api-reference/agent-integration', 308, '/cli'],
+    [DOCS, '/api-reference/integrations/nextjs-clerk', 308, '/integrations/nextjs'],
+    [DOCS, '/api-reference/integrations/fastify', 308, '/integrations/node'],
+    [DOCS, '/brand/tracking/payment-flow', 308, '/tracking'],
     [DOCS, '/brand/quickstart', 200, null, 'text/markdown', MD],
     [DOCS, '/brand/quickstart', 200, null, 'text/html', HTML],
     [DOCS, '/', 200, null, 'text/markdown', MD],
@@ -210,17 +216,21 @@ const MODES = {
     [DOCS, '/advertisers/quickstart', 301, 'https://affitor.com/docs/brand/quickstart'],
     [DOCS, '/docs/advertisers/quickstart', 301, 'https://affitor.com/docs/brand/quickstart'],
     [DOCS, '/advertisers', 301, 'https://affitor.com/docs/brand/quickstart'],
-    [DOCS, '/errors', 301, 'https://affitor.com/docs/api-reference/errors'],
-    [DOCS, '/api-reference', 301, 'https://affitor.com/docs/api-reference/overview'],
+    [DOCS, '/docs/mcp', 301, 'https://affitor.com/docs/ai/mcp'],
+    [DOCS, '/mcp', 301, 'https://affitor.com/docs/ai/mcp'],
+    [DOCS, '/docs/use-cases?ref=a', 301, 'https://affitor.com/docs?ref=a#workflows'],
+    [DOCS, '/errors', 301, 'https://affitor.com/docs/api/errors'],
+    [DOCS, '/api-reference', 301, 'https://affitor.com/docs/api'],
     [DOCS, '/getting-started', 301, 'https://affitor.com/docs'],
-    [DOCS, '/api-reference/agent-integration', 301, 'https://affitor.com/docs/brand/cli/quickstart'],
-    [DOCS, '/api-reference/integrations/nextjs-clerk', 301, 'https://affitor.com/docs/api-reference/integrations/nextjs'],
-    [DOCS, '/api-reference/integrations/fastify', 301, 'https://affitor.com/docs/api-reference/integrations/node-express'],
-    [DOCS, '/brand/tracking/payment-flow', 301, 'https://affitor.com/docs/brand/tracking/tracking-overview'],
+    [DOCS, '/api-reference/agent-integration', 301, 'https://affitor.com/docs/cli'],
+    [DOCS, '/api-reference/integrations/nextjs-clerk', 301, 'https://affitor.com/docs/integrations/nextjs'],
+    [DOCS, '/api-reference/integrations/fastify', 301, 'https://affitor.com/docs/integrations/node'],
+    [DOCS, '/brand/tracking/payment-flow', 301, 'https://affitor.com/docs/tracking'],
     [DOCS, '/brand/quickstart', 301, 'https://affitor.com/docs/brand/quickstart', undefined, REDIRECT_MD],
   ],
   302: [
     ...ALWAYS,
+    [DOCS, '/docs/api-reference/errors?q=2', 302, 'https://affitor.com/docs/api/errors?q=2'],
     [DOCS, '/brand/quickstart', 302, 'https://affitor.com/docs/brand/quickstart'],
     [DOCS, '/brand/quickstart', 302, 'https://affitor.com/docs/brand/quickstart', undefined, REDIRECT_MD],
   ],
@@ -261,6 +271,7 @@ for (const [mode, cases] of Object.entries(MODES)) {
   try {
     await waitUp();
     console.log(`\n--- DOCS_HOST_REDIRECT=${mode || '(unset)'}`);
+    if (!mode) await checkRedirects(`http://127.0.0.1:${PORT}`);
     for (const [host, path, status, location, type, neg] of cases) {
       const res = await get(host, path, neg?.accept ? { accept: neg.accept } : {});
       // Same-host redirects must stay relative: proxied through affitor.com, an absolute
@@ -277,7 +288,7 @@ for (const [mode, cases] of Object.entries(MODES)) {
       console.log(`${ok ? 'PASS' : 'FAIL'} ${host}${path} -> ${res.statusCode} ${got ?? ''} ${type ? type_ : ''}${shown}`);
       if (!ok) failed += 1;
     }
-    // The sitemap lists the blog index and its posts on affitor.com (CORE-690).
+    // The sitemap lists the blog index and its posts on affitor.com.
     {
       const xml = (await get(PROXY, '/sitemap.xml')).body;
       const want = ['https://affitor.com/blog', ...slugs('content/blog').map((s) => `https://affitor.com/blog/${s}`)];

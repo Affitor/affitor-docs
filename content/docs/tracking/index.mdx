@@ -1,0 +1,47 @@
+---
+title: "Tracking overview"
+description: "Choose a tracking setup for your site and checkout. Follow the referral from the first click to a recorded sale."
+kind: concept
+last_updated: "2026-12-15"
+---
+
+Affitor connects a referral to a payment using two identifiers. The click ID identifies the visit through a partner link. Your customer key lets Affitor recognize the same account when that customer pays later.
+
+## Follow one customer [#follow-one-customer]
+
+Click (Referral code) → Signup (Linked or provisional) → Payment (Recorded or unattributed) → Commission (Calculated or pending)
+
+If a payment is unattributed, stop at that step. Check the reason before you look for a commission.
+
+A visitor opens `https://example.com/?via=alex` and signs up for a trial. You create account `customer_031`. When the trial converts, your billing system charges the account and creates payment `order_1048`.
+
+| Moment | What travels with the event | What to check |
+| --- | --- | --- |
+| Visit | The tracker sends the landing URL and program ID. | A real referral click returns a `click_id`. The tracker saves it in a first-party cookie. |
+| Signup | Your server sends that click ID and `customer_031`. | A confirmed signup links the key to the referral. A provisional browser signup still needs confirmation. |
+| Payment | Your server reports `order_1048` with the linked key, or Stripe sends a supported payment with referral data. | Did Affitor match the customer and record the sale? |
+| Commission | The program’s rules apply to the eligible payment. | Check the commission amount and status before counting it as payable. |
+
+A guest buyer can skip signup. If you report that payment from your server, keep the original click ID with the order so it’s available when your provider confirms payment.
+
+## Use the same values throughout [#use-the-same-values-throughout]
+
+| Value | Server SDK | Tracking API | Stripe metadata |
+| --- | --- | --- | --- |
+| Referral click | `clickId` | `click_id` | `affitor_click_id` |
+| Your customer ID | `customerExternalId` | `customer_key` | `affitor_customer_key` |
+| One payment | `invoiceId` | `transaction_id` | Stripe supplies the session or invoice ID. |
+
+Keep the customer key stable across devices and renewals. Give a new payment its own ID. Retry the same payment with its original ID.
+
+## When a payment has no commission [#when-a-payment-has-no-commission]
+
+A recorded click alone does not guarantee credit. If two partners share links with the same buyer, keep the click ID Affitor returns. See [how attribution works](/docs/api/attribution) for the effect of signup and the attribution window.
+
+- **Signup still provisional.** [Confirm the signup from your server](/docs/tracking/signups) before relying on the customer key alone.
+- **No sale recorded.** A server response can say `attributed: false` because the window expired or the partner was removed. Check the reason.
+- **Sale recorded, pricing pending.** A `sale_id` with `commission_id: null` and `money_status` means you should keep the sale ID for reconciliation.
+
+[Connect clicks, signups and sales](/docs/tracking/setup), then [verify your setup](/docs/tracking/test) without charging a customer.
+
+<NextStep title="Connect clicks, signups, and sales" href="/docs/tracking/setup" />

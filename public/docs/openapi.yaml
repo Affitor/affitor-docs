@@ -27,7 +27,7 @@ info:
     attribution or commissions and are left out of revenue analytics; they can
     move your setup checklist. `POST /api/v1/track/refund` has no test mode:
     with your program API key it is processed as a real refund.
-    Full guide: https://affitor.com/docs/api-reference/test-mode
+    Full guide: https://affitor.com/docs/api/test-mode
 
     ## Attribution rules
     - Model: first click wins inside a program. When a later click from
@@ -40,7 +40,7 @@ info:
     - Customer lifecycle: `click → lead → conversion` (status never regresses).
   contact:
     name: Affitor Support
-    url: https://affitor.com/docs/support/contact
+    url: https://affitor.com/docs/help/contact
 servers:
   - url: https://api.affitor.com
     description: Production
@@ -773,7 +773,7 @@ components:
                   code: api_key_rotation_required
                   message: "This API key was retired on 2026-10-03."
                   hint: "In Affitor → Program settings → Developers → API keys, rotate the key you use."
-                  docs_url: "https://affitor.com/docs/api-reference/errors#api_key_rotation_required"
+                  docs_url: "https://affitor.com/docs/api/errors#api_key_rotation_required"
     RateLimited:
       description: |
         Per-minute rate limit exceeded. Refused before the endpoint runs, so

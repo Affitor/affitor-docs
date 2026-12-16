@@ -1,72 +1,68 @@
 ---
-title: "What is Affitor?"
-description: "Affitor is an affiliate growth platform for SaaS: $0/month, with performance-based pricing of 3.5% of partner-driven revenue only after each program's first $10,000."
+title: "What do you want to do?"
+description: "Choose a guide to launch an affiliate program, join as a partner, connect tracking or find the right Affitor API."
 kind: concept
-last_updated: 2026-11-07
+last_updated: "2026-12-15"
 ---
 
-Affitor is an affiliate growth platform for SaaS companies: run partner programs with click, signup, and sale attribution, then manage commissions and payouts through one workflow.
+<ExploreGrid />
 
-These docs cover both sides of a program:
-- **Advertisers** (brands) are the SaaS companies running an affiliate program. They configure the program, integrate tracking, review commissions, and handle payouts. Start with the [advertiser quickstart](/docs/brand/quickstart).
-- **Partners** are the affiliates, creators, agencies, and other promoters sending traffic. They join programs from the **Marketplace**, share their referral links, and get paid. Start at [Become a partner](/docs/partners).
+<WorkflowTable />
 
-Look up any term in the [glossary](/docs/support/glossary).
+<HomeMarkdown>
 
-## Overview
+Start with your role. Brands run programs, partners promote products, and developers connect the events that turn a referral into a commission.
 
-<FeatureCards>
-  <FeatureCard icon="users" title="Partner Program">Run an affiliate program with partner applications, links, tracking, and commission operations.</FeatureCard>
-  <FeatureCard icon="chart" title="Attribution">Track clicks, signups, and sales through Server-side tracking or Stripe integration.</FeatureCard>
-  <FeatureCard icon="card" title="Payout Workflow">Commissions move through review, hold, and payout operations inside Affitor.</FeatureCard>
-  <FeatureCard icon="zap" title="Agent Integration">Hand the integration to an AI coding agent with the `affitor` CLI (`npx affitor onboard`), the local MCP server it sets up, or the `skill.md` runbook. A self-verify loop fires a synthetic click, lead, and sale and reports `integration_verified: true` once every check passes.</FeatureCard>
-</FeatureCards>
+## Run a program [#run-a-program]
 
-## How it fits into your stack
+[Launch your first affiliate program](/docs/brand/quickstart). Set a reward, choose how to track customers, then verify a referral before sharing your program page.
 
-Affitor runs alongside your existing product stack.
+- [Set commission rules](/docs/brand/commission-rules) for the products you sell.
+- [Review applications](/docs/brand/partners) and decide who can promote your product.
+- [Compare results](/docs/brand/performance) or [pay partner commissions](/docs/brand/payouts).
 
-<Flow>
-  <FlowStep caption="First touch is captured and tied to the partner.">
-    Partner shares link → visitor clicks → **Affitor tracks the click**
-  </FlowStep>
-  <FlowStep caption="The signup is attributed to the referring partner.">
-    Customer signs up → **lead linked to partner**
-  </FlowStep>
-  <FlowStep caption="Revenue is matched to the click that drove it.">
-    Customer pays → **sale attributed** via `Server-side tracking` or `Stripe integration`
-  </FlowStep>
-  <FlowStep caption="Hold, approve, and pay out in one place.">
-    **Commission + payout workflow** handled in Affitor
-  </FlowStep>
-</Flow>
+## Earn as a partner [#earn-as-a-partner]
 
-You keep your own site and checkout. In the invoice billing model, you continue collecting payment through your own Stripe or payment setup.
+[Get started as a partner](/docs/partners). Find a product your audience already needs, check the program’s terms and send an application.
 
-## Performance-based pricing
+- [Find your link](/docs/partners/links) once your application is approved.
+- [Check clicks and earnings](/docs/partners/dashboard) for the program you promoted.
+- [Request a withdrawal](/docs/partners/payouts) or look up an earlier one.
 
-- No monthly subscription
-- No setup cost
-- 3.5% of partner-driven revenue
-- The first $10K of partner-driven revenue is free, per program
+## Connect your product [#connect-your-product]
 
-How the pricing and the threshold work: [Pricing](/docs/getting-started/pricing-performance-model).
+[Choose a tracking setup](/docs/tracking). Decide which system will report each payment before you write any code.
 
-## Who this is best for
+- [Track Stripe payments](/docs/tracking/stripe-payments) or [send sales from your server](/docs/tracking/server).
+- [Look up an API request](/docs/api), [use an SDK](/docs/api/sdks) or [verify a project with the CLI](/docs/cli).
+- [Choose an AI tool](/docs/ai/connect) to work on a project or ask about a program.
 
-Affitor fits SaaS teams that want:
-- A partner program without subscription-based affiliate software pricing
-- Clear attribution from click to revenue
-- A Stripe Checkout or backend sale-tracking path they can implement cleanly
-- An integration they can hand to an AI coding agent and get back proof it works
-- Commission and payout operations in one workflow
+## Explore Affitor [#explore-affitor]
 
-## Next steps
+- [Commission rules](/docs/brand/commission-rules). Set rates and choose how long rewards last.
+- [Applications](/docs/brand/partners). Review partners before they share your offer.
+- [Performance](/docs/brand/performance). Compare clicks, revenue and commissions.
+- [Partner payouts](/docs/brand/payouts). Review an invoice and see when funds clear.
+- [Marketplace](/docs/partners/join). Find a program that fits your audience.
+- [Referral links](/docs/partners/links). Create a link for each channel you use.
+- [Your programs](/docs/partners/dashboard). Check applications and track your earnings.
+- [Withdrawals](/docs/partners/payouts). Read your balance and request a transfer.
+- [Stripe payments](/docs/tracking/stripe-payments). Choose how to report each payment.
+- [Server tracking](/docs/tracking/server). Send a purchase from your backend.
+- [API reference](/docs/api). Find request fields and response examples.
+- [Command line](/docs/cli). Test a referral from your terminal.
 
-<FeatureCards>
-  <FeatureCard icon="zap" title="Create your account" href="/docs/brand/quickstart/create-account">Start the advertiser setup flow.</FeatureCard>
-  <FeatureCard icon="book" title="See how it works" href="/docs/getting-started/how-it-works">Review the lifecycle from click to payout operations.</FeatureCard>
-  <FeatureCard icon="users" title="Become a partner" href="/docs/partners">Join a program from the Marketplace, share your referral link, and get paid.</FeatureCard>
-</FeatureCards>
+[Use an SDK](/docs/api/sdks) · [Connect an AI tool](/docs/ai/connect) · [Get an API key](/docs/brand/api-keys)
 
-Ready to start? [Create your program at affitor.com](https://affitor.com) and explore the dashboard before you commit to anything: $0/month, no setup cost, and each program's first $10,000 in partner-driven revenue is free.
+## Follow a workflow [#workflows]
+
+| I want to… | Start here | Check the result |
+| --- | --- | --- |
+| Prove my integration works | [Send a test chain](/docs/api/test-event) | [Check readiness](/docs/api/readiness) and review any remaining steps. |
+| Find a missing commission | [Trace the referral](/docs/tracking/diagnostics) | [Read the sale response](/docs/api/track-sale#response) before retrying. |
+| Understand a payment | [Follow a commission](/docs/brand/commissions) | [Check the withdrawal status](/docs/partners/payouts#history) if you’re the recipient. |
+| Introduce a brand to Affitor | [Get a referral link for Affitor](/docs/partners/links#refer-a-brand-to-affitor) | [Look up referral rewards](/docs/partners/referral-rewards). |
+
+New to affiliate programs? [See an example from first click to payout](/docs/how-it-works). If something went wrong, [find a fix](/docs/help).
+
+</HomeMarkdown>

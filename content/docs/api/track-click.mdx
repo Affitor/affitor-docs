@@ -1,0 +1,207 @@
+---
+title: "Track a click"
+description: "Send a landing URL to the click endpoint, try the reserved test link and save the click ID for a later signup."
+kind: reference
+last_updated: "2026-12-15"
+---
+
+Send the full landing URL to record a referral visit. Save the returned `click_id` so your app can connect a later signup or payment to this visit.
+
+**POST** `https://api.affitor.com/api/v1/track/click`
+
+A browser can call this endpoint without a key. If you already run the [Affitor tracker](/docs/tracking/clicks), it sends the click for you. Choose one way to record the visit to avoid counting it twice.
+
+## Test before you have a partner [#test-before-you-have-a-partner]
+
+Use the reserved code `affitor-test` and replace `42` with your program ID. Include the ID at the top level. Without it, the reserved link returns 400.
+
+Choose one language per visit. Save Node.js examples as `.mjs` files and run them with Node.js 18 or later. Both click examples use `fetch` because `trackClick` in `@affitor/sdk@2.1.5` omits `program_id` and `session_id`.
+
+<CodeGroup>
+
+```bash
+curl -sS -X POST https://api.affitor.com/api/v1/track/click \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "program_id": 42,
+    "affiliate_url": "https://example.com/?aff=affitor-test"
+  }'
+```
+
+```js
+const response = await fetch('https://api.affitor.com/api/v1/track/click', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    program_id: 42,
+    affiliate_url: "https://example.com/?aff=affitor-test"
+  })
+})
+console.log(response.status, await response.json())
+```
+
+```python
+import json
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+payload = {
+    "program_id": 42,
+    "affiliate_url": "https://example.com/?aff=affitor-test"
+}
+request = Request(
+    "https://api.affitor.com/api/v1/track/click",
+    method="POST",
+    data=json.dumps(payload).encode(),
+    headers={
+        "Content-Type": "application/json",
+    },
+)
+
+try:
+    with urlopen(request, timeout=15) as response:
+        print(response.status, json.load(response))
+except HTTPError as error:
+    print(error.code, error.read().decode())
+```
+
+</CodeGroup>
+
+```json
+{
+  "success": true,
+  "test_mode": true,
+  "message": "Test click recorded. No attribution cookie is set."
+}
+```
+
+This records a test visit for the program. It returns no `click_id`, creates no customer and sets no new referral cookie. A direct API call can update the test timestamp even if your page never loaded the tracker. To check the actual installation, [open the test link on your own site](/docs/tracking/test#test-click).
+
+For an isolated API event, send `{"additional_data":{"test_mode":true,"program_id":42}}` instead. That response has `data.eventId` and `data.test_mode`. Neither test supplies an ID for a live signup.
+
+## Record a partner visit [#record-a-partner-visit]
+
+Use the same method and JSON header. Replace the example values with your program ID and the visitor’s actual landing URL. A real partner code can record a live click.
+
+<CodeGroup>
+
+```bash
+curl -sS -X POST https://api.affitor.com/api/v1/track/click \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "program_id": 42,
+    "affiliate_url": "https://example.com/pricing?via=alex",
+    "page_url": "https://example.com/pricing",
+    "session_id": "visit_815"
+  }'
+```
+
+```js
+const response = await fetch('https://api.affitor.com/api/v1/track/click', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    program_id: 42,
+    affiliate_url: "https://example.com/pricing?via=alex",
+    page_url: "https://example.com/pricing",
+    session_id: "visit_815"
+  })
+})
+console.log(response.status, await response.json())
+```
+
+```python
+import json
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+payload = {
+    "program_id": 42,
+    "affiliate_url": "https://example.com/pricing?via=alex",
+    "page_url": "https://example.com/pricing",
+    "session_id": "visit_815"
+}
+request = Request(
+    "https://api.affitor.com/api/v1/track/click",
+    method="POST",
+    data=json.dumps(payload).encode(),
+    headers={
+        "Content-Type": "application/json",
+    },
+)
+
+try:
+    with urlopen(request, timeout=15) as response:
+        print(response.status, json.load(response))
+except HTTPError as error:
+    print(error.code, error.read().decode())
+```
+
+</CodeGroup>
+
+```json
+{
+  "success": true,
+  "click_id": "cust_18_1794744000000",
+  "partner_code": "alex",
+  "cookie_window_days": 60
+}
+```
+
+Store the returned ID as an opaque string, for example in a first-party `affitor_click_id` cookie. The response gives you the cookie lifetime in days. A direct HTTP client handles storage itself.
+
+## Request fields [#fields]
+
+<ParamList>
+
+<ParamField name="affiliate_url" type="string" requirement="conditional">
+
+Required for an ordinary click. Include the full URL with `?aff=` or `?via=`. The `aff` parameter takes precedence if both appear. `?ref=` alone does not identify an Affitor partner.
+
+</ParamField>
+
+<ParamField name="program_id" type="integer" requirement="conditional">
+
+Recommended for partner links. Use a positive program ID to restrict the lookup to this program. Required for the reserved test link.
+
+</ParamField>
+
+<ParamField name="existing_click_id" type="string">
+
+On a return visit through another partner, send the visitor’s previous ID for this program. Save the ID returned by the new request.
+
+</ParamField>
+
+<ParamField name="page_url, page_title, referrer_url, session_id" type="string">
+
+Optional page and session context. Avoid personal details in URLs and session IDs.
+
+</ParamField>
+
+<ParamField name="user_agent, screen_resolution, viewport_size, language, timezone" type="string">
+
+Optional browser context.
+
+</ParamField>
+
+<ParamField name="visitor_ip" type="string">
+
+For a server relay, send a valid visitor IP and the matching live program key as a Bearer token. Otherwise Affitor can fall back to the request IP.
+
+</ParamField>
+
+</ParamList>
+
+A second link can record a visit without changing the partner credited for a sale. See [how attribution works](/docs/api/attribution).
+
+## Resolve an error [#resolve-an-error]
+
+- **400**. Verify the URL, partner code and program ID. A link from another program will not match a scoped lookup.
+- **403**. Check that the program in the test request matches the authenticated program.
+- **410** with `link_disabled`. Stop using the link. Check the program, link and partner status.
+- **429**. Wait for `Retry-After`. The click limit is 60 requests per IP per minute.
+- **500 or timeout**. Check [tracking diagnostics](/docs/tracking/diagnostics) before resending a click that may already have been recorded.
+
+When the visitor creates an account, [send the click ID with the signup](/docs/api/track-lead).
+
+<NextStep title="Track a signup" href="/docs/api/track-lead" />

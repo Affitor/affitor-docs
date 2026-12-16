@@ -1,0 +1,67 @@
+---
+title: "Track sales from your server"
+description: "Report a confirmed sale from your server with the correct amount, tax and transaction ID. Reuse that ID on retries."
+kind: guide
+last_updated: "2026-12-15"
+---
+
+Use the Tracking API when your backend knows which orders have been paid. A checkout provider can notify your server by webhook, or your billing system can report a payment directly after it settles. Keep one reporting path per payment, including when [Stripe is connected](/docs/tracking/stripe-payments).
+
+## 1. Link the customer before payment [#1-link-the-customer-before-payment]
+
+[Capture the referral click](/docs/tracking/clicks). When you create an account, [send the signup](/docs/api/track-lead) with its `click_id` and a stable `customer_key` from your database. Keep the same key on the billing account.
+
+For guest checkout, save the original click ID with the order. A payment webhook can arrive after the buyer closes the tab. Your server can send that ID even if the buyer never created an account.
+
+## 2. Verify the endpoint [#2-verify-the-endpoint]
+
+Set your [program key](/docs/brand/api-keys) in the server environment. Keep `livemode: false` for this test. This example records a $49.99 test sale with $4.00 tax included.
+
+```bash
+curl -X POST https://api.affitor.com/api/v1/track/sale \
+  -H "Authorization: Bearer ${AFFITOR_API_KEY:?Set your program key}" \
+  -H 'Content-Type: application/json' \
+  -d '{"livemode":false,"amount_cents":4999,"tax_cents":400,"currency":"USD"}'
+```
+
+Check `data.test_mode: true` and save `data.eventId`. Open **Tracking → Count sales**. A test sale can change the status to **Receiving sales** and the **Server API** row to **Received**. Verify [attribution separately](/docs/tracking/test).
+
+## 3. Report confirmed payments [#3-report-confirmed-payments]
+
+Verify the provider’s webhook signature and environment. Wait for a successful payment with a positive amount. A redirect to a success page or an open invoice is insufficient.
+
+For a live [sale request](/docs/api/track-sale), use your live program key and real order values. Build the body on the server.
+
+```json
+{
+  "transaction_id": "order_1048",
+  "customer_key": "customer_031",
+  "amount_cents": 4999,
+  "tax_cents": 400,
+  "currency": "USD",
+  "product_id": "pro_monthly"
+}
+```
+
+Send the discounted item total including item tax in the currency’s minor units. Report item tax separately in the same units. Exclude shipping and its tax from both fields. If your program has product rules, pass the product ID those rules match.
+
+## 4. Reconcile the outcome [#4-reconcile-the-outcome]
+
+| Response | Action |
+| --- | --- |
+| Sale and commission IDs | Store both against the payment. Approval and payout come later. |
+| Sale ID, null commission ID and `money_status` | Keep the sale for pricing reconciliation. |
+| `attributed: false` | Record the reason and stop. No sale was created. |
+| 400 · `no_attribution` | Check that the key or click belongs to this program. |
+| 409 · `duplicate_transaction` | Reconcile the original order. A null `error.details.sale_id` leaves the earlier sale unconfirmed for this program. |
+| Timeout, 429 or 5xx | Retry with the same transaction ID. Follow `Retry-After` when provided. |
+
+## 5. Handle refunds [#5-handle-refunds]
+
+Check the [90-day window](/docs/brand/commissions#refund-handling) first. For later events, [request manual review](/docs/help/contact) instead of calling the refund endpoint.
+
+[Report a refund](/docs/api/track-refund) against the original transaction ID. Give each refund its own `refund_id` and send only the amount refunded for the items, including their refunded tax. Exclude any shipping and shipping tax you left out of the original sale. Omit the amount only to refund the full remaining balance.
+
+An eligible pending commission can keep a reduced amount after a partial refund. Earlier commissions or programs without that treatment can show `refunded` instead. Check the resulting status and amount before reconciling [partner earnings](/docs/brand/commissions).
+
+<NextStep title="Verify your tracking setup" href="/docs/tracking/test" />
