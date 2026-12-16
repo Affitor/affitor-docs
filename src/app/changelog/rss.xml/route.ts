@@ -1,7 +1,7 @@
 import { statSync } from 'node:fs';
 import { join } from 'node:path';
 import { marked } from 'marked';
-import { CHANGELOG_SUB, CHANGELOG_URL, bannerSrc, entrySlug, entryUrl, preamble, sortedEntries, type Entry } from '@/lib/changelog';
+import { CHANGELOG_SUB, CHANGELOG_URL, bannerSrc, entrySlug, entryUrl, originalSlug, preamble, sortedEntries, type Entry } from '@/lib/changelog';
 import { SITE_URL } from '@/lib/site';
 
 // Built once per deploy: the entry bodies are read from disk at build time.
@@ -38,7 +38,7 @@ export async function GET() {
       return `<item>
 <title>${esc(entry.title)}</title>
 <link>${url}</link>
-<guid isPermaLink="true">${url}</guid>
+<guid isPermaLink="true">${CHANGELOG_URL}/${originalSlug(entry)}</guid>
 <pubDate>${new Date(`${entry.date}T12:00:00Z`).toUTCString()}</pubDate>
 <category>${entry.type}</category>
 <description>${esc(entry.description)}</description>

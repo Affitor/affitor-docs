@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Spot } from './spot';
 import { Card } from '@/components/changelog/parts';
 import { ChangelogList } from '@/components/changelog/list';
 import { CHANGELOG_SUB, CHANGELOG_TITLE, CHANGELOG_URL, PAGE_SIZE, entryUrl, indexOrder, isPinned, sortedEntries, surfaceLabel, todayPT } from '@/lib/changelog';
@@ -48,7 +49,9 @@ function jsonLd() {
 export function IndexView() {
   const today = todayPT();
   const seen = new Set<string>();
-  const rows = indexOrder(today).map((entry) => {
+  const entries = indexOrder(today);
+  const months = [...new Set(entries.map(entry => entry.date.slice(0, 7)))].sort().reverse();
+  const rows = entries.map((entry) => {
     const anchor = !seen.has(entry.date);
     seen.add(entry.date);
     return <Card key={entry.info.path} entry={entry} pinned={isPinned(entry, today)} anchor={anchor} />;
@@ -59,14 +62,13 @@ export function IndexView() {
       {/* eslint-disable-next-line react/no-danger -- server-rendered schema; `<` escaped */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd() }} />
       <div className="cl-hero">
-        <h1>{CHANGELOG_TITLE}</h1>
-        <p className="cl-sub">{CHANGELOG_SUB}</p>
-        <div className="cl-links">
-          <a href="/changelog/rss.xml">RSS</a>
-          <a href="/changelog.md">Markdown for agents</a>
+        <div>
+          <h1>{CHANGELOG_TITLE}</h1>
+          <p className="cl-sub">{CHANGELOG_SUB}</p>
         </div>
+        <Spot name="start-guide" />
       </div>
-      <ChangelogList surfaces={SURFACES} pageSize={PAGE_SIZE}>
+      <ChangelogList months={months} surfaces={SURFACES} pageSize={PAGE_SIZE}>
         {rows}
       </ChangelogList>
     </main>

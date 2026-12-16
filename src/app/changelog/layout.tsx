@@ -1,12 +1,19 @@
 import type { ReactNode } from 'react';
+import localFont from 'next/font/local';
+import { ChangelogShell } from '@/components/changelog/shell';
+import { SiteFooter } from '@/components/site-footer';
 import '@/components/changelog/changelog.css';
-import { BlogShell } from '@/components/blog/blog-shell';
 
-/** affitor.com/changelog wears the marketing shell of the blog zone, not docs chrome. */
+const sans = localFont({ src: '../../components/changelog/fonts/Geist.woff2', weight: '100 900', variable: '--cl-sans' });
+const mono = localFont({ src: '../../components/changelog/fonts/GeistMono.woff2', weight: '100 900', variable: '--cl-mono', preload: false });
+
 export default function ChangelogLayout({ children }: { children: ReactNode }) {
   return (
-    <BlogShell>
-      <div className="cl">{children}</div>
-    </BlogShell>
+    <div className={`${sans.variable} ${mono.variable}`}>
+      <ChangelogShell>
+        <div className="cl">{children}</div>
+        <SiteFooter />
+      </ChangelogShell>
+    </div>
   );
 }
