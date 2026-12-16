@@ -22,7 +22,9 @@ const { outputText } = ts.transpileModule(readFileSync(file, 'utf8'), {
 const mod = { exports: {} };
 // The committed twin list the middleware imports (scripts/gen-llms.js writes it).
 const TWIN_PAGES = JSON.parse(readFileSync(join(ROOT, 'src/generated/markdown-twins.json'), 'utf8'));
+const CHANGELOG_REDIRECTS = require('./src/lib/changelog-redirects.json');
 const localRequire = (id) => {
+  if (id === '@/lib/changelog-redirects.json') return CHANGELOG_REDIRECTS;
   if (id === '@/lib/posthog') return { POSTHOG_PUBLIC_KEY: 'phc_test' };
   if (id === '@/generated/markdown-twins.json') return TWIN_PAGES;
   return require(id);
@@ -111,6 +113,21 @@ function mode(value, fn) {
 
 const DOCS = 'docs.affitor.com';
 const PROXIES = ['affitor-docs.vercel.app', 'affitor.com', 'affitor-docs-git-x-affitor.vercel.app'];
+
+check('changelog renames have unique live destinations and redirect in one hop', () => {
+  const pairs = Object.entries(CHANGELOG_REDIRECTS);
+  assert.equal(new Set(Object.values(CHANGELOG_REDIRECTS)).size, pairs.length, 'duplicate changelog destination');
+  for (const [old, current] of pairs) {
+    assert.ok(!TWIN_PAGES.includes(`/changelog/${old}`), `old slug still published: ${old}`);
+    assert.ok(TWIN_PAGES.includes(`/changelog/${current}`), `unknown slug: ${current}`);
+    for (const suffix of ['', '.md']) {
+      const path = `/changelog/${old}${suffix}?ref=a%2Fb&ref=b`;
+      const target = path.replace(old, current);
+      redirects(DOCS, path, `https://affitor.com${target}`)();
+      redirects(PROXIES[0], path, `https://${PROXIES[0]}${target}`)();
+    }
+  }
+});
 
 // Same in every mode: blog pages, moved files, other files, proxy hosts.
 function invariants() {

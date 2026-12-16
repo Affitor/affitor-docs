@@ -1,5 +1,7 @@
 import { existsSync } from 'node:fs';
+import { imageSizeFromFile } from 'image-size/fromFile';
 import { join } from 'node:path';
+import { Demo, ZoomImage } from './viewer';
 
 /** "/a/shot.png" + "dark" -> "/a/shot-dark.png" */
 function variant(src: string, suffix: string) {
@@ -9,6 +11,33 @@ function variant(src: string, suffix: string) {
 
 const inPublic = (path: string) => existsSync(join(process.cwd(), 'public', path));
 const THEMES = ['light', 'dark'] as const;
+
+// Reserve the original aspect ratio before lazy images load, including on a date jump.
+async function dimensions(src: string) {
+  if (!inPublic(src)) return {};
+  const { width, height } = await imageSizeFromFile(join(process.cwd(), 'public', src));
+  return { width, height };
+}
+
+export async function Still({ src, alt, themed = false }: { src: string; alt: string; themed?: boolean }) {
+  const sources = themed ? THEMES : [null];
+  return (
+    <ZoomImage alt={alt}>
+      {await Promise.all(sources.map(async theme => {
+        const desktop = theme ? variant(src, theme) : src;
+        const phone = theme && variant(src, `phone-${theme}`);
+        return (
+          <picture key={desktop} className={theme ? `cl-${theme}` : undefined}>
+            {phone && inPublic(phone) && (
+              <source media="(max-width: 640px)" srcSet={phone} {...await dimensions(phone)} />
+            )}
+            <img src={desktop} {...await dimensions(desktop)} alt={alt} loading="lazy" decoding="async" />
+          </picture>
+        );
+      }))}
+    </ZoomImage>
+  );
+}
 
 /**
  * <Media src="/docs/changelog/<slug>/shot.png" alt="..." /> in a changelog entry.
@@ -24,30 +53,10 @@ export function Media({ src, alt, caption, todo }: { src?: string; alt?: string;
   const video = src.endsWith('.mp4');
   return (
     <figure className="cl-media">
-      {THEMES.map((theme) =>
-        video ? (
-          <video
-            key={theme}
-            className={`cl-${theme}`}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="none"
-            poster={variant(src, theme).replace(/\.mp4$/, '.poster.png')}
-            aria-label={alt}
-          >
-            <source src={variant(src, theme)} type="video/mp4" />
-          </video>
-        ) : (
-          <picture key={theme} className={`cl-${theme}`}>
-            {inPublic(variant(src, `phone-${theme}`)) ? (
-              <source media="(max-width: 640px)" srcSet={variant(src, `phone-${theme}`)} />
-            ) : null}
-            {/* eslint-disable-next-line @next/next/no-img-element -- themed pair; next/image cannot swap by class */}
-            <img src={variant(src, theme)} alt={alt} loading="lazy" decoding="async" />
-          </picture>
-        ),
+      {video ? (
+        THEMES.map((theme) => <Demo key={theme} theme={theme} src={variant(src, theme)} alt={alt} />)
+      ) : (
+        <Still src={src} alt={alt} themed />
       )}
       {caption ? <figcaption>{caption}</figcaption> : null}
     </figure>

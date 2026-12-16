@@ -22,6 +22,9 @@ const HEADING_ID = /^(#{1,6} .*?)[ \t]*\[#[a-z][a-z0-9-]*\][ \t]*$/gm;
 const DOC_KINDS = ['concept', 'quickstart', 'guide', 'reference', 'terms', 'explainer', 'faq'];
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 const read = (path) => readFileSync(path, 'utf8');
+const redirects = JSON.parse(read(join(ROOT, 'src/lib/changelog-redirects.json')));
+const originalSlugs = new Map(Object.entries(redirects).map(([old, current]) => [current, old]));
+const originalSlug = (slug) => originalSlugs.get(slug) ?? slug;
 // The .md twin URL: the docs landing (/docs) has /docs/index.md, every other page <url>.md.
 const markdownUrl = (page) => (page.id === 'index' ? `${SITE}/index.md` : `${page.url}.md`);
 const json = (path) => JSON.parse(read(path));
@@ -300,7 +303,8 @@ function changelogInventory() {
     return Object.keys(kept).length ? kept : undefined;
   };
   const entryMedia = (e, body) => {
-    const banner = e.banner ? (some({ light: published(`/docs/changelog/${e.slug}/banner-light.png`), dark: published(`/docs/changelog/${e.slug}/banner-dark.png`) }) ?? null) : null;
+    const dir = `/docs/changelog/${originalSlug(e.slug)}`;
+    const banner = e.banner ? (some({ light: published(`${dir}/banner-light.png`), dark: published(`${dir}/banner-dark.png`) }) ?? null) : null;
     const images = [];
     const videos = [];
     for (const m of body.matchAll(/<Media\s+([^>]*?)\/>|!\[([^\]]*)\]\((\/[^)\s]+)\)/g)) {
@@ -360,7 +364,7 @@ function changelogInventory() {
     assert.equal(data.raw.includes('\u2014'), false, `${where}: em dash in a changelog entry`);
     assert.doesNotMatch(data.raw, /<Media\b[^>]*\btodo=/, `${where}: media placeholder left`);
     const media = [...data.raw.matchAll(/<Media\b[^>]*\bsrc="([^"]+)"/g)].map((m) => m[1]);
-    if (data.banner) media.push(`/docs/changelog/${slug}/banner.png`);
+    if (data.banner) media.push(`/docs/changelog/${originalSlug(slug)}/banner.png`);
     for (const src of media) {
       for (const theme of ['light', 'dark']) {
         const file = variant(src, theme);
@@ -377,7 +381,7 @@ function changelogInventory() {
     e.learnMore = href ? (href.startsWith('/') ? `${ORIGIN}${href}` : href) : (data.context?.cta?.url ?? null);
     e.media = entryMedia(e, body);
     return e;
-  }).sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+  }).sort((a, b) => b.date.localeCompare(a.date) || originalSlug(a.slug).localeCompare(originalSlug(b.slug)));
   assert.ok(entries.length, 'Changelog source is empty');
 
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
@@ -406,6 +410,14 @@ function changelogInventory() {
 function checkChangelogData(entries, artifact) {
   const pack = read(join(ROOT, 'content/changelog/_context.md'));
   assert.equal(artifact('/changelog/context.md', 'text/markdown'), pack, '/changelog/context.md differs from content/changelog/_context.md');
+  const rss = artifact('/changelog/rss.xml', 'application/rss+xml');
+  const items = [...rss.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((match) => match[1]);
+  assert.equal(items.length, entries.length, 'RSS must include every changelog entry');
+  entries.forEach((entry, i) => {
+    const guid = `${ORIGIN}/changelog/${originalSlug(entry.slug)}`;
+    assert.ok(items[i].includes(`<link>${entry.url}</link>`), `RSS link for ${entry.slug}`);
+    assert.ok(items[i].includes(`<guid isPermaLink="true">${guid}</guid>`), `RSS GUID for ${entry.slug}`);
+  });
   const feed = JSON.parse(artifact('/changelog.json', 'application/json'));
   assert.match(feed.generated_at, /^\d{4}-\d{2}-\d{2}T/, '/changelog.json: generated_at');
   assert.equal(feed.global.context_url, `${ORIGIN}/changelog/context.md`, '/changelog.json: global.context_url');
@@ -662,6 +674,12 @@ function main() {
     assert.equal(corpus.indexOf(twin, position + twin.length), -1, `${page.id}: duplicate twin in llms-full.txt`);
     corpus = corpus.slice(0, position) + corpus.slice(position + twin.length);
     if (page.type === 'doc') checkHtml(page, new URL(page.url).pathname);
+    if (page.entry) {
+      const html = read(join(APP, `${page.id}.html`));
+      for (const [, id] of html.matchAll(/\sid="([^"]+)"/g)) {
+        assert.doesNotMatch(id, /\s/, `${page.id}: spaces in HTML id ${id} break ARIA references`);
+      }
+    }
     if (page.id === 'blog') checkBlogIndexHtml(page);
     console.log(`PASS ${page.id}: twin, source body, sitemap dates, full corpus${page.type === 'doc' ? ', HTML and canonical' : page.id === 'blog' ? ', twin link and CollectionPage' : ''}`);
   }

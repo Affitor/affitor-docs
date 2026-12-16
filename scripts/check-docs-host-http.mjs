@@ -73,6 +73,12 @@ const ALWAYS = [
   [DOCS, '/changelog.json', 301, 'https://affitor.com/changelog.json'],
   [DOCS, '/changelog/context.md', 301, 'https://affitor.com/changelog/context.md'],
   [DOCS, '/changelog/rss.xml', 301, 'https://affitor.com/changelog/rss.xml'],
+  [PROXY, '/changelog/improvements-2026-12-13?ref=feed', 301, '/changelog/program-setup-checks?ref=feed'],
+  [PROXY, '/changelog/improvements-2026-12-13.md', 301, '/changelog/program-setup-checks.md'],
+  [PROXY, '/changelog/improvements-2026-12-13', 301, '/changelog/program-setup-checks', undefined, REDIRECT_MD],
+  [DOCS, '/changelog/improvements-2026-12-13.md', 301, 'https://affitor.com/changelog/program-setup-checks.md'],
+  [PROXY, '/changelog/program-setup-checks', 200, null, 'text/html'],
+  [PROXY, '/changelog/program-setup-checks.md', 200, null, 'text/markdown'],
   [PROXY, '/changelog/no-such-entry', 404, null],
   [PROXY, '/docs/changelog', 301, 'https://affitor.com/changelog'],
   // The Refer Program terms moved to affitor.com/legal/refer-program (16/10/2026).
