@@ -1,0 +1,41 @@
+---
+title: "Set your commission rules"
+description: "Set a one-time, recurring or lifetime commission. Work out how product rules and repeat purchases affect the reward."
+kind: guide
+last_updated: "2026-12-15"
+---
+
+To pay 25% on qualifying payments for six months, choose **Recurring**, enter **25** in **Rate** and **6** in **For**. A $100 eligible payment earns the partner $25. A six-month term can cover fewer than six monthly payments if the customer waits to subscribe.
+
+## Save a reward [#save-a-reward]
+
+1. As an Owner or Admin, open **Commission** during setup. For an existing group, open **Groups**, choose the group and select **Rewards**. Start with **Default** if you want to check your standard offer.
+2. Use **Revenue share** and **Percent** where those fields appear. The form pays a percentage of eligible sales. A disabled **CPL** or **Fixed amount** option cannot be saved.
+3. Select **Type** and enter the percentage. For **Recurring**, enter a whole number from 1 to 36 months.
+4. Check the example payment, then select **Continue** in setup or **Save** in settings. Reopen the group to check the saved rate and duration. If the **Commission** page shows existing terms, select **Set new terms** to replace them.
+
+## Choose how long a partner earns from one customer [#choose-how-long-a-partner-earns-from-one-customer]
+
+| Type | Which payments count |
+| --- | --- |
+| One-time | The first eligible purchase within the scope of the rule. See the two-product example below. |
+| Recurring | Eligible payments within the specified number of months from the customer's first recorded interaction, typically their first click. |
+| Lifetime | Eligible payments without a month limit on this rule. |
+
+For example, a customer first clicks on January 10 and pays on March 10. With six months of recurring rewards, a July 11 renewal falls outside the term. The first payment did not restart the clock.
+
+**Attribution window** controls when a referral can qualify. **Hold period** gives you time to review an earned commission. Neither sets how many renewals earn a reward.
+
+## What happens when a customer switches plans? [#product-rules]
+
+Check **Rewards** for **Paid by product rules**. In this case, program-wide rules price sales across groups. For rules active at the sale time, an exact price takes priority, followed by product plus billing interval, product alone, then interval alone.
+
+For example, a monthly plan may match a product rule at 20%. Switching to an annual price with its own 25% rule uses 25% for an eligible payment on that price. A missing product and price, no active match or a tie for best match can put the sale **On hold**. Check the identifiers sent with the payment before assuming the group rate applies.
+
+**One-time rewards.** On older one-time rules, a blank duration still means one qualifying payment. Only a lifetime rule leaves the number of months unlimited. If a one-time reward applies once per customer in the program, a second product earns no second reward. Older product-based rules can count the first paid purchase of A and B separately. At 25% on $100 purchases of A, A and B, that older calculation gives $25, $0 and $25. It needs product identifiers to distinguish A from B.
+
+## Check a change [#check-a-change]
+
+Compare **Version history** where available with the sale date. A new rate can affect later renewals. Changing a group's terms or its default duration leaves previously recorded commissions in place. Extending an individual partner's duration can recalculate eligible $0 commissions from an expired term. Check [Commissions](/docs/brand/commissions) before promising a specific amount.
+
+<NextStep title="Follow a commission from sale to payout" href="/docs/brand/commissions" />

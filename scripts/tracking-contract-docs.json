@@ -2,98 +2,34 @@
   "about": "What the docs say about the tracking contract (values: public/docs/openapi.yaml info.x-affitor-contract), checked by scripts/tracking-contract.mjs inside scripts/check-agent-surface.mjs. files: per file, how many window statements it makes and which value each states (near: a pattern on the statement, for files that state two rules); a new window statement anywhere in the docs, blog, skill.md or openapi.yaml fails as unlisted until it is added here. elsewhere: window statements about something else (a competitor's sentence or table cell, a sample program, the category default), each blanked by its exact span with a count per file, so Affitor's statements next to them are still read. pins: statements the window scan cannot read, with the value they must state. outside_docs: contract rules the docs do not state, and why.",
   "files": [
     {
-      "file": "content/docs/api-reference/attribution.mdx",
+      "file": "content/docs/api/attribution.mdx",
+      "rule": "attribution_window_default_days",
+      "count": 2,
+      "why": "The default and the worked example are here. The maximum in the same sentence has its own pin."
+    },
+    {
+      "file": "content/docs/api/track-click.mdx",
+      "rule": "attribution_window_default_days",
+      "count": 1,
+      "why": "The click response exposes cookie_window_days."
+    },
+    {
+      "file": "content/docs/api/track-sale.mdx",
+      "rule": "attribution_window_default_days",
+      "count": 1,
+      "why": "The expired-window response names window_days. Its separate example measures how late a click was."
+    },
+    {
+      "file": "content/docs/cli/commands.mdx",
       "rule": "attribution_window_max_days",
       "count": 1,
-      "near": "lifetime \\(1–\\d+ days\\)"
-    },
-    {
-      "file": "content/docs/api-reference/attribution.mdx",
-      "rule": "attribution_window_default_days",
-      "count": 4
-    },
-    {
-      "file": "content/docs/api-reference/errors.mdx",
-      "rule": "attribution_window_max_days",
-      "count": 2,
-      "near": "from 1 to \\d+"
-    },
-    {
-      "file": "content/docs/api-reference/errors.mdx",
-      "rule": "attribution_window_default_days",
-      "count": 3
-    },
-    {
-      "file": "content/docs/api-reference/sdks.mdx",
-      "rule": "attribution_window_default_days",
-      "count": 1
-    },
-    {
-      "file": "content/docs/api-reference/track-click.mdx",
-      "rule": "attribution_window_default_days",
-      "count": 1
-    },
-    {
-      "file": "content/docs/api-reference/track-sale.mdx",
-      "rule": "attribution_window_default_days",
-      "count": 1
+      "why": "The CLI range precedes the default in one row. The published default has a separate pin."
     },
     {
       "file": "content/blog/affiliate-marketplace-levels.mdx",
       "rule": "attribution_window_max_days",
       "count": 2,
       "near": "1 to \\d+ days"
-    },
-    {
-      "file": "content/docs/brand/marketplace-levels.mdx",
-      "rule": "attribution_window_max_days",
-      "count": 1,
-      "near": "1 to \\d+ days"
-    },
-    {
-      "file": "content/docs/brand/marketplace-levels.mdx",
-      "rule": "attribution_window_default_days",
-      "count": 1
-    },
-    {
-      "file": "content/docs/brand/tracking/payment-tracking-stripe.mdx",
-      "rule": "attribution_window_default_days",
-      "count": 1
-    },
-    {
-      "file": "content/docs/brand/tracking/tracking-overview.mdx",
-      "rule": "attribution_window_default_days",
-      "count": 1
-    },
-    {
-      "file": "content/docs/faq/index.mdx",
-      "rule": "attribution_window_default_days",
-      "count": 1
-    },
-    {
-      "file": "content/docs/getting-started/how-it-works.mdx",
-      "rule": "attribution_window_default_days",
-      "count": 2
-    },
-    {
-      "file": "content/docs/support/glossary.mdx",
-      "rule": "attribution_window_default_days",
-      "count": 2
-    },
-    {
-      "file": "content/docs/brand/quickstart/setup-program.mdx",
-      "rule": "attribution_window_max_days",
-      "count": 1
-    },
-    {
-      "file": "content/docs/brand/cli/quickstart.mdx",
-      "rule": "cli_published.attribution_window_default_days",
-      "count": 2
-    },
-    {
-      "file": "content/docs/brand/cli/commands.mdx",
-      "rule": "cli_published.attribution_window_default_days",
-      "count": 1
     },
     {
       "file": "public/docs/openapi.yaml",
@@ -138,24 +74,70 @@
   ],
   "elsewhere": [
     {
+      "file": "content/docs/ai/mcp.mdx",
+      "match": "window is the last 30 days",
+      "why": "Default date span for an MCP report."
+    },
+    {
+      "file": "content/docs/ai/mcp.mdx",
+      "match": "window, keep the range to 366 days or fewer",
+      "why": "Maximum date span for an MCP report."
+    },
+    {
+      "file": "content/docs/api/track-sale.mdx",
+      "match": "In this example the click was 15 days too old",
+      "why": "The elapsed time beyond the attribution limit in the sample response."
+    },
+    {
+      "file": "content/docs/partners/referral-rewards.mdx",
+      "match": "30 days before signup",
+      "why": "The separate Refer a brand program uses signup first and first program creation only as a fallback."
+    },
+    {
+      "file": "content/docs/partners/referral-rewards.mdx",
+      "match": "30 days before the person creates their first program",
+      "why": "The separate Refer a brand program uses signup first and first program creation only as a fallback."
+    },
+    {
+      "file": "content/docs/api/sdks.mdx",
+      "match": "90-day window",
+      "why": "Terms of Service section 4.6 measures commission reversals from payment, independently of click attribution."
+    },
+    {
+      "file": "content/docs/api/track-refund.mdx",
+      "match": "90-day window",
+      "why": "Terms of Service section 4.6 measures commission reversals from payment, independently of click attribution."
+    },
+    {
+      "file": "content/docs/brand/commissions.mdx",
+      "match": "90-day window",
+      "why": "Terms of Service section 4.6 measures commission reversals from payment, independently of click attribution.",
+      "count": 2
+    },
+    {
+      "file": "content/docs/partners/payouts.mdx",
+      "match": "90-day reversal window",
+      "why": "Terms of Service section 4.6 measures commission reversals from payment, independently of click attribution."
+    },
+    {
+      "file": "content/docs/tracking/server.mdx",
+      "match": "90-day window",
+      "why": "Terms of Service section 4.6 measures commission reversals from payment, independently of click attribution."
+    },
+    {
+      "file": "content/docs/tracking/subscriptions.mdx",
+      "match": "90-day window",
+      "why": "Terms of Service section 4.6 measures commission reversals from payment, independently of click attribution."
+    },
+    {
+      "file": "content/docs/tracking/connect-stripe.mdx",
+      "match": "window is 10 minutes",
+      "why": "Time to finish connecting the Stripe account."
+    },
+    {
       "file": "public/docs/openapi.yaml",
       "match": "^x-affitor-contract: \\{.*\\}$",
       "why": "The contract values themselves."
-    },
-    {
-      "file": "content/docs/api-reference/errors.mdx",
-      "match": "window resets in 42",
-      "why": "A rate-limit window in seconds."
-    },
-    {
-      "file": "content/docs/brand/cli/quickstart.mdx",
-      "match": "--cookie-duration 90",
-      "why": "An example command passing the window explicitly."
-    },
-    {
-      "file": "content/docs/partners/quickstart/find-and-join-programs.mdx",
-      "match": "\\*\\*Cookie window\\*\\* \\(30",
-      "why": "A marketplace filter threshold."
     },
     {
       "file": "content/blog/agent-commerce-attribution-layer.mdx",
@@ -285,27 +267,125 @@
   ],
   "pins": [
     {
-      "file": "content/docs/api-reference/attribution.mdx",
+      "file": "content/docs/api/attribution.mdx",
       "rule": "attribution_window_max_days",
-      "match": "^\\| Attribution window \\| `\\d+` days \\| 1 – (\\d+) \\|",
+      "match": "attribution window defaults to \\d+ days and can range from 1 to (\\d+)",
       "count": 1,
-      "why": "The maximum sits in its own cell of the settings table."
+      "why": "This sentence now contains both the default and maximum."
     },
     {
-      "file": "content/docs/api-reference/track-lead.mdx",
+      "file": "content/docs/cli/commands.mdx",
+      "rule": "cli_published.attribution_window_default_days",
+      "match": "`--cookie-duration` \\| 1 to \\d+ days\\. Defaults to (\\d+)\\.",
+      "count": 1,
+      "why": "The option table states the CLI default after its maximum."
+    },
+    {
+      "file": "content/docs/api/track-lead.mdx",
       "rule": "lead_mode_default",
       "expect": {
-        "server_required": "\\*\\*Every program requires server-verified leads\\*\\* \\(`server_required`\\) unless it is explicitly set to allow browser leads \\(`browser_allowed`\\)"
+        "server_required": "With the default `server_required` policy"
       },
       "count": 1
     },
     {
-      "file": "content/docs/brand/tracking/lead-tracking-signup.mdx",
+      "file": "content/docs/api/track-lead.mdx",
+      "presence": "Explicit browser opt-in",
+      "match": "Only programs explicitly using `browser_allowed` can confirm the signup from the browser alone\\.",
+      "count": 1
+    },
+    {
+      "file": "content/docs/tracking/signups.mdx",
       "rule": "lead_mode_default",
       "expect": {
-        "server_required": "Every program requires \\*\\*server-verified\\*\\* leads \\(`server_required`\\) unless it is explicitly set to allow browser leads \\(`browser_allowed`\\)"
+        "server_required": "Only programs that explicitly allow browser leads can confirm directly in the browser\\."
       },
       "count": 1
+    },
+    {
+      "file": "content/docs/api/track-refund.mdx",
+      "rule": "refund_zero_on_v2",
+      "expect": {
+        "rejected": "For these sales with a commission, zero, null, negative or fractional values return 400\\."
+      },
+      "count": 1,
+      "why": "One sentence in the refund reference covers all invalid values, including zero."
+    },
+    {
+      "file": "content/docs/api/sdks.mdx",
+      "rule": "refund_zero_on_v2",
+      "expect": {
+        "rejected": "with a commission to reverse, a zero amount returns HTTP 400\\."
+      },
+      "count": 1
+    },
+    {
+      "file": "content/docs/brand/api-keys.mdx",
+      "rule": "key_operations_tracking_only",
+      "match": "\\*\\*Tracking only\\*\\* \\| Send tracking events, including ([^.]+)\\.",
+      "set": "operations",
+      "count": 1
+    },
+    {
+      "file": "content/docs/brand/api-keys.mdx",
+      "rule": "key_operations_full",
+      "minus": "key_operations_tracking_only",
+      "match": "It can't read ([^.]+) checks\\.",
+      "set": "operations",
+      "count": 1
+    },
+    {
+      "file": "content/docs/brand/api-keys.mdx",
+      "presence": "Owners or admins manage program keys",
+      "match": "An Owner or Admin can manage keys in the table\\.",
+      "count": 1
+    },
+    {
+      "file": "content/docs/cli/index.mdx",
+      "presence": "Existing programs use their key, while init creates a new program",
+      "match": "Skip `init`, which creates a new program\\.",
+      "count": 1
+    },
+    {
+      "file": "content/docs/cli/commands.mdx",
+      "presence": "Owner or admin replaces a lost key rather than init",
+      "match": "ask an Owner or Admin to \\[replace it\\]\\(/docs/brand/api-keys\\) instead of running `init`\\.",
+      "count": 1
+    },
+    {
+      "file": "content/docs/ai/mcp.mdx",
+      "rule": "mcp_selected_programs_max",
+      "match": "You can select up to (\\d+) programs\\.",
+      "count": 1,
+      "why": "The hosted MCP scope rules live in one reference for all clients. CLI setup describes a separate local connection."
+    },
+    {
+      "file": "content/docs/ai/mcp.mdx",
+      "rule": "cli_published.version",
+      "match": "(?:npx affitor@|Affitor CLI )(\\d+\\.\\d+\\.\\d+)",
+      "count": 1,
+      "why": "The reference names the CLI release that launches the local MCP package."
+    },
+    {
+      "file": "content/docs/cli/agent-setup.mdx",
+      "rule": "cli_published.version",
+      "match": "(?:npx affitor@|Affitor CLI )(\\d+\\.\\d+\\.\\d+)",
+      "count": 6,
+      "why": "The version appears in the introduction and each of five commands."
+    },
+    {
+      "file": "content/docs/cli/commands.mdx",
+      "rule": "cli_published.version",
+      "match": "(?:npx affitor@|Affitor CLI )(\\d+\\.\\d+\\.\\d+)",
+      "count": 8,
+      "why": "The reference names the version and shows seven invocations, including the restored base override."
+    },
+    {
+      "file": "content/docs/cli/index.mdx",
+      "rule": "cli_published.version",
+      "match": "(?:npx affitor@|Affitor CLI )(\\d+\\.\\d+\\.\\d+)",
+      "count": 7,
+      "why": "The quickstart pins each executable example."
     },
     {
       "file": "public/docs/skill.md",
@@ -324,96 +404,12 @@
       "count": 1
     },
     {
-      "file": "content/docs/api-reference/track-refund.mdx",
-      "rule": "refund_zero_on_v2",
-      "expect": {
-        "rejected": "`0` is rejected with `400 invalid_request`|`0`, `null`, negative values and non-integers return `400 invalid_request`|for a new sale is not a positive integer \\(including `0`\\)"
-      },
-      "count": 3
-    },
-    {
       "file": "public/docs/openapi.yaml",
       "rule": "refund_zero_on_v2",
       "expect": {
         "rejected": "not a positive integer \\(including 0\\) returns invalid_request"
       },
       "count": 1
-    },
-    {
-      "file": "content/docs/api-reference/sdks.mdx",
-      "rule": "refund_zero_on_v2",
-      "expect": {
-        "rejected": "Do not pass `0`: for a sale recorded from November 5, 2026 \\(16:00 UTC\\) with a commission to reverse, it answers `400` and nothing is refunded"
-      },
-      "count": 1
-    },
-    {
-      "file": "content/docs/brand/api-keys.mdx",
-      "rule": "key_operations_tracking_only",
-      "match": "\\*\\*Tracking only\\*\\* sends ([^;]+);",
-      "set": "operations",
-      "count": 1
-    },
-    {
-      "file": "content/docs/brand/api-keys.mdx",
-      "rule": "key_operations_full",
-      "minus": "key_operations_tracking_only",
-      "match": "; the ([^;]+?) answer `403 insufficient_key_permission` to it",
-      "set": "operations",
-      "count": 1
-    },
-    {
-      "file": "content/docs/brand/api-keys.mdx",
-      "presence": "Key recovery: only an owner or admin creates or rotates a key",
-      "match": "Only an owner or admin of the program can create or rotate a key\\.",
-      "count": 1
-    },
-    {
-      "file": "content/docs/brand/cli/quickstart.mdx",
-      "presence": "Key recovery: an owner or admin creates or rotates the key; init never replaces one",
-      "match": "ask an owner or admin of the program to create or rotate a key in \\*\\*Program settings › Developers › API keys\\*\\*\\. `npx affitor init` creates a new program; it never replaces a key\\.",
-      "count": 1
-    },
-    {
-      "file": "content/docs/brand/cli/commands.mdx",
-      "presence": "Key recovery: init issues no replacement key; an owner or admin rotates or creates one",
-      "match": "it does not issue a replacement key for one: if a program's key stopped working, an owner or admin of that program rotates it, or creates a new key, in the Affitor dashboard",
-      "count": 1
-    },
-    {
-      "file": "content/docs/api-reference/mcp.mdx",
-      "rule": "mcp_selected_programs_max",
-      "match": "[Aa]ll current and future programs(?:\\*\\*)?, or up to (\\d+)",
-      "count": 2,
-      "why": "The cap on programs a connection can select: the overview table and the connect steps (page sizes on the same page are another rule)."
-    },
-    {
-      "file": "content/docs/use-cases/ai-agent-setup.mdx",
-      "rule": "mcp_selected_programs_max",
-      "match": "[Aa]ll current and future programs(?:\\*\\*)?, or up to (\\d+)",
-      "count": 1,
-      "why": "The cap on programs a connection can select: the Programs row of the MCP or CLI table (the sign-in steps live on Connect your AI tool and the MCP page)."
-    },
-    {
-      "file": "content/docs/api-reference/mcp.mdx",
-      "rule": "cli_published.version",
-      "match": "npx affitor@(\\d+\\.\\d+\\.\\d+)",
-      "count": 1,
-      "why": "A command that pins the CLI names the published version, so a reader runs the CLI this page describes."
-    },
-    {
-      "file": "content/docs/brand/cli/agent-setup.mdx",
-      "rule": "cli_published.version",
-      "match": "npx affitor@(\\d+\\.\\d+\\.\\d+)",
-      "count": 3,
-      "why": "A command that pins the CLI names the published version, so a reader runs the CLI this page describes."
-    },
-    {
-      "file": "content/docs/brand/cli/commands.mdx",
-      "rule": "cli_published.version",
-      "match": "npx affitor@(\\d+\\.\\d+\\.\\d+)",
-      "count": 4,
-      "why": "A command that pins the CLI names the published version, so a reader runs the CLI this page describes."
     },
     {
       "file": "public/docs/skill.md",
@@ -454,6 +450,37 @@
     {
       "rule": "mcp_write_requires",
       "why": "Deployment state: the server flag names behind hosted MCP write access; the docs describe only whether write access is on (mcp_write_live)."
+    }
+  ],
+  "changes": [
+    {
+      "paths": [
+        "api/attribution",
+        "api/errors",
+        "api/sdks",
+        "brand/marketplace",
+        "tracking/stripe-payments",
+        "tracking",
+        "faq",
+        "how-it-works",
+        "glossary",
+        "brand/setup"
+      ],
+      "why": "The attribution reference owns the supported range and the default. Task guides use the selected program’s terms, so removed repetitions no longer count as separate statements."
+    },
+    {
+      "paths": [
+        "cli",
+        "cli/commands"
+      ],
+      "why": "The quickstart uses the saved settings. The command reference owns the CLI range and default, with separate assertions on the same row."
+    },
+    {
+      "paths": [
+        "api/errors",
+        "partners/join"
+      ],
+      "why": "Removed the old rate-limit and marketplace examples as well as their exact exemptions."
     }
   ]
 }

@@ -1,10 +1,6 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { FeedbackPopup } from '@/components/feedback-popup';
-
-// Page actions on every doc page (spec docs-skeleton §7.1, §8): Copy for LLM copies the
-// page's .md twin (the file "View as Markdown" opens); Share feedback opens the feedback popup over the page.
 
 const ICON = { width: 14, height: 14, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const;
 
@@ -12,17 +8,6 @@ export const CopyIcon = () => (
   <svg {...ICON}>
     <rect x="9" y="9" width="13" height="13" rx="2" />
     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-  </svg>
-);
-export const MarkdownIcon = () => (
-  <svg {...ICON}>
-    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-    <path d="M14 2v6h6M8 13h8M8 17h5" />
-  </svg>
-);
-const MessageIcon = () => (
-  <svg {...ICON}>
-    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
   </svg>
 );
 const CheckIcon = () => (
@@ -64,20 +49,5 @@ export function CopyForLLM({ href, className }: { href: string; className: strin
       {state === 'copied' ? <CheckIcon /> : <CopyIcon />}
       <span aria-live="polite">{state === 'copied' ? 'Copied' : state === 'failed' ? 'Copy failed' : 'Copy for LLM'}</span>
     </button>
-  );
-}
-
-/** "Share feedback": the feedback popup over the page (a popup, never a separate page or window). */
-export function ShareFeedback({ className }: { className: string }) {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <>
-      <button type="button" className={className} onClick={() => setOpen(true)} aria-haspopup="dialog">
-        <MessageIcon />
-        Share feedback
-      </button>
-      {open && <FeedbackPopup onClose={() => setOpen(false)} />}
-    </>
   );
 }

@@ -1,6 +1,24 @@
+import { readFileSync } from 'node:fs';
 import { createMDX } from 'fumadocs-mdx/next';
 
 const withMDX = createMDX();
+const docsRedirects = JSON.parse(readFileSync(new URL('./src/config/docs-redirects.json', import.meta.url), 'utf8'));
+
+// Config redirects run before middleware. Let the legacy host resolve its own
+// hostname and path in a single hop and keep serving Markdown in place.
+const exceptLegacyHost = [{ type: 'host', value: 'docs\\.affitor\\.com' }];
+function pageRedirects([source, destination]) {
+  const page = destination.split('#')[0];
+  return [
+    { source, destination, permanent: true, missing: exceptLegacyHost },
+    {
+      source: `${source}.md`,
+      destination: page === '/docs' ? '/docs/index.md' : `${page}.md`,
+      permanent: true,
+      missing: exceptLegacyHost,
+    },
+  ];
+}
 
 // Docs and blog are proxied at https://affitor.com/docs and /blog (Next
 // multi-zone), so build assets must be absolute to a host this app serves or
@@ -22,6 +40,7 @@ const config = {
   }),
   async rewrites() {
     return [
+      { source: '/docs.md', destination: '/llms.md/index' },
       {
         // Machine-readable markdown twin for every page: `<page-url>.md`
         // returns the raw MDX body as text/markdown (Stripe/Vercel pattern).
@@ -33,7 +52,7 @@ const config = {
         source: '/blog/:path*.md',
         destination: '/llms.md/blog/:path*',
       },
-      // The blog index twin (CORE-690 follow-up, 13/11/2026).
+      // The blog index twin.
       { source: '/blog.md', destination: '/llms.md/blog' },
       // affitor.com/changelog (14/10/2026): the index twin and one twin per entry.
       { source: '/changelog.md', destination: '/llms.md/changelog' },
@@ -42,12 +61,10 @@ const config = {
   },
   async redirects() {
     return [
+      ...Object.entries(docsRedirects).flatMap(pageRedirects),
       {
-        // The landing page is /docs. Not on docs.affitor.com: its middleware handles /
-        // (config redirects run before middleware). Renamed pages are redirected in
-        // src/middleware.ts (currentPath), so docs.affitor.com can do it in one hop.
         source: '/',
-        missing: [{ type: 'host', value: 'docs.affitor.com' }],
+        missing: exceptLegacyHost,
         destination: '/docs',
         permanent: true,
       },

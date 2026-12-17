@@ -1,0 +1,62 @@
+---
+title: "Pass referral data to Stripe Checkout"
+description: "Attach Affitor referral fields to a Stripe Checkout Session and carry them forward to paid subscription invoices."
+kind: guide
+last_updated: "2026-12-15"
+---
+
+Attach the referral when your server creates the Checkout Session. For subscriptions, also put the fields on the subscription so Affitor can read them on paid invoices. If you use [Stripe Connect](/docs/tracking/connect-stripe), skip the extra sale API call for these payments.
+
+## Get the right values [#get-the-right-values]
+
+| Stripe metadata field | Where to get it |
+| --- | --- |
+| `affitor_click_id` | The original click ID from `window.affitor.getClickId()` after consent and a successful referral click. Pass it with the checkout request or read the first-party cookie. |
+| `affitor_customer_key` | Your verified user ID, identical to the `customer_key` used at signup. |
+| `program_id` | The numeric ID of the Affitor program connected to this Stripe account, sent as a string. |
+
+At the first [server signup](/docs/tracking/signups), send both `clickId` and `customerExternalId`. Confirm the response succeeded outside test mode. If you use the browser helper, call `await tracker.signup(String(user.id), user.email)` after registration. A provisional result leaves the customer key unconfirmed.
+
+## Create a Checkout Session [#create-a-checkout-session]
+
+Run `npm install stripe`. This Node.js example uses your Stripe test secret key, a test price on the connected account and an Affitor program ID. Replace the two return URLs with your own. Supply the price from your server’s catalog.
+
+```js
+import Stripe from 'stripe'
+
+const stripe = new Stripe(process.env.STRIPE_TEST_KEY)
+
+export async function startCheckout({ user, clickId, price, recurring }) {
+  const programId = process.env.AFFITOR_PROGRAM_ID
+  if (!programId || !user?.id) throw new Error('Missing program or user')
+  const metadata = {
+    program_id: String(programId),
+    affitor_customer_key: String(user.id),
+    ...(clickId ? { affitor_click_id: clickId } : {})
+  }
+  return stripe.checkout.sessions.create({
+    mode: recurring ? 'subscription' : 'payment',
+    line_items: [{ price, quantity: 1 }],
+    success_url: 'https://example.com/thanks',
+    cancel_url: 'https://example.com/cart',
+    metadata,
+    ...(recurring ? { subscription_data: { metadata } } : {})
+  })
+}
+```
+
+For a one-time price, pass `recurring: false`. For a recurring price, pass `true`. Redirect the buyer to the returned session URL. Check the session’s payment status separately. A return to your success page alone cannot confirm payment.
+
+## Subscription renewals [#subscription-renewals]
+
+Open the subscription created by the test checkout and inspect the referral fields there. The session’s own metadata alone can leave later invoices without a click. Check the first positive paid invoice and a renewal independently.
+
+When [reporting from your own server](/docs/tracking/server), use the paid subscription invoice for both the first payment and renewals. Verify the webhook, skip zero-paid invoices and use the invoice ID as `transaction_id`. Reuse that ID for retries.
+
+The Tracking API expects ISO minor units. If converting Stripe amounts manually, divide ISK and UGX values by 100 and multiply MGA values by 100. Apply the same conversion to tax and verify the result is an integer.
+
+## If you use a Payment Link [#if-you-use-a-payment-link]
+
+The hosted tracker can add `aff_<click_id>` as `client_reference_id` to a Stripe Payment Link, Buy Button or Pricing Table. It leaves an existing reference without the `aff_` prefix alone. Check the link after consent and click tracking, then [verify the payment path](/docs/tracking/stripe-payments#how-affitor-resolves-attribution-from-stripe).
+
+<NextStep title="Verify your tracking setup" href="/docs/tracking/test" />

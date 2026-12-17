@@ -1,0 +1,45 @@
+---
+title: "Check your tracking and payment integrations"
+description: "Check the tracker on your main site, review Stripe or server payment status and diagnose a missing sale."
+kind: guide
+last_updated: "2026-12-15"
+---
+
+Open **Settings → Integrations** for the program you're checking. Start with **Needs attention**. A site marked **Installed** can still be missing sales, so check your payment source separately. If you don't see **Integrations**, open **Tracking** and look for **Count sales** or the separate **Payments** page.
+
+<StepMedia name="webhooks" alt="Integrations showing Stripe under Needs attention, the installed script and the Polar setup option." />
+
+*Stripe still needs attention even though the tracking script is installed.*
+
+## Check the tracking script [#check-the-tracking-script]
+
+1. On the **Tracking script** card, choose **Set up** or **Manage**.
+2. Under **Sites**, match the main domain to the **Website** saved in **Business**. If you see **No sites yet**, check that setting first.
+3. Select **Check now** beside the main site. **Script found** means Affitor detected the installation. **First click** shows when click activity began.
+4. If Affitor couldn't load the site, check the public address. If the site loads but says **Not installed**, follow [click tracking setup](/docs/tracking/clicks) and check the version deployed to that domain.
+
+Other domains from [Partner links](/docs/brand/partner-links) can appear with click activity only. **Check now** tests the main site.
+
+## Check how sales reach Affitor [#check-how-sales-reach-affitor]
+
+| Source | Where to look | What confirms the connection |
+| --- | --- | --- |
+| Stripe | On the Stripe card, choose **Connect** or **Finish**. The program Owner completes the connection in Stripe. | **Connected** means the account is linked. Confirm separately that the account accepts charges and that checkout carries the referral details. |
+| Server API | Under **Payments** or **Count sales**, open **Server API**. If offered, **Send a test sale** shows a request for your developer to run on the server. | Use **Check again**. **Received** can include a test sale from your server. |
+| Polar | **Set up** opens the [Polar integration guide](/docs/integrations/polar). | Verify delivery to your app and the sale it reports to Affitor. Opening the guide leaves the connection unchanged. |
+
+Use one source per purchase. If [connected Stripe](/docs/tracking/connect-stripe) already sends the sale, sending it separately through your server can double count it.
+
+## Check a payment webhook [#check-a-payment-webhook]
+
+For Polar, your app receives the webhook and reports the result to Affitor.
+
+1. Configure your app's webhook URL for `order.paid`, `refund.created` and `refund.updated`. Keep test and live destinations separate.
+2. Run a sandbox checkout with live payment reporting disabled. Compare the event in the provider's delivery history with the order your app received and the [sale response](/docs/api/track-sale).
+3. For a failed delivery, fix the receiving route before retrying. Reuse the original transaction ID for the same purchase. For an actual payment, report a [successful refund](/docs/api/track-refund) once for its own amount. Never send sandbox refunds using a live key.
+
+## Verify a live program [#verify-a-live-program]
+
+Use **Check it works** when available to [test the tracking sequence](/docs/tracking/test). For a live purchase, compare the partner, date and amount in **Commissions** with the actual order. If the test passed but the order is missing, [diagnose the missing event](/docs/tracking/diagnostics).
+
+<NextStep title="Verify your tracking setup" href="/docs/tracking/test" />

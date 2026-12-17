@@ -1,0 +1,70 @@
+---
+title: "Track a signup on your site"
+description: "Read the click ID during signup and send it with a stable customer key after your app creates the account."
+kind: guide
+last_updated: "2026-12-15"
+---
+
+Send the referral click and your app’s customer ID together after account creation. This lets a later payment use the customer ID even when the buyer returns on another device.
+
+## Choose where to send the signup [#choose-where-to-send-the-signup]
+
+Open [Tracking](/docs/brand/integrations), expand **Install by hand** if needed, then choose **Count sign-ups → Show**. The examples cover **Server API**, **npm** and **Script tag**.
+
+| Method | When to use it |
+| --- | --- |
+| Server API | Your backend creates or can verify the customer. Use this to confirm a signup with a program key. |
+| Browser helper | Your signup completes in the browser. The result can be provisional until a server call or a matched Stripe payment confirms it. |
+
+## Confirm the signup from your server [#confirm-the-signup-from-your-server]
+
+1. After [click tracking](/docs/tracking/clicks#consent), check that consent is still active. If it is, include `window.affitor?.getClickId() ?? null` with your signup form. Save it before redirecting to an identity provider.
+2. Create the account as usual. For a direct visitor with no click, skip the referral call. For a referred customer, use the new account ID from your own database.
+3. Send [the lead request](/docs/api/track-lead) from a server with your program key. The following Node.js function defaults to test mode. Pass `false` for a real signup.
+
+```js
+import { Affitor } from '@affitor/sdk/server'
+
+const affitor = new Affitor({ apiKey: process.env.AFFITOR_API_KEY })
+
+async function recordSignup(user, clickId, test = true) {
+  if (!clickId) return { state: 'no_click' }
+  const result = await affitor.trackLead({
+    customerExternalId: String(user.id),
+    clickId,
+    additionalData: { test_mode: test }
+  })
+  if (!result.ok || !result.data?.success) {
+    return { state: 'failed', status: result.status, error: result.error }
+  }
+  if (result.data.data?.test_mode) return { state: 'test' }
+  if (result.data.provisional) return { state: 'provisional' }
+  return { state: 'linked' }
+}
+```
+
+A new customer key alone cannot identify the original click. A test event can still pass without establishing that connection.
+
+## If signup happens in the browser [#if-signup-happens-in-the-browser]
+
+Call the hosted tracker once when registration succeeds. Pass the current consent decision from your banner as the second argument to this function. Pass the customer key first and the email second.
+
+```js
+async function onAccountCreated(user, consentGranted) {
+  if (consentGranted !== true) return
+  const tracker = window.affitor
+  if (!tracker?.getClickId()) return
+  await tracker.signup(String(user.id), user.email)
+}
+```
+
+The helper returns no response body. Inspect the `/track/lead` request in the network panel. With `provisional: true`, confirm the signup from the server using the same IDs. Only programs that explicitly allow browser leads can confirm directly in the browser.
+
+## Resolve a missing signup [#resolve-a-missing-signup]
+
+- **No request.** Check script load, consent and the click ID. In debug mode the helper sends a test event.
+- **400.** Check the program, customer key and click. A customer who already advanced past a click can also return 400. Avoid repeating signup on every sign-in.
+- **410 · `partner_removed`.** Stop retrying and check the partner’s status.
+- **503 or a network failure.** Retry the tracking call later with the original IDs. Keep the account already created.
+
+<NextStep title="Choose how to report the customer’s payment" href="/docs/tracking/setup" />

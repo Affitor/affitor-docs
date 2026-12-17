@@ -1,0 +1,57 @@
+---
+title: "Test mode"
+description: "Distinguish a test event from a live request. Check how the endpoint handles your key before sending a sale or refund."
+kind: concept
+last_updated: "2026-12-15"
+---
+
+Send a test click, signup or sale to the usual Tracking API and check for `data.test_mode: true`. Affitor saves the test event without creating a live commission. Use synthetic data and keep program keys on your server.
+
+> **Refunds need a test key.** A live key can reverse a real commission even if you send `test_mode: true` or `livemode: false`. The refund endpoint ignores both flags.
+
+## Choose a key for the request [#choose-a-key-for-the-request]
+
+New [program API keys](/docs/brand/api-keys) are live. Even **Tracking only** keys can send live sales and refunds. If you have a legacy test key that is still active, you can use it for the four tracking endpoints.
+
+| Endpoint | No key | Legacy test key | Live program key |
+| --- | --- | --- | --- |
+| [Click](/docs/api/track-click) | Public. Use the test flag and a program ID. | Test event | Use the test flag for a test event. |
+| [Signup](/docs/api/track-lead) | Browser rules apply. Use the test flag and a program ID. | Test event | Use the test flag for a test event. |
+| [Sale](/docs/api/track-sale) | Rejected | Test event | Send `livemode: false` or the test flag. |
+| [Refund](/docs/api/track-refund) | Rejected | Acknowledgment only | Live refund processing |
+| [Test chain](/docs/api/test-event) and [readiness](/docs/api/readiness) | Rejected | Rejected | Use **Full access** permission. |
+
+The test flag is `additional_data.test_mode: true`. On a keyless test click or lead, send `additional_data.program_id` with it. Treat an older live key with no permission label as a full key until you verify its access.
+
+## Test one sale [#test-one-sale]
+
+Replace `YOUR_PROGRAM_API_KEY` with your program key and keep `livemode` set to false. The amount below represents $49.99. You can omit customer and transaction IDs for this test.
+
+```bash
+curl -X POST https://api.affitor.com/api/v1/track/sale \
+  -H 'Authorization: Bearer YOUR_PROGRAM_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{"livemode":false,"amount_cents":4999,"currency":"USD"}'
+```
+
+```json
+{
+  "success": true,
+  "message": "Test sale event tracked successfully",
+  "data": { "eventId": 12, "programId": 3, "test_mode": true }
+}
+```
+
+Match the program ID to yours and save the event ID. A test sale confirms that the endpoint accepted the key and event. A test click or lead can succeed without a key, so neither proves server authentication.
+
+A key-authenticated event can trigger a background update to your setup checklist. Give it a moment to refresh. A test sale does not count as your first real sale.
+
+## Move from tests to real orders [#move-from-tests-to-real-orders]
+
+1. [Run a test event chain](/docs/api/test-event) to check the connection between click, signup, sale and commission. Also [test your own site](/docs/tracking/test) to verify that the browser passes the right identifiers.
+2. Use an active live key on your server. Remove the test flag and `livemode: false`. Setting `livemode: true` cannot override a test key or test flag.
+3. For the next genuine payment, send the actual transaction ID, amount and customer or click ID. Check the sale response for a sale ID and commission result.
+
+If you get a 401 or 403, [check the key and endpoint permissions](/docs/api/errors) before retrying.
+
+<NextStep title="Run a test event chain" href="/docs/api/test-event" />

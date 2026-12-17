@@ -1,97 +1,33 @@
 ---
-title: Organize partners into groups
-description: Create partner groups so different partners earn different commission rates under one program.
+title: "Group your partners"
+description: "Create a partner group, compare rewards and move one or more partners. Verify the terms that apply to the next payment."
 kind: guide
-last_updated: 2026-10-18
+last_updated: "2026-12-15"
 ---
 
-Every commission in Affitor is set per partner group: the group a partner belongs to decides their [commission rate and duration](/docs/brand/quickstart/define-commission). The hold period is set once for the whole program and applies to every group. This guide shows you how to create a group, set its policy, and move partners into it — so you can run a VIP tier next to your standard rate without per-partner bookkeeping.
+To move an enrolled partner, open **Partners → Active**, choose **More → Move to group** on their row and select the destination. Check the destination's rewards first. A move can change what the partner earns on future sales, including renewals.
 
-<PageMeta
-  items={[
-    { label: 'Who this is for', value: 'Advertisers who want to pay different partners differently' },
-    { label: 'Time required', value: '5 minutes' },
-    { label: 'Prerequisites', value: 'A program with at least one partner' },
-    { label: 'Outcome', value: 'A new partner group with its own commission policy, with partners moved into it' },
-  ]}
-/>
+An Owner, Admin or Member can move a partner. An Owner or Admin can also create a group with rewards or edit the commission terms.
 
-## The flow at a glance
+## Create a group with its own terms [#create-a-group-with-its-own-terms]
 
-<Flow>
-  <FlowStep caption="Name the tier you want to pay differently.">
-    **Create a partner group**
-  </FlowStep>
-  <FlowStep caption="Commission type, rate, and duration — the terms every member earns under.">
-    **Set the group's commission policy**
-  </FlowStep>
-  <FlowStep caption="Members earn the group's rate from their next attributed sale.">
-    **Move partners into the group**
-  </FlowStep>
-</Flow>
+To review applications before people get a link, turn off **Auto-approve** in [program settings](/docs/brand/partners) and save there. Check the approval rules for each application link before sharing it. Commissions have a separate [hold and review process](/docs/brand/commissions).
 
-Every program has a **Default** group; partners you haven't assigned elsewhere belong to it. Creating a second group is how you introduce a second rate.
+1. In the right program, open **Groups → Create group**. Enter a **Name** your team will recognize, such as *Newsletter partners*.
+2. Choose **Revenue share** and **Percent**. Enter the **Rate** and choose a **Type**. For **Recurring**, enter the number of months in **For**.
+3. Select **Create group**. Open that group's **Rewards** and confirm the saved terms. If you change them, select **Save**. Use **Version history** when available to compare earlier terms.
 
-## Step 1: Create a partner group
+## Move one partner or several [#move-one-partner-or-several]
 
-A group is a pricing tier, not a folder. Create one for each set of terms you offer — for example, `Default` at your standard rate and `VIP` at a higher rate for your best-performing partners.
+1. In **Partners → Active**, check the partner's name and current group. To move several people together, select their rows.
+2. Choose **Move to group** from the row menu or selection bar. Pick the new group.
+3. Read the confirmation. Verify the destination and the name or number of partners. Choose **Move partner** or the button showing the count.
+4. Open **Groups**, select the destination and check **Partners**. Moving someone leaves previously earned commissions in place.
 
-1. In the sidebar, open **Groups**.
-2. Click **Create Group**.
-3. Name the group after the terms it represents — `VIP`, `Agencies`, `Newsletter partners` — and save.
+## Which rate will the next sale use? [#which-rate-will-the-next-sale-use]
 
-The new group appears as a row in the Partner Groups list, with its own partner count, performance columns, and commission rate:
+Suppose a partner moves from **Default** at 20% to *Newsletter partners* at 25%. If the group controls the sale and both terms cover the customer, a new eligible $100 payment earns $25. The $20 already earned on an earlier $100 payment stays $20.
 
-![The Partner Groups list — each row is a group with its own partner count, performance stats, and commission rate](/docs/brand/groups.png)
+If you see another amount, compare the date, customer eligibility and saved terms. Under older commission policies, an individual rate takes priority over a group rate, followed by the program default. If **Rewards** shows **Paid by product rules**, the product rules apply across groups. Moving someone alone won't change that price.
 
-## Step 2: Set the group's commission policy
-
-The policy is the contract every member of the group earns under. Open the new group's row menu (**⋯**) in the Groups list and edit its policy. The policy sets the group's **commission rate**: what members earn per attributed result. Rate types and durations work exactly as described in [Set your commission](/docs/brand/quickstart/define-commission); a group simply carries its own values.
-
-Two settings are not part of a group's policy. They are set once for the whole program and apply to every group in it:
-
-- **Hold period** — how long a new commission stays on hold before it can clear. Set it under **Commission** in [program settings](/docs/brand/settings). Longer holds reduce refund risk; see [commission approval and cash flow](/docs/brand/quickstart/commission-approval-cash-flow).
-- **Commission approval** — there is no per-group approval mode. A commission approves automatically when the program's hold period ends (later, if you extend the hold), unless you approve or reject it first from the **Commissions** page. A test commission, a $0 commission on a payment after the commission term has ended, and one earned by someone on your own team (the brand owner or a workspace member) are not approved on their own. The **Approval mode** in program settings is for partner applications, not commissions.
-
-:::tip
-
-Set the policy before you move anyone in. Partners in the group earn whatever the policy says at the moment their sales are attributed — there is no separate "apply" step.
-
-:::
-
-## Step 3: Move partners into the group
-
-Partners earn their group's rate, so moving a partner is how you change what they earn — no per-partner rate fields to maintain.
-
-1. Open **Partners** in the sidebar.
-2. Find the partner you want to move and open their row's action menu.
-3. Choose the change-group action. The **Change Partner Group** dialog opens.
-4. Select the destination group and confirm.
-
-From their next attributed sale, the partner's commissions are created under the new group's policy. Commissions created before the move are not rewritten.
-
-Group policies are versioned. When you edit a group's commission terms, the update is recorded as a new policy version, and the previous version is preserved in the policy chain. That lets you change terms without rewriting history: existing commissions stay tied to the policy that was in effect when they were created, so your books stay auditable.
-
-## Verify it worked
-
-The proof is a commission at the new rate. After a partner in the group drives a sale (or you run a [test conversion](/docs/brand/tracking/testing-integration)), check the dashboard:
-
-<VerifySuccess
-  dashboard={[
-    "The Groups list shows the new group with the correct commission rate and a non-zero partner count",
-    "On the Commissions page, the newest commission from a partner in the group shows the group's rate — not the Default rate",
-  ]}
-  ifNotWorking={[
-    "Reopen the group's policy in Groups and confirm the rate and duration saved",
-    "Check the partner's current group on the Partners page — commissions follow the group the partner was in when the sale was attributed",
-    "Remember that commissions created before the move keep their original policy; only new activity uses the new group's terms",
-  ]}
-/>
-
-## Next steps
-
-<FeatureCards>
-  <FeatureCard icon="card" title="Set your commission" href="/docs/brand/quickstart/define-commission">Rate types, durations, and what each component means for what partners earn.</FeatureCard>
-  <FeatureCard icon="chart" title="Approval and cash flow" href="/docs/brand/quickstart/commission-approval-cash-flow">How commissions move through validation, hold, review, and payout.</FeatureCard>
-  <FeatureCard icon="users" title="Review applications" href="/docs/brand/quickstart/partner-approval-quality-control">Approve the partners you'll organize into groups.</FeatureCard>
-</FeatureCards>
+<NextStep title="Check which commission rule applies" href="/docs/brand/commission-rules#product-rules" />

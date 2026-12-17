@@ -9,6 +9,7 @@ import { load, JSON_SCHEMA } from 'js-yaml';
 import { parse as parseHtml } from 'parse5';
 import { generateLlms, generateTwins } from './gen-llms.js';
 import { checkTrackingContract } from './tracking-contract.mjs';
+import { docsMarkdown } from '../src/lib/docs-markdown.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const APP = join(ROOT, '.next/server/app');
@@ -71,57 +72,51 @@ function checkComparison(data, id) {
   }
 }
 
-/**
- * The help home (the one docs page with `articles` frontmatter): every card points at an existing
- * docs page, once, and shows that page's own title and description, with no em dash. Returns the
- * lines its .md twin ends with.
- */
-function helpCards(source) {
-  const homes = source.getPages().filter((page) => page.data.articles);
-  assert.deepEqual(homes.map((page) => page.url), ['/docs/help'], 'exactly one page (/docs/help) has articles frontmatter');
-  const seen = new Set();
-  return homes[0].data.articles.map(({ page: path, category }) => {
-    const where = `content/docs/help/index.mdx: ${path}`;
-    const page = source.getPage(path.split('/'));
-    assert.ok(page, `${where} is not a docs page`);
-    assert.notEqual(page.url, '/docs/help', `${where} is the help home itself`);
-    assert.ok(!seen.has(page.url), `${where} is listed twice`);
-    seen.add(page.url);
-    assert.equal(typeof page.data.description, 'string', `${where} has no description for its card`);
-    assert.ok(![page.data.title, page.data.description].some((text) => text.includes('\u2014')), `${where}: em dash in the card title or description`);
-    return `- [${page.data.title}](${ORIGIN}${page.url}.md) (${category}): ${page.data.description}`;
-  });
+// The sidebar and home cards use the grouped catalogue. Fumadocs still owns page discovery.
+function checkCatalog(source, meta) {
+  const expected = ['Get started', 'Brands', 'Partners', 'Developers', 'Resources'];
+  assert.deepEqual(meta.groups.map((g) => g.title), expected, 'docs audience groups');
+  assert.deepEqual(source.pageTree.children.filter((n) => n.type === 'separator').map((n) => n.name), expected, 'Fumadocs groups');
+  const all = meta.groups.flatMap((g) => g.sections.flatMap((s) => s.items));
+  const items = new Map(all.map((item) => [item.url, item]));
+  assert.equal(items.size, all.length, 'Duplicate sidebar page');
+  assert.equal(new Set(all.map((item) => item.id)).size, all.length, 'Duplicate sidebar id');
+  assert.deepEqual([...items.keys()].sort(), source.getPages().map((page) => page.url).sort(), 'Sidebar must list each MDX page once');
+  for (const page of source.getPages()) {
+    const item = items.get(page.url);
+    for (const key of ['title', 'description', 'kind']) {
+      assert.equal(item[key], page.data[key], `${page.url}: stale ${key} in meta.json`);
+    }
+    assert.ok(item.description.length >= 70 && item.description.length <= 160, `${page.url}: description length`);
+    assert.ok([item.title, item.label, item.description].every((s) => s && !/[—–]/.test(s)), `${page.url}: check card text`);
+  }
+  return items;
 }
 
-/**
- * The use cases home (the one docs page with `use_cases` frontmatter): it lists every use case page
- * (a page with `use_case` frontmatter, under /docs/use-cases/) once, and only those, each with a
- * description and no em dash in its card text. Returns the lines its .md twin ends with.
- */
-function useCaseCards(source) {
-  const homes = source.getPages().filter((page) => page.data.use_cases);
-  assert.deepEqual(homes.map((page) => page.url), ['/docs/use-cases'], 'exactly one page (/docs/use-cases) has use_cases frontmatter');
-  const listed = homes[0].data.use_cases.map((path) => {
-    const where = `content/docs/use-cases/index.mdx: ${path}`;
-    const page = source.getPage(path.split('/'));
-    assert.ok(page, `${where} is not a docs page`);
-    assert.ok(page.data.use_case, `${where} has no use_case frontmatter`);
-    assert.equal(typeof page.data.description, 'string', `${where} has no description for its card`);
-    const text = [page.data.title, page.data.description, page.data.use_case.name, ...page.data.use_case.strip];
-    assert.ok(!text.some((part) => part.includes('\u2014')), `${where}: em dash in the card text`);
-    return page;
-  });
-  const urls = listed.map((page) => page.url);
-  assert.equal(new Set(urls).size, urls.length, 'content/docs/use-cases/index.mdx lists a use case twice');
-  const pages = source.getPages().filter((page) => page.data.use_case).map((page) => page.url);
-  assert.deepEqual([...urls].sort(), pages.sort(), 'content/docs/use-cases/index.mdx must list every use case page (use_case frontmatter), and only those');
-  for (const url of urls) assert.match(url, /^\/docs\/use-cases\/[^/]+$/, `${url}: use case pages live in content/docs/use-cases`);
-  // And the reverse: a page in the folder without use_case would render as an ordinary doc page
-  // inside the Use cases tab, with no card on the home.
-  for (const page of source.getPages().filter((page) => page.url.startsWith('/docs/use-cases/'))) {
-    assert.ok(page.data.use_case, `${page.url}: a page in content/docs/use-cases needs use_case frontmatter (name, strip) and a card in the index`);
+// Check source parity as well as serialization: wrappers disappear, and examples, fields and links survive.
+function docBody(page, media) {
+  const raw = page.data.raw.replace(FRONTMATTER, '');
+  const body = docsMarkdown(raw, media);
+  assert.doesNotMatch(body, /<\/?(?:ParamField|ParamList|AgentPrompt|PageMeta|StepMedia|CodeGroup|Flow|FlowStep|VerifySuccess|NextStep|HomeMarkdown|ExploreGrid|WorkflowTable)\b/, `${page.url}: MDX leaked into Markdown`);
+  for (const [block] of raw.matchAll(/^```[^\n]*\n[\s\S]*?^```[ \t]*$/gm)) {
+    assert.ok(body.includes(block), `${page.url}: code example changed in the Markdown twin`);
   }
-  return listed.map((page) => `- [${page.data.title}](${ORIGIN}${page.url}.md): ${page.data.description}`);
+  for (const [, field] of raw.matchAll(/<ParamField name="([^"]+)"/g)) {
+    assert.ok(body.includes(`**\`${field}\`**`), `${page.url}: missing parameter ${field}`);
+  }
+  if (page.url === '/docs/api/track-sale') {
+    for (const [name, type] of [['transaction_id', 'string'], ['amount_cents', 'integer']]) {
+      assert.ok(body.includes('**`' + name + '`** (' + type + ', conditional)'),
+        name + ' is only required for live sales, not a single test event');
+    }
+  }
+  for (const [, target] of raw.matchAll(/<NextStep\b[^>]* href="([^"]+)"/g)) {
+    assert.ok(body.includes(`](${decodeEntities(target)})`), `${page.url}: missing next step`);
+  }
+  for (const [, name] of raw.matchAll(/<StepMedia name="([^"]+)"/g)) {
+    assert.ok(body.includes(`](${media[name].desktop.src})`), `${page.url}: missing illustration ${name}`);
+  }
+  return markdown({ ...page.data, raw: body }, page.url);
 }
 
 function inventory() {
@@ -139,10 +134,8 @@ function inventory() {
       })),
     },
   });
-  // The tab row (docs-shell.tsx) and the Brands | Partners switch (audience-switch.tsx) find their
-  // trees by Fumadocs' root folder $id, today the folder path; checkNav() pins the rendered result.
-  const roots = source.pageTree.children.map((node) => (node.type === 'folder' ? node.$id : node.type));
-  assert.deepEqual(roots, ['brand', 'partners', 'api-reference', 'support', 'use-cases'], 'root folder $id values changed; docs-shell.tsx TABS and audience-switch.tsx match on them');
+  const meta = json(join(docsDir, 'meta.json'));
+  const catalog = checkCatalog(source, meta);
   // Each page is listed by exactly one meta.json entry. Fumadocs keeps the first tree that lists a
   // page and silently drops any later listing, so the tree count below cannot see a page listed in
   // two meta.json files (adding a page to a second tree would pass CI and change nothing).
@@ -167,10 +160,6 @@ function inventory() {
   for (const page of source.getPages()) {
     assert.equal(listed.filter((url) => url === page.url).length, 1, `${page.url}: list it once in a content/docs meta.json`);
   }
-  const helpLines = helpCards(source);
-  const useCaseLines = useCaseCards(source);
-  // The help and use cases homes' twins end with their cards (mirror of renderBody() in src/lib/agent-md.ts).
-  const cards = (data) => (data.articles ? helpLines : data.use_cases ? useCaseLines : null);
   const docs = source.getPages().map((page) => {
     const id = page.url.replace(/^\/docs\/?/, '') || 'index';
     // The content date is last_updated (set by whoever edits the page), never date/updated.
@@ -188,7 +177,8 @@ function inventory() {
     return {
       id, type: 'doc', url: `${ORIGIN}${page.url}`, kind: page.data.kind,
       updated: page.data.last_updated, sourceDate: page.data.last_updated,
-      body: markdown(cards(page.data) ? { ...page.data, raw: `${page.data.raw.trimEnd()}\n\n${cards(page.data).join('\n')}` } : page.data, id),
+      articleId: catalog.get(page.url).id,
+      body: docBody(page, meta.media),
       title: page.data.title, description: page.data.description,
     };
   });
@@ -456,7 +446,10 @@ function checkHtml(page, route) {
   const html = read(join(APP, `${route === '/' ? 'index' : route.slice(1)}.html`));
   const articles = [...html.matchAll(/<article\b[^>]*\bdata-page-id="([^"]*)"[^>]*>/g)];
   assert.equal(articles.length, 1, `${route}: expected one article with data-page-id`);
-  assert.equal(decodeEntities(articles[0][1]), page.id, `${route}: article id`);
+  assert.equal(decodeEntities(articles[0][1]), page.articleId, `${route}: article id`);
+  const canonical = [...html.matchAll(/<link\b(?=[^>]*\brel="canonical")[^>]*\bhref="([^"]+)"[^>]*>/g)];
+  assert.deepEqual(canonical.map((m) => decodeEntities(m[1])), [page.url], `${route}: self-canonical`);
+  assert.doesNotMatch(html, /<meta\b(?=[^>]*\bname="robots")[^>]*\bcontent="[^"]*noindex/i, `${route}: noindex`);
   const schemas = [...html.matchAll(/<script\b[^>]*\btype="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
     .map((match) => JSON.parse(match[1])).filter((schema) => schema['@type'] === 'TechArticle');
   assert.equal(schemas.length, 1, `${route}: expected one TechArticle`);
@@ -470,82 +463,70 @@ function checkHtml(page, route) {
   }
 }
 
-/**
- * The docs tab row and the Brands | Partners switch as prerendered. Both find their tree by Fumadocs'
- * root folder $id, so a change there would silently light Guides on every page and drop the switch.
- */
+// Check the prerendered tabs, active section, sidebar order, breadcrumbs and neighbours for every doc.
 function checkNav() {
-  const cases = [
-    ['/docs/brand/quickstart', 'Guides', 'Brands'],
-    ['/docs/partners/dashboard', 'Guides', 'Partners'],
-    ['/docs/api-reference/overview', 'API Reference', null],
-    ['/docs/faq', 'Help Center', null],
-    ['/docs/help', 'Help Center', null],
-    ['/docs/use-cases', 'Use cases', null],
-    ['/docs/use-cases/sell-on-stripe', 'Use cases', null],
-    ['/docs/use-cases/any-payment-provider', 'Use cases', null],
-    ['/docs/use-cases/subscriptions', 'Use cases', null],
-    ['/docs/use-cases/partner-payouts', 'Use cases', null],
-    ['/docs/use-cases/ai-agent-setup', 'Use cases', null],
+  const { groups } = json(join(ROOT, 'content/docs/meta.json'));
+  const all = groups.flatMap((group) => group.sections.flatMap((section) => section.items));
+  const contact = '/docs/help/contact'; // Linked from More resources, not duplicated in the sidebar.
+  const sidebar = all.map((item) => item.url).filter((url) => url !== contact);
+  const tabs = [
+    ['Guides', '/docs'], ['Integrations', '/docs/brand/integrations'], ['API reference', '/docs/api'],
+    ['CLI & AI', '/docs/cli'], ['Help', '/docs/help'],
   ];
-  const html = (route) => read(join(APP, `${route.slice(1)}.html`));
-  // The help and use cases pages drop the left nav with one rule in globals.css that hides Fumadocs'
-  // sidebar column by its data hook. Pin both halves: the rule ships in the built CSS, and on each
-  // such page the hook is still a child of #nd-docs-layout (a Fumadocs upgrade that renames or moves
-  // it would bring the left nav back silently).
-  const HIDE_NAV = '#nd-docs-layout:has(:is(.aff-help,.aff-usecases,.aff-usecase))>[data-sidebar-placeholder]{display:none!important}';
-  const css = walk(join(ROOT, '.next/static')).filter((file) => file.endsWith('.css')).map(read).join('\n');
-  assert.ok(css.includes(HIDE_NAV), `built CSS lacks ${HIDE_NAV} (globals.css, help and use cases left nav)`);
-  const navHidden = (route) => {
-    const find = (node) => (node.attrs?.some((a) => a.name === 'id' && a.value === 'nd-docs-layout') ? node : node.childNodes?.map(find).find(Boolean));
-    const layout = find(parseHtml(html(route)));
-    assert.ok(layout, `${route}: no #nd-docs-layout`);
-    assert.ok(layout.childNodes.some((node) => node.attrs?.some((a) => a.name === 'data-sidebar-placeholder')), `${route}: #nd-docs-layout has no [data-sidebar-placeholder] child, so globals.css no longer hides the left nav`);
+  const active = (url) => {
+    if (/^\/docs\/(?:brand\/integrations$|integrations\/|tracking\/(?:stripe-payments|connect-stripe)$)/.test(url)) return 'Integrations';
+    if (/^\/docs\/api(?:$|\/)/.test(url)) return 'API reference';
+    if (/^\/docs\/(?:cli|ai)(?:$|\/)/.test(url)) return 'CLI & AI';
+    if (/^\/docs\/(?:help|glossary)(?:$|\/)/.test(url)) return 'Help';
+    return 'Guides';
   };
-  const navs = (route, label) => [...html(route).matchAll(new RegExp(`<nav\\b[^>]*\\baria-label="${label}"[^>]*>([\\s\\S]*?)</nav>`, 'g'))].map((m) => m[1]);
-  const current = (nav) => [...nav.matchAll(/<a\b[^>]*\baria-current="true"[^>]*>([^<]*)</g)].map((m) => decodeEntities(m[1]));
-  for (const [route, tab, audience] of cases) {
-    const tabs = navs(route, 'Docs sections');
-    assert.equal(tabs.length, 1, `${route}: expected one docs tab row`);
-    assert.deepEqual(current(tabs[0]), [tab], `${route}: active tab`);
-    assert.deepEqual(navs(route, 'Guides for').map(current), audience ? [[audience]] : [], `${route}: Brands | Partners switch`);
-  }
-  // Previous / next stay in the page's own tree: the MCP server pointer links are never neighbours.
-  const pageNav = [
-    ['/docs/partners/account-settings', ['/docs/partners/referral-rewards', '/docs/partners/faq']],
-    ['/docs/partners/faq', ['/docs/partners/account-settings']],
-    ['/docs/api-reference/sdks', ['/docs/api-reference/performance', '/docs/api-reference/connect-ai-tool']],
-    ['/docs/api-reference/connect-ai-tool', ['/docs/api-reference/sdks']],
+  const attr = (node, name) => node.attrs?.find((a) => a.name === name)?.value;
+  const text = (node) => node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(text).join('');
+  const find = (node, tag) => [
+    ...(node.tagName === tag ? [node] : []),
+    ...(node.childNodes ?? []).flatMap((child) => find(child, tag)),
   ];
-  for (const [route, hrefs] of pageNav) {
-    const links = navs(route, 'Previous and next pages').flatMap((nav) => [...nav.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map((m) => m[1]));
-    assert.deepEqual(links, hrefs, `${route}: previous / next`);
+  const hrefs = (links) => links.map((node) => attr(node, 'href'));
+  for (const group of groups) {
+    const articles = group.sections.flatMap((s) => s.items).map((item) => item.url).filter((url) => url !== '/docs');
+    for (const section of group.sections) {
+      for (const { url } of section.items) {
+        const doc = parseHtml(read(join(APP, `${url.slice(1)}.html`)));
+        const navs = find(doc, 'nav');
+        const nav = (label) => {
+          const match = navs.filter((n) => attr(n, 'aria-label') === label);
+          assert.equal(match.length, 1, `${url}: expected one ${label} nav`);
+          return match[0];
+        };
+        const links = find(nav('Docs sections'), 'a');
+        assert.deepEqual(links.map((n) => [text(n), attr(n, 'href')]), tabs, `${url}: docs sections`);
+        assert.deepEqual(links.filter((n) => attr(n, 'aria-current') === 'true').map(text), [active(url)], `${url}: active tab`);
+        const side = nav('Docs sidebar');
+        const items = find(side, 'a');
+        assert.deepEqual(hrefs(items), sidebar, `${url}: sidebar links must match the group order`);
+        assert.deepEqual(hrefs(items.filter((n) => attr(n, 'aria-current') === 'page')), url === contact ? [] : [url], `${url}: active sidebar link`);
+        const opened = find(side, 'details').filter((n) => attr(n, 'open') !== undefined);
+        assert.deepEqual(opened.map((n) => text(find(n, 'summary')[0])), section.title ? [section.title] : [], `${url}: expand only the current section`);
+        if (url === '/docs') {
+          const homeLinks = find(doc, 'a');
+          const cards = (name) => homeLinks.filter((n) => attr(n, 'class')?.split(/\s+/).includes(name));
+          for (const [name, count] of [['popular-card', 4], ['explore-card', 12]]) {
+            const destinations = hrefs(cards(name));
+            assert.equal(destinations.length, count, `${name}: number of cards`);
+            assert.equal(new Set(destinations).size, count, `${name}: duplicated target`);
+            for (const target of destinations) assert.ok(all.some((item) => item.url === target.split('#')[0]), `${name}: unknown page ${target}`);
+          }
+          continue;
+        }
+        const crumbs = hrefs(find(nav('Breadcrumb'), 'a'));
+        assert.ok(crumbs.includes('/docs'), `${url}: breadcrumb must link home`);
+        const index = articles.indexOf(url);
+        const expected = [articles[index - 1], articles[index + 1]].filter(Boolean);
+        assert.deepEqual(hrefs(find(nav('Previous and next pages'), 'a')), expected, `${url}: previous/next must stay in ${group.title}`);
+      }
+    }
   }
-  // The help home prerenders every card, in index order, and drops the left nav (.aff-help).
-  const help = html('/docs/help');
-  const cards = [...help.matchAll(/<a\b[^>]*\bclass="aff-help-card"[^>]*>/g)].map((m) => m[0].match(/\bhref="([^"]*)"/)[1]);
-  const index = document(join(ROOT, 'content/docs/help/index.mdx')).articles.map((entry) => `/docs/${entry.page}`);
-  assert.deepEqual(cards, index, '/docs/help: cards');
-  assert.match(help, /<article\b[^>]*\bclass="[^"]*\baff-help\b/, '/docs/help: article must carry .aff-help (no left nav)');
-  navHidden('/docs/help');
-  // The use cases home prerenders one card per listed use case, in index order, with no left nav;
-  // each use case page drops the left nav and the rail, and its breadcrumb leads back home.
-  const home = html('/docs/use-cases');
-  const useCases = [...home.matchAll(/<a\b[^>]*\bclass="aff-uc-card"[^>]*>/g)].map((m) => m[0].match(/\bhref="([^"]*)"/)[1]);
-  const listed = document(join(ROOT, 'content/docs/use-cases/index.mdx')).use_cases.map((path) => `/docs/${path}`);
-  assert.deepEqual(useCases, listed, '/docs/use-cases: cards');
-  assert.match(home, /<article\b[^>]*\bclass="[^"]*\baff-usecases\b/, '/docs/use-cases: article must carry .aff-usecases (no left nav)');
-  navHidden('/docs/use-cases');
-  for (const route of listed) {
-    const page = html(route);
-    assert.match(page, /<article\b[^>]*\bclass="[^"]*\baff-usecase\b/, `${route}: article must carry .aff-usecase (no left nav)`);
-    navHidden(route);
-    assert.doesNotMatch(page, /\bid="nd-toc"/, `${route}: no rail`);
-    const crumbs = navs(route, 'Breadcrumb');
-    assert.equal(crumbs.length, 1, `${route}: expected one breadcrumb`);
-    assert.match(crumbs[0], /<a\b[^>]*\bhref="\/docs\/use-cases"[^>]*>Use cases<\/a>/, `${route}: breadcrumb links Use cases`);
-  }
-  return cases.length + pageNav.length;
+  return all.length;
 }
 
 /**
@@ -693,6 +674,10 @@ function main() {
   assert.deepEqual(JSON.parse(twins), pages.map((page) => new URL(page.url).pathname).sort(), 'markdown-twins.json differs from the twin inventory');
   assert.ok(Buffer.byteLength(llms) < 10000, 'public/docs/llms.txt must be under 10000 bytes');
   assert.equal(llms.includes('docs.affitor.com'), false, 'llms.txt must link affitor.com/docs, not docs.affitor.com');
+  const lines = llms.split('## Get started\n')[1]?.split('## Blog and changelog\n')[0];
+  assert.ok(lines, 'llms.txt must list the docs groups');
+  const urls = [...lines.matchAll(/\]\((https:\/\/affitor\.com\/docs\/[^\s)]+\.md)\)/g)].map((m) => m[1]);
+  assert.deepEqual(urls.sort(), pages.filter((page) => page.type === 'doc').map(markdownUrl).sort(), 'llms.txt must include every docs twin once in its groups');
   for (const match of llms.matchAll(/\]\(https:\/\/affitor\.com\/docs\/([^\s)]+)\.md\)/g)) {
     if (match[1] === 'skill') continue;
     assert.ok(ids.includes(match[1]), `llms.txt links unknown twin ${match[1]}`);
@@ -721,7 +706,7 @@ function main() {
   const navPages = checkNav();
 
   console.log(`PASS content assets: ${assets} file references reachable (present in public/ and not swallowed by a redirect).`);
-  console.log(`PASS docs nav: active tab, Brands | Partners switch and previous / next right on ${navPages} sample pages; help and use cases home cards match their index; help and use cases pages hide the left nav (built CSS rule + sidebar hook); use case pages have no rail and a breadcrumb home; root folder ids pinned; every page listed by one meta.json entry.`);
+  console.log(`PASS docs nav: ${navPages} pages match the sidebar, tabs, active section, previous and next links, home cards and breadcrumbs.`);
   console.log(`PASS openapi.yaml: parses, ${openApiPaths} paths; /docs/openapi.json is the same document.`);
   console.log(`PASS retired claims: ${retired.claims} patterns, 0 hits in ${retired.files} files (docs pages, blog posts, skill.md, openapi.yaml).`);
   console.log(`PASS changelog data: /changelog.json has ${feedEntries} entries newest first matching the source; /changelog/context.md is _context.md.`);
@@ -745,14 +730,38 @@ function checkContentAssets(pages) {
   const PAGE_LINK = /(?:\]\(|href:\s*['"]|href=['"])(\/[^)'"\s]*)/g;
   const pageIds = new Set([...pages.map((page) => new URL(page.url).pathname), '/blog']);
   const refs = new Set();
+  const redirects = json(join(ROOT, 'src/config/docs-redirects.json'));
+  const media = json(join(ROOT, 'content/docs/meta.json')).media;
+  for (const [name, image] of Object.entries(media)) {
+    assert.ok(image.alt?.trim(), `${name}: missing image description`);
+    for (const variant of [image.desktop, image.mobile]) {
+      assert.ok(variant.width > 0 && variant.height > 0 && variant.src.endsWith('.webp'), `${name}: image dimensions or file type`);
+      refs.add(variant.src);
+    }
+  }
   for (const file of walk(join(ROOT, 'content'))) {
     if (!/\.mdx?$/.test(file) && !/\/meta\.json$/.test(file)) continue;
     const body = read(file);
+    const path = relative(ROOT, file);
+    const historical = /^content\/(?:blog|changelog)\//.test(path);
     for (const match of body.matchAll(FILE_REF)) refs.add(match[1]);
     for (const match of body.matchAll(PAGE_LINK)) {
       const target = match[1].split(/[?#]/)[0].replace(/(.)\/$/, '$1');
       if (/\.[a-z0-9]{2,5}$/i.test(target)) continue;
-      assert.ok(pageIds.has(target), `${relative(ROOT, file)} links ${target}, which is not a page under /docs or /blog`);
+      // Keep published blog posts and release notes intact. Their old links must resolve in one hop.
+      const destination = historical && redirects[target] ? redirects[target].split('#')[0] : target;
+      assert.ok(pageIds.has(destination), `${path} links ${target}, which is not a page under /docs or /blog`);
+    }
+  }
+  for (const file of ['public/docs/skill.md', 'public/docs/openapi.yaml']) {
+    for (const [, target] of read(join(ROOT, file)).matchAll(/(\/docs\/[\w./-]+(?:#[\w-]+)?)/g)) {
+      const [path, anchor] = target.split('#');
+      if (/\.(?:md|yaml)$/.test(path)) {
+        assert.ok(existsSync(join(ROOT, 'public', path)) || pageIds.has(path.slice(0, -3)), `${file}: unknown file ${path}`);
+        continue;
+      }
+      assert.ok(pageIds.has(path), `${file}: stale docs link ${target}`);
+      if (anchor) assert.ok(read(join(APP, `${path.slice(1)}.html`)).includes(`id="${anchor}"`), `${file}: missing anchor ${target}`);
     }
   }
 

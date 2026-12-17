@@ -9,28 +9,18 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loader } from 'fumadocs-core/source';
+import { JSON_SCHEMA, load } from 'js-yaml';
 
 const ROOT = join(fileURLToPath(import.meta.url), '..', '..');
 // Docs and blog are proxied at affitor.com/docs and affitor.com/blog (multi-zone).
 const SITE = 'https://affitor.com/docs';
 const BLOG_SITE = 'https://affitor.com/blog';
 
-// Docs titles and descriptions are flat, single-line frontmatter values.
+// Use the same YAML rules as the source inventory, including quoted titles and descriptions.
 function frontmatter(file) {
-  const src = readFileSync(file, 'utf8');
-  const m = src.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  const out = {};
-  if (!m) return out;
-  for (const line of m[1].split('\n')) {
-    const kv = line.match(/^([A-Za-z][\w-]*):\s*(.*)$/);
-    if (!kv) continue;
-    let v = kv[2].trim();
-    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
-      v = v.slice(1, -1);
-    }
-    out[kv[1]] = v;
-  }
-  return out;
+  const header = readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!header) throw new Error(`Missing frontmatter in ${file}`);
+  return load(header[1], { schema: JSON_SCHEMA });
 }
 
 function walk(dir) {
@@ -53,24 +43,22 @@ function docsSource() {
   return loader({ baseUrl: '/docs', source: { files } });
 }
 
-/** One `## Tree: Group` section per sidebar group, in sidebar order (the meta.json files under content/docs). */
+/** Traverse the same MDX pages and groups as the sidebar. The landing page has an explicit index twin. */
 function sections() {
-  const out = [];
-  for (const tree of docsSource().pageTree.children) {
-    if (tree.type !== 'folder') continue;
-    let lines = [`## ${tree.name}`, ''];
-    for (const node of tree.children) {
-      if (node.type === 'separator') {
-        if (lines.length > 2) out.push(lines.join('\n'));
-        lines = [`## ${tree.name}${node.name ? `: ${node.name}` : ''}`, ''];
-      } else if (node.type === 'page' && node.$ref) {
-        // Pointer links ($ref unset) lead to a page listed in another tree; each page appears once.
-        lines.push(`- [${node.name}](${SITE}/${node.url.replace(/^\/docs\/?/, '') || 'index'}.md)`);
-      }
-    }
-    if (lines.length > 2) out.push(lines.join('\n'));
-  }
-  return out.join('\n\n');
+  const source = docsSource();
+  const { groups } = JSON.parse(readFileSync(join(ROOT, 'content/docs/meta.json'), 'utf8'));
+  const pages = new Map(source.getPages().map((page) => [page.url, page.data.title]));
+  const sections = groups.map(({ title, sections }) => {
+    const lines = sections.flatMap(({ items }) => items.map(({ url }) => {
+      const name = pages.get(url);
+      if (!name) throw new Error(`Sidebar target missing or duplicated: ${url}`);
+      pages.delete(url);
+      return `- [${name}](${SITE}/${url.replace(/^\/docs\/?/, '') || 'index'}.md)`;
+    }));
+    return `## ${title}\n\n${lines.join('\n')}`;
+  });
+  if (pages.size) throw new Error(`Unlisted docs: ${[...pages.keys()].join(', ')}`);
+  return sections.join('\n\n');
 }
 
 export function generateLlms() {
@@ -78,10 +66,11 @@ export function generateLlms() {
 
 > Documentation for Affitor affiliate programs, tracking, commissions, and payouts.
 
-## Start here
+## For coding agents
 
 - [Agent integration runbook](${SITE}/skill.md): Integrate tracking and verify it end-to-end.
-- [Connect your AI tool](${SITE}/api-reference/connect-ai-tool.md): Add the Affitor MCP server to Claude, ChatGPT, Cursor and other AI apps and sign in with your Affitor account. Read-only, no API key.
+- [OpenAPI specification](${SITE}/openapi.yaml) for tracking requests and responses.
+- [Connect an AI app](${SITE}/ai/connect.md) with your Affitor account and review the permissions it requests.
 - [Complete documentation](${SITE}/llms-full.txt): Every documentation page, blog post, and changelog entry, with page identifiers and source metadata.
 - [Sitemap](https://affitor.com/sitemap.xml): Every public page on affitor.com, including the docs and the blog.
 

@@ -4,13 +4,14 @@ import type { Metadata } from 'next';
 import { PostHog } from '@/components/posthog';
 import { ThemeRoot } from '@/components/theme-root';
 import { BLOG_DOCS_ORIGIN, SITE_URL } from '@/lib/site';
-import { Inter } from 'next/font/google';
 import localFont from 'next/font/local';
 
 // Self-hosted at build time (no Google Fonts CSS or origin at runtime, no render-blocking stylesheet).
 // No preload: measured, a preloaded Inter made first paint shape the variable font on slow CPUs (mobile LCP
 // +140 ms); without it the first paint uses the metric-matched fallback and Inter swaps in (CLS ~0).
-const inter = Inter({ subsets: ['latin'], axes: ['opsz'], variable: '--font-inter', display: 'swap', preload: false });
+const inter = localFont({
+  src: './fonts/Inter.woff2', weight: '100 900', variable: '--font-inter', display: 'swap', preload: false,
+});
 // JetBrains Mono ships from the repo (latin, variable weight; SIL OFL 1.1): the next/font/google fetch for it failed
 // every production build on 14/12 ('next/font/google queries have exactly one entry'), while Inter kept building.
 const mono = localFont({
@@ -48,6 +49,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `if(/^\\/docs(?:\\/|$)/.test(location.pathname)){try{let d=document.documentElement.dataset;d.docsTheme=localStorage.getItem('docs-theme')==='dark'?'dark':'light'}catch{}}` }} />
+      </head>
       <body>
         <ThemeRoot>{children}</ThemeRoot>
         <PostHog />

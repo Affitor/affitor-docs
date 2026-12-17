@@ -2,7 +2,7 @@ name: Agent surface
 
 on:
   pull_request:
-    branches: [main, uat]
+    branches: [main, docs-v2]
 
 permissions:
   contents: read
@@ -18,6 +18,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node scripts/check-site-nav.mjs
+      - run: node scripts/check-docs-redirects.mjs --check
       - run: npm run build
       - run: node scripts/check-agent-surface.mjs
       - run: node scripts/check-docs-host.mjs

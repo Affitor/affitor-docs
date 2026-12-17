@@ -1,0 +1,64 @@
+---
+title: "Glossary"
+description: "Look up Affitor terms for partner links, attribution, tracking events, commission review, invoices and withdrawals."
+kind: reference
+last_updated: "2026-12-15"
+---
+
+Use this page to match a word in Affitor with the record it describes. If you’re tracing a specific order, keep the referral visit, customer and payment identifiers separate.
+
+## People and programs [#people-and-programs]
+
+| Term | Meaning |
+| --- | --- |
+| Brand or advertiser | The business that runs an affiliate program. It sets terms and pays for eligible results. |
+| Partner or affiliate | A person or business that promotes a product using a referral link. |
+| Program | One offer with its own settings, partners and reward rules. A brand can operate several. |
+| Group | Partners covered by a shared set of terms. Check the [group rules](/docs/brand/groups) when two partners earn different amounts. |
+| Marketplace | The [public program directory](https://affitor.com/marketplace). An application can still require approval. |
+| Verified | A program badge based on Affitor’s checks. Open it to see what was checked. |
+
+## Links and attribution [#links-and-attribution]
+
+**Referral link**. A saved address that identifies a partner for a specific program. It can look like `example.com/?via=matt`, `example.com/?aff=matt` or `example.com/r/matt`. Share the address [issued by the program](/docs/partners/links).
+
+**Brand referral link**. A separate Affitor link, such as `affitor.com/r/jess-k`, for [introducing a new advertiser](/docs/partners/referral-rewards).
+
+**Attribution**. The decision about who receives credit. The **attribution window** limits how long a click can qualify. The **commission duration** determines which payments can earn rewards. [Compare the two clocks](/docs/api/attribution).
+
+**Lead**. A signup reported to Affitor. A **provisional** browser signup can still need confirmation from the server before a customer key is usable.
+
+## Tracking identifiers [#tracking-identifiers]
+
+| Identifier | Example | When to reuse it |
+| --- | --- | --- |
+| Click ID | A value returned by the tracker | Carry it from the visit into signup or checkout. |
+| Customer key | `customer_031` | Use it for the same customer across purchases and renewals. |
+| Transaction ID | `order_1048` | Reuse it when retrying one payment. Use a new one for the next payment. |
+| Sale ID | `42` | Look up the payment record Affitor created. |
+| Commission ID | `17` | Reconcile the specific reward if the response includes one. |
+
+## Earnings and payments [#earnings-and-payments]
+
+- **Commission** is a reward for a qualifying action. **Recurring** terms can cover later eligible payments. **One-time** terms limit a reward to one qualifying purchase within their scope.
+- **Hold** is a waiting period before an amount can clear. A refund can change what remains payable.
+- **Performance-based pricing** is how Affitor charges a brand: 3.5% of partner-driven revenue per program, after that program's first $10,000. On an invoice it appears as the **Affitor** amount. [See how pricing works](/docs/pricing).
+- **Ready to withdraw** is what a partner can request now. **Withdrawal** is the transfer request itself. [Check its status](/docs/partners/payouts#history).
+
+## Browser and server tracking [#browser-and-server-tracking]
+
+**Program ID** identifies the program for the public tracking script. The program API key is private and belongs on your server.
+
+**Signup helper** is the browser function that submits a lead when a customer registers. If the result is provisional, your server still needs to [confirm the signup](/docs/tracking/signups).
+
+**Server-side tracking** sends verified events from your application to Affitor. **Stripe metadata** is information you attach to a Stripe object so that a later event can carry the referral identifier. [Read the Checkout example](/docs/integrations/stripe-checkout).
+
+**Test mode** records test events for supported operations. A live refund request can adjust a commission even with a test flag. [Check which operations support tests](/docs/api/test-mode) before trying one.
+
+## Integration tools [#integration-tools]
+
+**API** calls let your server report events. An **SDK** wraps common calls in code for your programming language. A **webhook** is an event one service sends to another, such as a payment notification from Polar to your app.
+
+The **CLI** runs commands in your project. **MCP**, the Model Context Protocol, lets a compatible AI app access tools you’ve authorized. [Choose the connection that fits your task](/docs/ai/connect).
+
+<NextStep title="How Affitor works" href="/docs/how-it-works" />

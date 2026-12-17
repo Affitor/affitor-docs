@@ -1,0 +1,116 @@
+---
+title: "Add tracking to Next.js"
+description: "Load the tracker in Next.js, read referral data in the browser and send signup or purchase events from your server."
+kind: guide
+last_updated: "2026-12-15"
+---
+
+Load the tracker once in your Next.js app. Carry the referral click through registration, then link it to the new account from your server. You can use the same approach with Auth.js, Clerk or Supabase.
+
+Run `npm install @affitor/sdk@2.1.5`. Keep your [program API key](/docs/brand/api-keys) in `AFFITOR_API_KEY` on the server. Only the numeric program ID belongs in client code.
+
+## 1. Capture the click [#1-capture-the-click]
+
+Create `app/affitor-provider.jsx` and replace `YOUR_PROGRAM_ID` with the value from your [tracking settings](/docs/tracking/clicks).
+
+```jsx
+'use client'
+
+import { AffitorProvider } from '@affitor/sdk/react'
+
+export function Providers({ children }) {
+  return (
+    <AffitorProvider programId="YOUR_PROGRAM_ID">
+      {children}
+    </AffitorProvider>
+  )
+}
+```
+
+In `app/layout.jsx`, wrap your existing page content once.
+
+```jsx
+import { Providers } from './affitor-provider'
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body><Providers>{children}</Providers></body>
+    </html>
+  )
+}
+```
+
+With the Pages Router, put the same provider around `<Component {...pageProps} />` in `pages/_app.jsx`. Keep a single provider around the pages that share a program.
+
+If consent is required, set `window.AFFITOR_CONSENT = 'required'` before the tracker loads and [wire up the banner](/docs/tracking/clicks#consent). The provider loads the script automatically.
+
+In this React 19 signup form for the App Router, read the click at submission time. The hook returns `null` while loading. A visitor can finish registration without a referral.
+
+```jsx
+'use client'
+
+import { useAffitor } from '@affitor/sdk/react'
+
+export function SignupForm({ register, children }) {
+  const tracker = useAffitor()
+
+  async function submit(formData) {
+    const clickId = tracker?.getClickId()
+    if (clickId) formData.set('affitor_click_id', clickId)
+    await register(formData)
+  }
+
+  return <form action={submit}>{children}</form>
+}
+```
+
+Here `register` is your existing registration action. Read the click before leaving your site for an external sign-in page. If the sign-in process redirects the visitor, store the click with the signup attempt first.
+
+## 2. Track the signup [#2-track-the-signup]
+
+Use your verified account ID. Call this server helper once after registration. It defaults to test mode so you can check the request before recording real signups.
+
+```js
+import { Affitor } from '@affitor/sdk/server'
+
+export async function recordNewUser(user, clickId, test = true) {
+  if (!clickId) return { state: 'no_click' }
+  const client = new Affitor({ apiKey: process.env.AFFITOR_API_KEY })
+  const result = await client.trackLead({
+    customerExternalId: String(user.id),
+    clickId,
+    additionalData: { test_mode: test }
+  })
+  if (!result.ok || !result.data?.success) {
+    const retry = result.status === 0 || result.status === 429 || result.status >= 500
+    return { state: retry ? 'retry' : 'review', status: result.status }
+  }
+  if (result.data.data?.test_mode) return { state: 'test' }
+  return { state: result.data.provisional ? 'provisional' : 'linked' }
+}
+```
+
+For real signups, pass `false` as the last argument. Keep registration successful if tracking fails. Queue temporary failures with the same click and customer key.
+
+### Use the right signup callback [#use-the-right-signup-callback]
+
+Run the helper when your application has created and verified a new account. A request that merely loads a page or passes through middleware cannot confirm registration.
+
+| Signup flow | Where to get the click |
+| --- | --- |
+| App Router | In a Server Action, read `formData.get('affitor_click_id')`. A Route Handler can also read `(await cookies()).get('affitor_click_id')?.value` from `next/headers` when the browser sends that cookie. |
+| Pages Router | In your API route, read `req.cookies.affitor_click_id` or the click submitted by the form. Pass it to the same server helper after creating the account. |
+| Auth.js or NextAuth | If `events.createUser` can recover the stored click, pass it with the new database user ID. Otherwise, complete the handoff in a signed-in route after the redirect. Check that this was a new account before recording a lead. |
+| Clerk | Read the click before the redirect. In the verified `user.created` webhook, retrieve the saved click and use the new Clerk user’s `id`. The webhook cannot read browser cookies. |
+| Supabase | Forward the saved click to your server or Edge Function when you call `signUp`. After verification, use the Supabase user’s `id`. A database trigger cannot read the browser cookie. |
+
+Use the account ID from your server’s verified registration result. Treat the click ID as referral data. Keep the same user ID when you report a payment.
+
+## 3. Check the result before billing [#3-check-the-result-before-billing]
+
+Test one registration through a partner link and one direct visit in a separate browser profile. Inspect the helper’s result even when your route returns HTTP 200. A direct visitor can return `no_click`. For 400, check for a prior lead or mismatched click before retrying. A provisional result needs [server confirmation](/docs/tracking/signups).
+
+Use the same customer ID in [Stripe Checkout](/docs/integrations/stripe-checkout) or [a server-reported sale](/docs/tracking/server). [Verify both paths separately](/docs/tracking/test) if you use different providers.
+
+<NextStep title="Verify your tracking setup" href="/docs/tracking/test" />

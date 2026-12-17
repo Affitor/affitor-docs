@@ -1,0 +1,200 @@
+[
+  {
+    "code": "invalid_request",
+    "http": 400,
+    "urls": [
+      "/docs/api/errors#invalid_request",
+      "/docs/api-reference/errors#invalid_request"
+    ]
+  },
+  {
+    "code": "no_attribution",
+    "http": 400,
+    "urls": [
+      "/docs/api/errors#no_attribution"
+    ]
+  },
+  {
+    "code": "validation_failed",
+    "http": 400,
+    "urls": [
+      "/docs/api/errors#validation_failed"
+    ]
+  },
+  {
+    "code": "api_key_rotation_required",
+    "http": 401,
+    "urls": [
+      "/docs/api/errors#api_key_rotation_required",
+      "/docs/api-reference/errors#api_key_rotation_required"
+    ]
+  },
+  {
+    "code": "invalid_key",
+    "http": 401,
+    "urls": [
+      "/docs/api/errors#invalid_key"
+    ]
+  },
+  {
+    "code": "unauthorized",
+    "http": 401,
+    "urls": [
+      "/docs/api/errors#unauthorized"
+    ]
+  },
+  {
+    "code": "ACCOUNT_BLOCKED",
+    "http": 403,
+    "urls": [
+      "/docs/api/errors#ACCOUNT_BLOCKED"
+    ]
+  },
+  {
+    "code": "PROVIDER_EMAIL_NOT_VERIFIED",
+    "http": 403,
+    "urls": [
+      "/docs/api/errors#PROVIDER_EMAIL_NOT_VERIFIED"
+    ]
+  },
+  {
+    "code": "forbidden",
+    "http": 403,
+    "urls": [
+      "/docs/api/errors#forbidden"
+    ]
+  },
+  {
+    "code": "insufficient_key_permission",
+    "http": 403,
+    "urls": [
+      "/docs/api/errors#insufficient_key_permission"
+    ]
+  },
+  {
+    "code": "not_found",
+    "http": 404,
+    "urls": [
+      "/docs/api/errors#not_found"
+    ]
+  },
+  {
+    "code": "duplicate_transaction",
+    "http": 409,
+    "urls": [
+      "/docs/api/errors#duplicate_transaction"
+    ]
+  },
+  {
+    "code": "link_disabled",
+    "http": 410,
+    "urls": [
+      "/docs/api/errors#link_disabled"
+    ]
+  },
+  {
+    "code": "partner_removed",
+    "http": 410,
+    "urls": [
+      "/docs/api/errors#partner_removed"
+    ]
+  },
+  {
+    "code": "unsupported_currency",
+    "http": 422,
+    "urls": [
+      "/docs/api/errors#unsupported_currency"
+    ]
+  },
+  {
+    "code": "rate_limited",
+    "http": 429,
+    "urls": [
+      "/docs/api/errors#rate_limited"
+    ]
+  },
+  {
+    "code": "internal_error",
+    "http": 500,
+    "urls": [
+      "/docs/api/errors#internal_error"
+    ]
+  },
+  {
+    "code": "analytics_busy",
+    "http": 503,
+    "urls": [
+      "/docs/api/errors#analytics_busy"
+    ]
+  },
+  {
+    "code": "participation_unavailable",
+    "http": 503,
+    "urls": [
+      "/docs/api/errors#participation_unavailable"
+    ]
+  },
+  {
+    "code": "already_configured",
+    "http": null,
+    "urls": [
+      "/docs/api/errors#already_configured"
+    ]
+  },
+  {
+    "code": "invalid_event_type",
+    "http": null,
+    "urls": [
+      "/docs/api/errors#invalid_event_type"
+    ]
+  },
+  {
+    "code": "missing_options",
+    "http": null,
+    "urls": [
+      "/docs/api/errors#missing_options"
+    ]
+  },
+  {
+    "code": "network_error",
+    "http": null,
+    "urls": [
+      "/docs/api/errors#network_error"
+    ]
+  },
+  {
+    "code": "no_api_key",
+    "http": null,
+    "urls": [
+      "/docs/api/errors#no_api_key"
+    ]
+  },
+  {
+    "code": "no_config",
+    "http": null,
+    "urls": [
+      "/docs/api/errors#no_config"
+    ]
+  },
+  {
+    "code": "not_logged_in",
+    "http": null,
+    "urls": [
+      "/docs/api/errors#not_logged_in"
+    ]
+  },
+  {
+    "code": "stripe_setup_moved",
+    "http": null,
+    "urls": [
+      "/docs/api/errors#stripe_setup_moved"
+    ]
+  },
+  {
+    "code": "unexpected_error",
+    "http": null,
+    "urls": [
+      "/docs/api/errors#unexpected_error"
+    ]
+  }
+]
