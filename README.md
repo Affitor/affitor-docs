@@ -11,6 +11,8 @@ Affitor is an affiliate platform for SaaS. These docs help brands run a program,
 - Any page as Markdown: add `.md` to its URL
 - API spec: [openapi.json](https://affitor.com/docs/openapi.json)
 
+Before writing, follow the [publishing standards](CONTENT-STANDARD.md#publishing-standards) for examples, layout and review checks.
+
 ## Suggest a fix
 
 Open an issue with the page URL, what you saw and what you expected. Small text fixes can come as a pull request that changes files in `content/` only. We check every change against the product before merging. Pricing, payout and terms pages change only through the Affitor team.

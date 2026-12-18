@@ -9,6 +9,7 @@
     "build": "next build",
     "start": "next start",
     "check:pkgnames": "bash scripts/check-dead-package-names.sh",
+    "check:publishing": "node scripts/check-publishing.mjs",
     "gen:llms": "node scripts/gen-llms.js"
   },
   "keywords": [],
