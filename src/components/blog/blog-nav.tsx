@@ -12,6 +12,10 @@ const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayout
 
 const menuId = (label: string) => `site-menu-${label.toLowerCase()}`;
 
+// Match the public web header even when the article sets its own typeface and radius.
+const navStyle = { fontFamily: 'var(--font-inter), sans-serif', letterSpacing: '0.01em', fontVariationSettings: '"opsz" 14' };
+const primaryAction = 'flex h-8 items-center whitespace-nowrap rounded-[8px] px-3 text-sm font-semibold text-white bg-[#155DFC] hover:bg-[#1047C9] border border-transparent transition-colors duration-150';
+
 const groupTitle = 'text-xs font-semibold uppercase tracking-[0.04em] text-[#6a7383] dark:text-fd-muted-foreground';
 
 function DesktopMenu({
@@ -54,7 +58,7 @@ function DesktopMenu({
         aria-expanded={open}
         aria-controls={menuId(menu.label)}
         onClick={onToggle}
-        className={`flex h-8 items-center gap-1 rounded-md px-2.5 text-sm font-medium transition-colors ${
+        className={`flex h-8 items-center gap-1 rounded-[8px] px-2.5 text-sm font-medium transition-colors ${
           open
             ? 'bg-[#f1f3f5] text-[#0A2540] dark:bg-fd-muted dark:text-fd-foreground'
             : 'text-[#425466] hover:bg-[#f1f3f5] hover:text-[#0A2540] dark:text-fd-muted-foreground dark:hover:bg-fd-muted dark:hover:text-fd-foreground'
@@ -244,7 +248,7 @@ export function BlogNav() {
         ref={headerRef}
         // affitor.com's body sets letter-spacing 0.01em and uses static Inter (text optical size); this app loads Inter with
         // the opsz axis, so the header pins opsz 14 too. Both keep every link and the logo at affitor.com's x.
-        style={{ letterSpacing: '0.01em', fontVariationSettings: '"opsz" 14' }}
+        style={navStyle}
         className={`sticky top-0 z-50 transition-all duration-300 ${
           scrolled
             ? 'bg-white/80 backdrop-blur-lg border-b border-[#E5E7EB] shadow-sm dark:bg-fd-background/80 dark:border-fd-border'
@@ -280,7 +284,7 @@ export function BlogNav() {
                   <a
                     key={entry.label}
                     href={publicHref(entry.href, signedIn)}
-                    className="flex h-8 items-center whitespace-nowrap rounded-md px-2.5 text-sm font-medium text-[#425466] transition-colors hover:bg-[#f1f3f5] hover:text-[#0A2540] dark:text-fd-muted-foreground dark:hover:bg-fd-muted dark:hover:text-fd-foreground"
+                    className="flex h-8 items-center whitespace-nowrap rounded-[8px] px-2.5 text-sm font-medium text-[#425466] transition-colors hover:bg-[#f1f3f5] hover:text-[#0A2540] dark:text-fd-muted-foreground dark:hover:bg-fd-muted dark:hover:text-fd-foreground"
                   >
                     {entry.label}
                   </a>
@@ -288,19 +292,19 @@ export function BlogNav() {
               )}
             </nav>
 
-            {/* Desktop: theme toggle, Log in, primary CTA */}
+            {/* Desktop account actions */}
             <div className="hidden lg:flex items-center gap-2">
               {!dashboardHref && (
                 <a
                   href={LOGIN_LINK.href}
-                  className="flex h-8 items-center whitespace-nowrap rounded-md px-3 text-sm font-semibold text-[#0A2540] hover:bg-[#f1f3f5] dark:text-fd-foreground dark:hover:bg-fd-muted"
+                  className="flex h-8 items-center whitespace-nowrap rounded-[8px] px-3 text-sm font-semibold text-[#0A2540] hover:bg-[#f1f3f5] dark:text-fd-foreground dark:hover:bg-fd-muted"
                 >
                   {LOGIN_LINK.label}
                 </a>
               )}
               <a
                 href={cta.href}
-                className="flex h-9 items-center whitespace-nowrap rounded-full px-3.5 text-sm font-semibold text-white bg-[#155DFC] hover:bg-[#1047C9] transition-colors duration-150"
+                className={primaryAction}
               >
                 {cta.label}
               </a>
@@ -311,7 +315,7 @@ export function BlogNav() {
             <div className="flex lg:hidden items-center gap-2">
               <a
                 href={cta.href}
-                className="max-[359px]:hidden flex h-9 items-center whitespace-nowrap rounded-full px-3.5 text-sm font-semibold text-white bg-[#155DFC] hover:bg-[#1047C9] border border-transparent transition-colors duration-150"
+                className={`max-[359px]:hidden ${primaryAction}`}
               >
                 {cta.label}
               </a>
@@ -341,7 +345,7 @@ export function BlogNav() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          style={{ letterSpacing: '0.01em', fontVariationSettings: '"opsz" 14' }}
+          style={navStyle}
           className="fixed inset-0 z-[60] overflow-y-auto bg-white lg:hidden dark:bg-fd-background"
         >
           <div className="flex h-14 items-center justify-between border-b border-[#e3e8ee] px-4 dark:border-fd-border">
@@ -375,7 +379,7 @@ export function BlogNav() {
               <a
                 href={cta.href}
                 onClick={() => setDrawerOpen(false)}
-                className="flex h-10 items-center justify-center rounded-md text-sm font-semibold text-white bg-[#155DFC] hover:bg-[#1047C9] transition-colors"
+                className="flex h-10 items-center justify-center rounded-[8px] text-sm font-semibold text-white bg-[#155DFC] hover:bg-[#1047C9] transition-colors"
               >
                 {cta.label}
               </a>
@@ -383,7 +387,7 @@ export function BlogNav() {
                 <a
                   href={LOGIN_LINK.href}
                   onClick={() => setDrawerOpen(false)}
-                  className="flex h-10 items-center justify-center rounded-md border border-[#d8dee4] text-sm font-semibold text-[#0A2540] dark:border-fd-border dark:text-fd-foreground"
+                  className="flex h-10 items-center justify-center rounded-[8px] border border-[#d8dee4] text-sm font-semibold text-[#0A2540] dark:border-fd-border dark:text-fd-foreground"
                 >
                   {LOGIN_LINK.label}
                 </a>
