@@ -199,7 +199,7 @@ function inventory() {
       sourceDate: data.updated ?? data.date,
       body: markdown(data, id),
       date: data.date, category: data.category, title: data.title, description: data.description,
-      metaDescription: data.metaDescription,
+      authors: data.authors, hasUpdate: data.updated !== undefined, metaDescription: data.metaDescription,
     };
   });
   return [...docs, blogIndexInventory(posts), ...posts, ...changelogInventory()];
@@ -223,11 +223,14 @@ function blogIndexInventory(posts) {
   };
 }
 
-/** The built /blog page: the twin link, and one CollectionPage whose ItemList is the twin's list, in order. */
-/**
- * CORE-1010 P1.2: a post's search snippet may differ from its dek. The prerendered page carries
- * metaDescription (or description) in <meta name="description">, and still shows description as the dek.
- */
+const attr = (node, name) => node.attrs?.find((a) => a.name === name)?.value;
+const text = (node) => node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(text).join('');
+const find = (node, tag) => [
+  ...(node.tagName === tag ? [node] : []),
+  ...(node.childNodes ?? []).flatMap((child) => find(child, tag)),
+];
+
+/** Keep search snippets separate from the visible title and one dated byline. */
 function checkBlogMeta(posts) {
   for (const post of posts) {
     const route = `/${post.id}`;
@@ -238,11 +241,24 @@ function checkBlogMeta(posts) {
     const expected = post.metaDescription ?? post.description;
     assert.equal(content, expected, `${route}: meta description`);
     if (post.metaDescription !== undefined) assert.ok(post.metaDescription.length <= 160, `${route}: metaDescription over 160`);
-    assert.ok(decodeEntities(html).includes(post.description), `${route}: the dek under the H1 must stay description`);
+
+    const headers = find(parseHtml(html), 'header').filter((node) => attr(node, 'class')?.split(/\s+/).includes('blog-mast'));
+    assert.equal(headers.length, 1, `${route}: expected one masthead`);
+    const children = headers[0].childNodes.filter((node) => node.tagName);
+    assert.deepEqual(children.map((node) => node.tagName), ['h1', 'div'], `${route}: title and byline only`);
+    assert.equal(text(children[0]), post.title, `${route}: post title`);
+    const times = find(children[1], 'time');
+    assert.deepEqual(times.map((node) => attr(node, 'datetime')), [post.updated], `${route}: single byline date`);
+    const date = new Date(post.updated).toLocaleDateString('en-US', {
+      month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+    });
+    const names = post.authors.map((name) => name.replace(/, Founder$/, '')).join(', ');
+    assert.equal(text(children[1]), `${names} · ${post.hasUpdate ? 'Updated ' : ''}${date}`, `${route}: byline`);
   }
   return posts.filter((post) => post.metaDescription !== undefined).length;
 }
 
+/** The built /blog page: the twin link, and one CollectionPage whose ItemList is the twin's list, in order. */
 function checkBlogIndexHtml(index) {
   const html = read(join(APP, 'blog.html'));
   const links = [...html.matchAll(/<link\b[^>]*>/g)].map((match) => match[0])
@@ -473,12 +489,6 @@ function checkNav() {
     ['Docs', '/docs'], ['Brand', '/docs#run-a-program'],
     ['Partner', '/docs#earn-as-a-partner'], ['Developer', '/docs#connect-your-product'],
   ];
-  const attr = (node, name) => node.attrs?.find((a) => a.name === name)?.value;
-  const text = (node) => node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(text).join('');
-  const find = (node, tag) => [
-    ...(node.tagName === tag ? [node] : []),
-    ...(node.childNodes ?? []).flatMap((child) => find(child, tag)),
-  ];
   const hrefs = (links) => links.map((node) => attr(node, 'href'));
   for (const group of groups) {
     const articles = group.sections.flatMap((s) => s.items).map((item) => item.url).filter((url) => url !== '/docs');
@@ -581,7 +591,7 @@ function main() {
   const openApiPaths = checkOpenApi();
   const pages = inventory();
   const separateMeta = checkBlogMeta(pages.filter((page) => page.type === 'blog' && page.id.startsWith('blog/')));
-  console.log(`PASS blog meta: ${separateMeta} posts carry their own search snippet; every dek stays description`);
+  console.log(`PASS blog meta: ${separateMeta} posts carry their own search snippet; all mastheads have one dated byline`);
   const ids = pages.map((page) => page.id);
   assert.equal(new Set(ids).size, ids.length, 'Duplicate source page ids');
   const manifest = json(join(ROOT, '.next/prerender-manifest.json'));
