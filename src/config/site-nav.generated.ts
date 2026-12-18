@@ -2,8 +2,8 @@
 // change the web source, then run the sync. CI refuses a hand edit (the body hash below must match the data).
 import type { FooterColumn, HeaderEntry, SiteLink } from './site-nav-types';
 
-export const SITE_NAV_SOURCE_SHA256 = 'bddcab7dcead9b3a5ea7491ef0c6b906bcc0f56b98900d78ebee4d49775d710d';
-export const SITE_NAV_BODY_SHA256 = 'b3343a767a23159de7d7070fd3805d4a3ef49cb379a8d5101b87fd4d80ed580a';
+export const SITE_NAV_SOURCE_SHA256 = 'c37f721992f1c048b9843192401965d575b2d19384e56b890ab43b9d322b39e0';
+export const SITE_NAV_BODY_SHA256 = '4d17608cb74ccb44eb84bb6d7e747201cd7caf1787abf04de298fb2c7921de2c';
 export const DOCS_LINK: SiteLink = {"label":"Docs","href":"/docs"};
 export const HEADER_NAV: HeaderEntry[] = [
   {
@@ -76,7 +76,19 @@ export const HEADER_NAV: HeaderEntry[] = [
   },
   {
     "label": "How it works",
-    "href": "https://affitor.com/#how-it-works"
+    "href": "https://affitor.com/home#how-it-works"
+  },
+  {
+    "label": "Marketplace",
+    "href": "https://affitor.com/marketplace"
+  },
+  {
+    "label": "Pricing",
+    "href": "https://affitor.com/pricing"
+  },
+  {
+    "label": "Docs",
+    "href": "/docs"
   },
   {
     "label": "Resources",
@@ -84,12 +96,6 @@ export const HEADER_NAV: HeaderEntry[] = [
       {
         "title": "Learn",
         "items": [
-          {
-            "label": "Docs",
-            "description": "Guides and API reference",
-            "href": "/docs",
-            "icon": "book"
-          },
           {
             "label": "Support",
             "description": "Contact, status and glossary",
@@ -129,19 +135,11 @@ export const HEADER_NAV: HeaderEntry[] = [
       "image": "https://affitor.com/nav/payments-connected.webp",
       "imageAlt": "Payments settings with Stripe connected"
     }
-  },
-  {
-    "label": "Marketplace",
-    "href": "https://affitor.com/marketplace"
-  },
-  {
-    "label": "Pricing",
-    "href": "https://affitor.com/pricing"
   }
 ];
 export const LOGIN_LINK: SiteLink = {"label":"Sign in","href":"https://affitor.com/login"};
 export const SIGNUP_LINK: SiteLink = {"label":"Create free account","href":"https://affitor.com/signup"};
-export const FOOTER_TAGLINE = "The AI-native affiliate network. Built for modern SaaS companies who want to grow through partnerships.";
+export const FOOTER_TAGLINE = "The AI-native affiliate network for SaaS companies and their partners.";
 export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     "title": "Product",
@@ -152,7 +150,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       },
       {
         "label": "Features",
-        "href": "https://affitor.com/#features"
+        "href": "https://affitor.com/home#features"
       },
       {
         "label": "Pricing",
@@ -165,28 +163,20 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       {
         "label": "AI agents",
         "href": "https://affitor.com/agents"
-      },
-      {
-        "label": "How it works",
-        "href": "https://affitor.com/#how-it-works"
-      },
-      {
-        "label": "About",
-        "href": "https://affitor.com/about"
-      },
-      {
-        "label": "Careers",
-        "href": "https://affitor.com/careers"
-      },
-      {
-        "label": "Affitor Refer Program",
-        "href": "https://affitor.com/marketplace/referral-program"
       }
     ]
   },
   {
     "title": "Resources",
     "links": [
+      {
+        "label": "Docs",
+        "href": "/docs"
+      },
+      {
+        "label": "How it works",
+        "href": "https://affitor.com/home#how-it-works"
+      },
       {
         "label": "Blog",
         "href": "/blog"
@@ -196,12 +186,25 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
         "href": "/changelog"
       },
       {
-        "label": "Documentation",
-        "href": "/docs"
-      },
-      {
         "label": "Switch to Affitor",
         "href": "https://affitor.com/switch"
+      }
+    ]
+  },
+  {
+    "title": "Company",
+    "links": [
+      {
+        "label": "About",
+        "href": "https://affitor.com/about"
+      },
+      {
+        "label": "Careers",
+        "href": "https://affitor.com/careers"
+      },
+      {
+        "label": "Refer a brand",
+        "href": "https://affitor.com/marketplace/referral-program"
       }
     ]
   },

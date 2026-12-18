@@ -40,14 +40,10 @@ const components: MDXComponents = {
 };
 
 function DocsArticle({ page }: { page: Page }) {
-  const { group, section, previous, next, item } = contextFor(page.url);
+  const { previous, next, item } = contextFor(page.url);
   const Body = page.data.body;
   if (page.url === '/docs') return <article data-page-id={item?.id} className="ad-home"><Body components={components} /><PageTools href="/docs/index.md" compact /></article>;
   const outline = page.data.toc.filter(entry => entry.depth <= 3);
-  const label = item?.breadcrumb || section?.title || item?.label || page.data.title;
-  const audience = item?.audience || group?.title;
-  const byRole: Record<string, string> = { Brands: 'run-a-program', Partners: 'earn-as-a-partner', Developers: 'connect-your-product' };
-  const roleId = audience && byRole[audience];
   const outlineLinks = outline.map(entry =>
     <a href={entry.url} key={entry.url} data-level={entry.depth}>{entry.title}</a>
   );
@@ -71,9 +67,6 @@ function DocsArticle({ page }: { page: Page }) {
   return <div className="ad-reader">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, '\\u003c') }} />
     <article data-page-id={item?.id} className="ad-article">
-      <nav aria-label="Breadcrumb" className="ad-crumb">
-        <a href="/docs">Docs</a><ChevronRight />{roleId ? <a href={'/docs#' + roleId}>{audience}</a> : audience}<ChevronRight /><span>{label}</span>
-      </nav>
       <h1>{page.data.title}</h1>
       <div className="ad-prose"><Body components={articleComponents} /></div>
       <nav className="ad-neighbours" aria-label="Previous and next pages">
@@ -97,7 +90,7 @@ function DocsArticle({ page }: { page: Page }) {
 export default async function DocsPage({ params }: Props) {
   const page = source.getPage((await params).slug);
   if (!page) notFound();
-  return <DocsShell url={page.url}>
+  return <DocsShell url={page.url} title={page.data.title}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: getDocArticle(page).jsonLd }} />
     <DocsArticle page={page} />
   </DocsShell>;

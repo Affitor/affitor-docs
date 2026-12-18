@@ -463,23 +463,16 @@ function checkHtml(page, route) {
   }
 }
 
-// Check the prerendered tabs, active section, sidebar order, breadcrumbs and neighbours for every doc.
+// Check the prerendered role links, active section, sidebar order, breadcrumbs and neighbours for every doc.
 function checkNav() {
   const { groups } = json(join(ROOT, 'content/docs/meta.json'));
   const all = groups.flatMap((group) => group.sections.flatMap((section) => section.items));
   const contact = '/docs/help/contact'; // Linked from More resources, not duplicated in the sidebar.
   const sidebar = all.map((item) => item.url).filter((url) => url !== contact);
-  const tabs = [
-    ['Guides', '/docs'], ['Integrations', '/docs/brand/integrations'], ['API reference', '/docs/api'],
-    ['CLI & AI', '/docs/cli'], ['Help', '/docs/help'],
+  const roles = [
+    ['Docs', '/docs'], ['Brand', '/docs#run-a-program'],
+    ['Partner', '/docs#earn-as-a-partner'], ['Developer', '/docs#connect-your-product'],
   ];
-  const active = (url) => {
-    if (/^\/docs\/(?:brand\/integrations$|integrations\/|tracking\/(?:stripe-payments|connect-stripe)$)/.test(url)) return 'Integrations';
-    if (/^\/docs\/api(?:$|\/)/.test(url)) return 'API reference';
-    if (/^\/docs\/(?:cli|ai)(?:$|\/)/.test(url)) return 'CLI & AI';
-    if (/^\/docs\/(?:help|glossary)(?:$|\/)/.test(url)) return 'Help';
-    return 'Guides';
-  };
   const attr = (node, name) => node.attrs?.find((a) => a.name === name)?.value;
   const text = (node) => node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(text).join('');
   const find = (node, tag) => [
@@ -498,9 +491,12 @@ function checkNav() {
           assert.equal(match.length, 1, `${url}: expected one ${label} nav`);
           return match[0];
         };
-        const links = find(nav('Docs sections'), 'a');
-        assert.deepEqual(links.map((n) => [text(n), attr(n, 'href')]), tabs, `${url}: docs sections`);
-        assert.deepEqual(links.filter((n) => attr(n, 'aria-current') === 'true').map(text), [active(url)], `${url}: active tab`);
+        const links = find(nav('Browse by role'), 'a');
+        const [role, target] = roles.find(([label]) => label + 's' === group.title) ?? roles[0];
+        assert.deepEqual(links.map((n) => [text(n), attr(n, 'href')]), roles, `${url}: docs roles`);
+        assert.deepEqual(links.filter((n) => attr(n, 'aria-current') === 'true').map(text), [role], `${url}: active role`);
+        const resources = hrefs(find(nav('More resources'), 'a'));
+        assert.ok(resources.includes(contact), `${url}: link contact from More resources`);
         const side = nav('Docs sidebar');
         const items = find(side, 'a');
         assert.deepEqual(hrefs(items), sidebar, `${url}: sidebar links must match the group order`);
@@ -508,6 +504,10 @@ function checkNav() {
         const opened = find(side, 'details').filter((n) => attr(n, 'open') !== undefined);
         assert.deepEqual(opened.map((n) => text(find(n, 'summary')[0])), section.title ? [section.title] : [], `${url}: expand only the current section`);
         if (url === '/docs') {
+          const sections = find(doc, 'section').map((n) => attr(n, 'id'));
+          for (const [, href] of roles.slice(1)) {
+            assert.ok(sections.includes(href.split('#')[1]), `${href}: missing role section`);
+          }
           const homeLinks = find(doc, 'a');
           const cards = (name) => homeLinks.filter((n) => attr(n, 'class')?.split(/\s+/).includes(name));
           for (const [name, count] of [['popular-card', 4], ['explore-card', 12]]) {
@@ -519,7 +519,12 @@ function checkNav() {
           continue;
         }
         const crumbs = hrefs(find(nav('Breadcrumb'), 'a'));
-        assert.ok(crumbs.includes('/docs'), `${url}: breadcrumb must link home`);
+        const trail = ['/docs'];
+        if (target !== '/docs') trail.push(target);
+        if (section.title) trail.push(target + '/' + encodeURIComponent(section.title));
+        assert.deepEqual(crumbs, trail, `${url}: breadcrumb must link home, role and section`);
+        const current = find(nav('Breadcrumb'), 'span').filter((n) => attr(n, 'aria-current') === 'page');
+        assert.deepEqual(current.map(text), [text(find(doc, 'h1')[0])], `${url}: breadcrumb must name the current page`);
         const index = articles.indexOf(url);
         const expected = [articles[index - 1], articles[index + 1]].filter(Boolean);
         assert.deepEqual(hrefs(find(nav('Previous and next pages'), 'a')), expected, `${url}: previous/next must stay in ${group.title}`);
@@ -706,7 +711,7 @@ function main() {
   const navPages = checkNav();
 
   console.log(`PASS content assets: ${assets} file references reachable (present in public/ and not swallowed by a redirect).`);
-  console.log(`PASS docs nav: ${navPages} pages match the sidebar, tabs, active section, previous and next links, home cards and breadcrumbs.`);
+  console.log(`PASS docs nav: ${navPages} pages match the sidebar, role links, active section, previous and next links, home cards and breadcrumbs.`);
   console.log(`PASS openapi.yaml: parses, ${openApiPaths} paths; /docs/openapi.json is the same document.`);
   console.log(`PASS retired claims: ${retired.claims} patterns, 0 hits in ${retired.files} files (docs pages, blog posts, skill.md, openapi.yaml).`);
   console.log(`PASS changelog data: /changelog.json has ${feedEntries} entries newest first matching the source; /changelog/context.md is _context.md.`);
