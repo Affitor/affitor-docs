@@ -1,6 +1,7 @@
 import { applyMdxPreset, defineDocs, defineCollections, defineConfig, frontmatterSchema } from 'fumadocs-mdx/config';
 import { z } from 'zod';
 import { remarkAdmonition } from 'fumadocs-core/mdx-plugins';
+import { remarkBlog } from './src/lib/remark-blog';
 import { remarkMermaid } from './src/lib/remark-mermaid';
 import { HELP_CATEGORIES } from './src/lib/help';
 
@@ -33,29 +34,31 @@ const day = z.preprocess(
 // twin's `updated`, dateModified and the sitemap lastmod.
 const DOC_KINDS = ['concept', 'quickstart', 'guide', 'reference', 'terms', 'explainer', 'faq'] as const;
 
+const readingPreset = (blog = false) => applyMdxPreset({
+  remarkPlugins: [...(blog ? [remarkBlog] : []), remarkMermaid, [remarkAdmonition, { typeMap: admonitionTypeMap }]],
+  rehypeCodeOptions: {
+    themes: { light: 'github-light', dark: 'github-dark' },
+    icon: false,
+    transformers: [{
+      pre(node) { node.properties['data-language'] = this.options.lang; },
+      span(node) {
+        if (this.options.lang !== 'bash') return;
+        const leaf = node.children[0];
+        if (leaf?.type !== 'text') return;
+        const text = leaf.value.trim();
+        const style = String(node.properties.style);
+        if (style.includes('#6F42C1')) node.properties['data-shell'] = 'command';
+        else if (style.includes('#032F62') || /^(?:--?[a-z]|https?:|['"])/i.test(text))
+          node.properties['data-shell'] = 'argument';
+      },
+    }],
+  },
+});
+
 export const docs = defineDocs({
   dir: 'content/docs',
   docs: {
-    mdxOptions: applyMdxPreset({
-      remarkPlugins: [remarkMermaid, [remarkAdmonition, { typeMap: admonitionTypeMap }]],
-      rehypeCodeOptions: {
-        themes: { light: 'github-light', dark: 'github-dark' },
-        icon: false,
-        transformers: [{
-          pre(node) { node.properties['data-language'] = this.options.lang; },
-          span(node) {
-            if (this.options.lang !== 'bash') return;
-            const leaf = node.children[0];
-            if (leaf?.type !== 'text') return;
-            const text = leaf.value.trim();
-            const style = String(node.properties.style);
-            if (style.includes('#6F42C1')) node.properties['data-shell'] = 'command';
-            else if (style.includes('#032F62') || /^(?:--?[a-z]|https?:|['"])/i.test(text))
-              node.properties['data-shell'] = 'argument';
-          },
-        }],
-      },
-    }),
+    mdxOptions: readingPreset(),
     schema: frontmatterSchema.extend({
       kind: z.enum(DOC_KINDS),
       last_updated: day,
@@ -118,6 +121,7 @@ export const changelog = defineCollections({
 export const blog = defineCollections({
   type: 'doc',
   dir: 'content/blog',
+  mdxOptions: readingPreset(true),
   schema: frontmatterSchema.extend({
     // description doubles as the one-line dek + machine summary — required for blog
     description: z.string(),
@@ -139,12 +143,9 @@ export const blog = defineCollections({
     tools: z.array(z.string()).optional(),
     // How-to posts -> HowTo JSON-LD (steps derived from "Step N" H2 headings)
     howto: z.boolean().optional(),
-    // `comparison` renders the wide comparison shell (src/components/blog/comparison);
-    // route, sitemap, .md twin and JSON-LD stay the same
+    // Keep earlier presentation hints valid for existing front matter.
     layout: z.enum(['comparison']).optional(),
-    // A word of the title the comparison hero tints
     highlight: z.string().optional(),
-    // `accent` (article layout only): blue links and boxed, ruled tables (.aff-accent in globals.css)
     look: z.enum(['accent']).optional(),
   }),
 });

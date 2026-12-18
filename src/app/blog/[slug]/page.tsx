@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import FdLink from 'fumadocs-core/link';
 import { blog } from '@/../.source/server';
 import { useMDXComponents } from '@/../mdx-components';
-import { AskAiRow } from '@/components/blog/ask-ai-row';
+import { Cover } from '@/components/blog/covers';
+import { ArticleContents } from '@/components/blog/article-contents';
+import { ArticleFaq } from '@/components/blog/comparison/article-faq';
+import { CodeBlock } from '@/components/docs/reading';
+import '../blog.css';
 import { BlogShell } from '@/components/blog/blog-shell';
-import { articleComponents } from '@/components/blog/comparison/article-tables';
-import { ComparisonLayout, comparisonComponents } from '@/components/blog/comparison/comparison-layout';
 import { formatDate, postSlug } from '@/components/blog/post-meta';
 import { BLOG_DOCS_ORIGIN, BLOG_URL, SITE_URL, shareCard } from '@/lib/site';
 
@@ -172,6 +174,32 @@ export async function generateMetadata(props: {
   };
 }
 
+function PostAction({ children }: { children: ReactNode }) {
+  return <div className="blog-action">{children}</div>;
+}
+
+function BlogEnd({ comparisons }: { comparisons?: boolean }) {
+  return (
+    <nav className="blog-end" id={comparisons ? 'more-comparisons' : undefined} aria-label="Other articles">
+      <a href="/blog">← All posts</a>
+      {comparisons && <a href="/blog/compare">All comparisons →</a>}
+    </nav>
+  );
+}
+
+function Pre(props: ComponentProps<'pre'> & { 'data-language'?: string }) {
+  const lang = props['data-language'] ?? 'text';
+  const names: Record<string, string> = {
+    js: 'JavaScript', javascript: 'JavaScript', ts: 'TypeScript', typescript: 'TypeScript',
+    bash: 'Bash', shell: 'Bash', python: 'Python', text: 'Text',
+  };
+  return <CodeBlock language={names[lang] ?? lang.toUpperCase()}><pre {...props} tabIndex={0} /></CodeBlock>;
+}
+
+function TableGroup({ children, label }: { children: ReactNode; label?: string }) {
+  return <>{label && <h3>{label}</h3>}{children}</>;
+}
+
 export default async function BlogPostPage(props: {
   params: Promise<{ slug: string }>;
 }) {
@@ -180,7 +208,17 @@ export default async function BlogPostPage(props: {
   if (!post) notFound();
 
   const Body = post.body;
-  const components = useMDXComponents({ a: BlogPostLink });
+  const components = useMDXComponents({
+    a: BlogPostLink, pre: Pre, h2: 'h2', h3: 'h3', h4: 'h4',
+    table: props => <div className="blog-table" tabIndex={0}><table {...props} /></div>,
+    Section: 'section', Quadrant: TableGroup, CostTable: TableGroup, GroupTable: TableGroup,
+    ScenarioTable: TableGroup, FeatureMatrix: TableGroup, Faq: ArticleFaq,
+    Cta: PostAction, InlineCta: PostAction, BlogEnd,
+    Callout: ({ type, children }: { type?: string; children: ReactNode }) =>
+      <blockquote>{type === 'warning' && <strong>Warning</strong>}{children}</blockquote>,
+  });
+  const headings = post.toc.filter(item => item.depth === 2)
+    .map(item => ({ url: item.url, title: tocTitleToText(item.title) }));
   const jsonLd = buildJsonLd(post, slug);
   const schema = (
     <script
@@ -192,71 +230,26 @@ export default async function BlogPostPage(props: {
     />
   );
 
-  if (post.layout === 'comparison') {
-    return (
-      <BlogShell>
-        {schema}
-        <ComparisonLayout
-          slug={slug}
-          title={post.title}
-          highlight={post.highlight}
-          description={post.description}
-          authors={post.authors}
-          updated={post.updated ?? post.date}
-        >
-          <Body components={{ ...components, ...comparisonComponents }} />
-        </ComparisonLayout>
-      </BlogShell>
-    );
-  }
-
   return (
     <BlogShell>
       {schema}
-      {/* Article measure: 640px centered (FACTS-aesthetics rule 3) */}
-      <article className="mx-auto w-full max-w-[640px] px-6 py-16 md:py-24">
-        <header className="mb-10">
-          <p className="text-[13px] font-semibold uppercase tracking-[0.04em] text-fd-primary mb-3">
-            {post.category}
-          </p>
-          <h1 className="text-[40px] leading-[48px] font-semibold tracking-[-0.01em] text-fd-foreground mb-4">
-            {post.title}
-          </h1>
-          <p className="text-[20px] leading-[30px] text-fd-muted-foreground mb-6">
-            {post.description}
-          </p>
-          <div className="flex flex-wrap items-center gap-2 text-[14px] leading-[20px]">
-            <span className="font-medium text-fd-foreground">
-              {post.authors.join(', ')}
-            </span>
-            <span className="text-fd-muted-foreground" aria-hidden>
-              ·
-            </span>
-            <span className="text-fd-muted-foreground">
-              {formatDate(post.date)}
-            </span>
-            {post.readTime ? (
-              <>
-                <span className="text-fd-muted-foreground" aria-hidden>
-                  ·
-                </span>
-                <span className="text-fd-muted-foreground">
-                  {post.readTime}
-                </span>
-              </>
-            ) : null}
+      <article className="ad-article blog-reader">
+        <header className="blog-mast">
+          <div>
+            <a href="/blog">Blog</a> · <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.category}
           </div>
-          {/* Visible freshness label (AI-RANK A7) — must match dateModified in the schema */}
-          <p className="mt-2 text-[14px] leading-[20px] text-fd-muted-foreground">
-            Updated {formatDate(post.updated ?? post.date)}
-          </p>
+          <h1>{post.title}</h1>
+          <p>{post.description}</p>
+          <div>
+            {post.authors.join(', ')} · Updated {formatDate(post.updated ?? post.date)}
+            {post.readTime && <> · {post.readTime}</>}
+          </div>
         </header>
-
-        <div className={`${post.look === 'accent' ? 'aff-accent ' : ''}prose dark:prose-invert max-w-none text-[17px] leading-[28px] [&_p]:leading-[28px] [&_a]:text-fd-primary [&_a]:font-medium [&_a]:no-underline hover:[&_a]:underline [&_img]:rounded-lg [&_img]:border [&_img]:border-fd-border`}>
-          <Body components={{ ...components, ...articleComponents }} />
+        <Cover slug={slug} image={post.image} banner />
+        {headings.length > 0 && <ArticleContents items={headings} />}
+        <div className="blog-body">
+          <Body components={components} />
         </div>
-
-        <AskAiRow slug={slug} />
       </article>
     </BlogShell>
   );

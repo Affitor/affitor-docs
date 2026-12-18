@@ -7,13 +7,6 @@ import { AccountMenu } from '@/components/account-menu';
 import { Logo } from '@/components/logo';
 import { NavIconSvg } from '@/components/blog/nav-icons';
 
-/**
- * The affitor.com header (affiliate-dashboard LandingRedesign/Navbar, dash#771) for the blog and the
- * changelog: logo, Product and Resources menus between the plain links, Log in + Create free account
- * (Dashboard and the account menu when signed in). Below 1024 px: the call to action and a
- * drawer. Data lives in src/config/site-nav.ts. Behaviour matches the dashboard twin; keep them in step.
- */
-
 // Measures an open panel before paint (so it never flashes off-screen) without the SSR warning.
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
@@ -255,7 +248,7 @@ export function BlogNav() {
         className={`sticky top-0 z-50 transition-all duration-300 ${
           scrolled
             ? 'bg-white/80 backdrop-blur-lg border-b border-[#E5E7EB] shadow-sm dark:bg-fd-background/80 dark:border-fd-border'
-            : 'bg-white/95 backdrop-blur-sm border-b border-transparent dark:bg-fd-background/95'
+            : 'bg-white/95 backdrop-blur-sm border-b border-[#e0e5ec] dark:border-fd-border dark:bg-fd-background/95'
         }`}
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -307,7 +300,7 @@ export function BlogNav() {
               )}
               <a
                 href={cta.href}
-                className="flex h-8 items-center whitespace-nowrap rounded-md px-3 text-sm font-semibold text-white bg-[#155DFC] hover:bg-[#1047C9] transition-colors duration-150"
+                className="flex h-9 items-center whitespace-nowrap rounded-full px-3.5 text-sm font-semibold text-white bg-[#155DFC] hover:bg-[#1047C9] transition-colors duration-150"
               >
                 {cta.label}
               </a>
@@ -318,7 +311,7 @@ export function BlogNav() {
             <div className="flex lg:hidden items-center gap-2">
               <a
                 href={cta.href}
-                className="max-[359px]:hidden flex h-8 items-center whitespace-nowrap rounded-md px-3 text-sm font-semibold text-white bg-[#155DFC] hover:bg-[#1047C9] border border-transparent transition-colors duration-150"
+                className="max-[359px]:hidden flex h-9 items-center whitespace-nowrap rounded-full px-3.5 text-sm font-semibold text-white bg-[#155DFC] hover:bg-[#1047C9] border border-transparent transition-colors duration-150"
               >
                 {cta.label}
               </a>
