@@ -207,6 +207,8 @@ export default async function BlogPostPage(props: {
   const post = getPost(slug);
   if (!post) notFound();
 
+  const displayDate = post.updated ?? post.date;
+  const byline = post.authors.map((author) => author.replace(/, Founder$/, '')).join(', ');
   const Body = post.body;
   const components = useMDXComponents({
     a: BlogPostLink, pre: Pre, h2: 'h2', h3: 'h3', h4: 'h4',
@@ -235,14 +237,9 @@ export default async function BlogPostPage(props: {
       {schema}
       <article className="ad-article blog-reader">
         <header className="blog-mast">
-          <div>
-            <a href="/blog">Blog</a> · <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.category}
-          </div>
           <h1>{post.title}</h1>
-          <p>{post.description}</p>
           <div>
-            {post.authors.join(', ')} · Updated {formatDate(post.updated ?? post.date)}
-            {post.readTime && <> · {post.readTime}</>}
+            {byline} · {post.updated && 'Updated '}<time dateTime={displayDate}>{formatDate(displayDate)}</time>
           </div>
         </header>
         <Cover slug={slug} image={post.image} banner />

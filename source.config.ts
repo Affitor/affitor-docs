@@ -123,10 +123,9 @@ export const blog = defineCollections({
   dir: 'content/blog',
   mdxOptions: readingPreset(true),
   schema: frontmatterSchema.extend({
-    // description doubles as the one-line dek + machine summary — required for blog
+    // Required summary for the blog index and Markdown output.
     description: z.string(),
-    // Search snippet only (meta, og, twitter, JSON-LD). The dek under the H1, the /blog card and the
-    // .md twin keep `description`. Falls back to `description` when absent.
+    // Search snippet only (meta, og, twitter, JSON-LD). Falls back to description.
     metaDescription: z.string().max(160).optional(),
     date: z.string(),
     category: z.string(),
@@ -135,7 +134,7 @@ export const blog = defineCollections({
     image: z.string().optional(),
     // AI-citability fields (AI-RANK-redesign.md A2/A7) — all optional, template-driven
     // ISO date of last content refresh; drives dateModified in BlogPosting schema
-    // and the visible "Updated" label. Falls back to `date` when absent.
+    // and the visible "Updated" label. Without it, display the publication date alone.
     updated: z.string().optional(),
     // FAQ section mirror -> FAQPage JSON-LD
     faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),

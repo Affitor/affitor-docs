@@ -61,7 +61,6 @@
 .blog-mast { text-align: center; margin-bottom: 36px; color: var(--muted); }
 .blog-mast div { font-size: 14px; }
 .blog-reader .blog-mast h1 { color: var(--ink); font-size: 40px; font-weight: 600; letter-spacing: -.043em; line-height: 1.14; max-width: 780px; margin: 12px auto; text-wrap: balance; }
-.blog-mast p { max-width: 630px; margin: 15px auto; text-wrap: balance; }
 .blog-body { max-width: 720px; margin: 36px auto 0; }
 .blog-reader [id] { scroll-margin-top: 90px; }
 .blog-body :is(h2,h3,h4) { color: var(--ink); line-height: 1.22; font-weight: 600; text-wrap: pretty; }
