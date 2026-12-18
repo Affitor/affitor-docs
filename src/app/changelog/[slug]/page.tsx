@@ -1,12 +1,10 @@
 import type { Metadata } from 'next';
 import type { ComponentProps, ComponentType } from 'react';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { useMDXComponents } from '@/../mdx-components';
 import { CodeBlockTab, CodeBlockTabs, CodeBlockTabsTrigger } from 'fumadocs-ui/components/codeblock';
-import { ArrowLeft, BookOpen } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 import { ZoomImage } from '@/components/changelog/viewer';
-import { CopyLink } from '@/components/changelog/copy-link';
 import { Media } from '@/components/changelog/media';
 import { AdjacentUpdate, Chips, actionText, typeLabel } from '@/components/changelog/parts';
 import { renderInlineMarkdown } from '@/components/mdx/inline-markdown';
@@ -148,10 +146,6 @@ export default async function ChangelogEntryPage({ params }: { params: Promise<{
     <main className="cl-entry">
       {/* eslint-disable-next-line react/no-danger -- server-rendered schema; `<` escaped */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(entry, slug) }} />
-      <div className="cl-entry-tools">
-        <Link className="cl-back" href="/changelog"><ArrowLeft />All updates</Link>
-        <CopyLink url={entryUrl(entry)} />
-      </div>
       <div className="cl-date">
         <time dateTime={entry.date}>{formatDay(entry.date)}</time>
         <span className="cl-tag cl-tag-type">{typeLabel(entry.type)}</span>

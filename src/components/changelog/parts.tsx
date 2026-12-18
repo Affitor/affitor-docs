@@ -62,12 +62,9 @@ export function Chips({ entry }: { entry: Entry }) {
 export function AdjacentUpdate({ entry, newer = false }: { entry: Entry; newer?: boolean }) {
   return (
     <Link className={newer ? 'cl-next' : 'cl-prev'} href={`/changelog/${entrySlug(entry)}`} rel={newer ? 'next' : 'prev'}>
-      <span>
-        {newer ? <ArrowRight /> : <ArrowLeft />}
-        {newer ? 'Next' : 'Previous'}
-        <time dateTime={entry.date}>{formatDay(entry.date)}</time>
-      </span>
-      <strong>{entry.title}</strong>
+      {!newer && <ArrowLeft aria-hidden />}
+      <span>{entry.title}</span>
+      {newer && <ArrowRight aria-hidden />}
     </Link>
   );
 }
