@@ -90,12 +90,12 @@
     },
     {
       "file": "content/docs/partners/referral-rewards.mdx",
-      "match": "30 days before signup",
+      "match": "60 days before signup",
       "why": "The separate Refer a brand program uses signup first and first program creation only as a fallback."
     },
     {
       "file": "content/docs/partners/referral-rewards.mdx",
-      "match": "30 days before the person creates their first program",
+      "match": "60 days before the person creates their first program",
       "why": "The separate Refer a brand program uses signup first and first program creation only as a fallback."
     },
     {
