@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState, lazy } from 'react';
-import { Ellipsis, LifeBuoy, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { useEffect, useRef, useState, lazy, useSyncExternalStore, Suspense, Fragment } from 'react';
+import { BookOpen, Building2, CodeXml, Ellipsis, House, LifeBuoy, Menu, Moon, Search, Sun, UserRound, X } from 'lucide-react';
+import type { SearchItem } from './finder';
 
 const Finder = lazy(() => import('./finder'));
 
@@ -9,7 +10,7 @@ function store(name: string, value: string) {
   try { localStorage.setItem(name, value); } catch { /* Storage is optional. */ }
 }
 
-function ThemeToggle() {
+export function ThemeToggle() {
   const timer = useRef<number | undefined>(undefined);
   const next = useRef<string | null>(null);
   const lastPaint = useRef(-Infinity);
@@ -48,7 +49,58 @@ function ThemeToggle() {
   return <button aria-label={title} title={title} onClick={toggle} className="ad-tool ad-theme"><Sun /><Moon /></button>;
 }
 
-export function HeaderTools() {
+const roles = [
+  { label: 'Docs', group: 'Get started', id: '', icon: BookOpen },
+  { label: 'Brand', group: 'Brands', id: 'run-a-program', icon: Building2 },
+  { label: 'Partner', group: 'Partners', id: 'earn-as-a-partner', icon: UserRound },
+  { label: 'Developer', group: 'Developers', id: 'connect-your-product', icon: CodeXml },
+];
+
+function watchHash(sync: () => void) {
+  window.addEventListener('hashchange', sync);
+  return () => window.removeEventListener('hashchange', sync);
+}
+
+export function useDocsHash() {
+  return useSyncExternalStore(watchHash, () => location.hash.slice(1), () => '');
+}
+
+function roleFor(group: string | undefined, hash: string) {
+  return roles.find(r => r.group === group && r.id) ?? roles.find(r => r.id === hash.split('/')[0]) ?? roles[0];
+}
+
+export function RoleLinks({ group }: { group?: string }) {
+  const current = roleFor(group, useDocsHash());
+  return <nav aria-label="Browse by role" className="ad-roles">
+    {roles.map(({ label, id, icon: Icon }) =>
+      <a key={label} href={id ? '/docs#' + id : '/docs'} aria-current={current.id === id ? 'true' : undefined}>
+        <Icon />{label}
+      </a>)}
+  </nav>;
+}
+
+export function Breadcrumb({ group, section, title, sections }: {
+  group?: string; section?: string; title?: string; sections?: string[];
+}) {
+  const hash = useDocsHash();
+  const role = roleFor(group, title ? '' : hash);
+  const topic = section || sections?.find(name => hash === role.id + '/' + encodeURIComponent(name));
+  const trail = [{ label: 'Home', href: '/docs' }];
+  if (role.id) trail.push({ label: role.label, href: '/docs#' + role.id });
+  if (topic) trail.push({ label: topic, href: '/docs#' + role.id + '/' + encodeURIComponent(topic) });
+  if (title) trail.push({ label: title, href: '' });
+  else if (hash === 'directory') trail.push({ label: 'All guides', href: '' });
+  return <nav aria-label="Breadcrumb" className="ad-crumb">
+    {trail.map(({ label, href }, index) => <Fragment key={index}>
+      {index > 0 && <span aria-hidden="true">/</span>}
+      {index === trail.length - 1
+        ? <span aria-current="page" title={label}>{label}</span>
+        : <a href={href}>{label}</a>}
+    </Fragment>)}
+  </nav>;
+}
+
+export function DocsSearch({ suggestions }: { suggestions: SearchItem[] }) {
   const [search, setSearch] = useState(false);
   useEffect(() => {
     function key(e: KeyboardEvent) {
@@ -60,18 +112,18 @@ export function HeaderTools() {
       }
     }
     document.addEventListener('keydown', key);
-    const rail = document.querySelector('.ad-left');
+    const rail = document.querySelector('.ad-branch');
     const active = rail?.querySelector('[aria-current=page]');
-    if (rail && active && active.getBoundingClientRect().bottom > innerHeight - 50)
-      rail.scrollTop += active.getBoundingClientRect().top - innerHeight * 0.55;
+    if (rail && active && active.getBoundingClientRect().bottom > rail.getBoundingClientRect().bottom)
+      active.scrollIntoView({ block: 'nearest' });
     return () => document.removeEventListener('keydown', key);
   }, []);
   return <>
-    <button className="ad-search" aria-label="Search docs" onClick={() => setSearch(true)}>
-      <Search /><span>Search docs</span><kbd>⌘ K</kbd>
+    <button className="ad-tool ad-search" aria-label="Search docs" title="Search docs (⌘ K / Ctrl K)"
+      aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K /" onClick={() => setSearch(true)}>
+      <Search />
     </button>
-    {search && <Finder close={() => setSearch(false)} />}
-    <ThemeToggle />
+    {search && <Suspense fallback={null}><Finder suggestions={suggestions} close={() => setSearch(false)} /></Suspense>}
   </>;
 }
 
@@ -99,6 +151,7 @@ export function MoreMenu() {
   return <details ref={menu} className="ad-more">
     <summary aria-label="More options" className="ad-tool"><Ellipsis /></summary>
     <nav aria-label="More resources">
+      <a href="https://affitor.com/home"><House />Homepage</a>
       <a href="/docs/help/contact"><LifeBuoy />Contact support</a>
       <a href="/docs/llms.txt">llms.txt</a>
       <a href="/docs/openapi.json">OpenAPI</a>
@@ -116,7 +169,11 @@ export function MobileNavigation() {
     const main = document.getElementById('docs-content');
     if (!el || !main) return;
     const close = () => { setOpen(false); trigger.current?.focus(); };
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) close(); };
+    const onLink = (e: MouseEvent) => {
+      if (e.target instanceof Element && e.target.closest('a')) close();
+    };
+    el.addEventListener('click', onLink);
     const size = matchMedia('(max-width: 900px)');
     document.addEventListener('keydown', key);
     size.addEventListener('change', close);
@@ -130,6 +187,7 @@ export function MobileNavigation() {
       main.inert = false;
       document.removeEventListener('keydown', key);
       size.removeEventListener('change', close);
+      el.removeEventListener('click', onLink);
     };
   }, [open]);
   return <>
