@@ -1,6 +1,17 @@
 /* Scoped Docs v2 type and color scales. The root provider on main stays light. */
 .cl-shell {
-  --cl-header-height: 65px;
+  --cl-header-height: 115px;
+  --paper: var(--cl-paper);
+  --ink: var(--cl-ink);
+  --line: var(--cl-line);
+  --text: var(--cl-body);
+  --muted: var(--cl-muted);
+  --active: var(--cl-active);
+  --hover: var(--cl-soft);
+  --soft: var(--cl-soft);
+  --accent: var(--cl-accent);
+  --docs-sans: var(--cl-sans);
+  --docs-mono: var(--cl-mono);
   --cl-paper: #fff;
   --cl-ink: #141821;
   --cl-body: #393e49;
@@ -33,63 +44,35 @@
   --color-fd-primary: var(--cl-accent);
   color-scheme: dark;
 }
-html:has(.cl-shell) { scroll-padding-top: 80px; }
+html:has(.cl-shell) { scroll-padding-top: 128px; }
 .cl-shell :focus-visible { outline: 2px solid var(--cl-accent); outline-offset: 3px; }
 .cl-shell :where(button, summary) { cursor: pointer; }
 .cl-shell svg.lucide { width: 16px; height: 16px; stroke-width: 1.6; flex: none; }
 .cl-shell :where(a) { text-decoration: none; }
-.cl a, .cl-top :where(a) { color: inherit; }
-.cl-top, .cl-brand, .cl-tools, .cl-tool, .cl-top > nav, .cl-bar, .cl-filters,
-.cl-links, .cl-links a, .cl-chip, .cl-copy, .cl-entry-tools, .cl-back, .cl-more, .cl-row-actions summary {
+.cl a, .cl-path a { color: inherit; }
+.cl-path > div, .cl-path nav, .cl-tool, .cl-bar, .cl-filters,
+.cl-links, .cl-links a, .cl-chip, .cl-copy, .cl-more, .cl-row-actions summary {
   display: flex;
   align-items: center;
   gap: 7px;
 }
-.cl-top {
-  height: var(--cl-header-height);
+.cl-path {
   position: sticky;
-  top: 0;
+  top: 65px;
+  z-index: 35;
   background: var(--cl-paper);
   border-bottom: 1px solid var(--cl-line);
-  z-index: 40;
-  font-size: 14px;
-  font-weight: 480;
+  color: var(--cl-muted);
+  font-size: 13px;
 }
-.cl-brand {
-  gap: 12px;
-  padding: 0 24px;
-  width: 280px;
-  height: 100%;
-  border-right: 1px solid var(--cl-line);
-  color: var(--cl-ink);
-  font-size: 18px;
-  font-weight: 550;
-  letter-spacing: -.04em;
-}
-.cl-brand a:first-child { font-size: 27px; font-weight: 620; color: var(--cl-accent); letter-spacing: -.045em; }
-.dark .cl-brand a:first-child { color: var(--cl-ink); }
-.cl-brand a + a { padding-left: 12px; border-left: 1px solid var(--cl-line); line-height: 20px; }
-.cl-top > nav { padding-left: 17px; gap: 26px; }
-.cl-top > nav a:hover, .cl a:hover, .cl-copy:hover, .cl-chip:hover { color: var(--cl-accent); }
-.cl-tools { margin-left: auto; padding-right: 22px; }
-.cl-tool { justify-content: center; color: var(--cl-muted); width: 32px; height: 32px; border-radius: 8px; }
-.cl-tool:hover, .cl-tool:active, #cl-nav a:hover, .cl-older:hover { background: var(--cl-soft); color: var(--cl-ink); }
-.cl-signup { background: var(--cl-ink); color: var(--cl-paper); padding: 4px 15px; font-size: 13px; border-radius: 24px; }
-.cl-signup:hover { opacity: .86; }
-#cl-nav {
-  inset: 55px 16px auto auto;
-  background: var(--cl-paper);
-  color: var(--cl-body);
-  border: 1px solid var(--cl-line);
-  box-shadow: 0 8px 32px #0002;
-  border-radius: 12px;
-  padding: 10px;
-  width: min(275px, 92vw);
-  max-height: 80dvh;
-  overflow-y: auto;
-}
-#cl-nav a, #cl-nav strong { display: block; border-radius: 6px; padding: 5px 10px; }
-#cl-nav strong { color: var(--cl-muted); font-size: 13px; font-weight: 500; margin-top: 8px; }
+.cl-path > div { height: 49px; max-width: 1152px; padding-inline: clamp(16px, 3vw, 32px); margin: auto; }
+.cl-path nav { min-width: 0; margin-right: auto; }
+.cl-path nav a { color: var(--cl-ink); font-weight: 520; }
+.cl-path nav span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cl-path .cl-copy, .cl-tool { flex: none; }
+.cl-tool { justify-content: center; color: var(--cl-muted); width: 34px; height: 34px; border-radius: 8px; }
+.cl-tool:hover, .cl-older:hover { background: var(--cl-soft); color: var(--cl-ink); }
+.cl-path a:hover, .cl a:hover, .cl-copy:hover, .cl-chip:hover { color: var(--cl-accent); }
 
 .cl {
   --cl-action-bg: var(--cl-soft);
@@ -235,7 +218,6 @@ html:has(.cl-shell) { scroll-padding-top: 80px; }
 
 /* Entry */
 .cl-entry { position: relative; max-width: 794px; padding-top: 34px; }
-.cl-entry-tools { justify-content: space-between; color: var(--cl-muted); font-size: 14px; }
 .cl-date { display: flex; align-items: center; gap: 10px; margin: 32px 0 8px; color: var(--cl-muted); }
 .cl-entry h1 { font-size: 34px; }
 .cl-entry .cl-lede { font-size: 17px; line-height: 27px; }
@@ -279,8 +261,8 @@ html:has(.cl-shell) { scroll-padding-top: 80px; }
   }
   .cl-outline nav {
     position: sticky;
-    top: 99px;
-    max-height: calc(100dvh - 135px);
+    top: 135px;
+    max-height: calc(100dvh - 155px);
     overflow-y: auto;
     display: grid;
     font-size: 13px;
@@ -304,14 +286,9 @@ html:has(.cl-shell) { scroll-padding-top: 80px; }
   margin-top: 40px;
   padding-top: 24px;
 }
-.cl-pn a { display: flex; flex-direction: column; gap: 9px; padding: 2px 24px 4px 0; }
-.cl-pn .cl-next { grid-column: 2; text-align: right; align-items: flex-end; padding: 2px 0 4px 24px; }
-.cl-pn a + a { border-left: 1px solid var(--cl-line); }
-.cl-pn span { display: flex; gap: 8px; align-items: center; color: var(--cl-muted); font-size: 13px; line-height: 20px; }
-.cl-pn time { border-left: 1px solid var(--cl-line); padding-left: 9px; line-height: 14px; }
-.cl-pn .cl-next svg { order: 1; }
-.cl-pn strong { font-size: 16px; font-weight: 535; line-height: 23px; letter-spacing: -.018em; color: var(--cl-ink); text-wrap: balance; }
-.cl-pn a:hover strong, .cl-pn a:focus-visible strong, .cl-pn svg { color: var(--cl-accent); }
+.cl-pn a { display: flex; align-items: center; gap: 9px; color: var(--cl-muted); font-size: 13px; line-height: 20px; }
+.cl-pn .cl-next { grid-column: 2; text-align: right; justify-content: flex-end; }
+.cl-pn { gap: 24px; }
 @media (prefers-reduced-motion: no-preference) {
   .cl-pn svg { transition: transform .16s ease; }
   .cl-prev:hover svg { transform: translateX(-3px); }
@@ -319,8 +296,6 @@ html:has(.cl-shell) { scroll-padding-top: 80px; }
 }
 
 @media (max-width: 920px) {
-  .cl-top > nav { display: none; }
-  .cl-brand { width: auto; border: 0; }
   .cl-shell { --rail: 158px; }
   .cl-filters, .cl-links { gap: 14px; }
   .cl-links a svg, .cl-footer-jump span { display: none; }
@@ -330,12 +305,7 @@ html:has(.cl-shell) { scroll-padding-top: 80px; }
 @media (max-width: 720px) {
   .cl-shell { --rail: 0px; }
   .cl-wrap, .cl-entry { padding: 0 18px 56px; }
-  .cl-brand { padding: 0 0 0 16px; gap: 9px; font-size: 16px; }
-  .cl-brand a:first-child { font-size: 24px; }
-  .cl-brand a + a { padding-left: 9px; }
-  .cl-tools { gap: 2px; padding-right: 10px; }
   .cl-tool { width: 36px; height: 40px; }
-  .cl-signup { padding: 3px 12px; }
   .cl-hero { padding: 30px 0 0; }
   .cl h1 { font-size: 32px; }
   .cl-sub { margin-top: 7px; font-size: 15px; line-height: 22px; }
@@ -353,7 +323,7 @@ html:has(.cl-shell) { scroll-padding-top: 80px; }
   .cl-stamp { flex-direction: row; align-items: center; position: static; margin: 0 0 8px; padding: 0; }
   .cl-stamp time { color: var(--cl-muted); font-size: 13px; }
   .cl-rail .cl-share { margin-left: auto; }
-  .cl-copy, .cl-back { min-height: 40px; }
+  .cl-copy { min-height: 40px; }
   .cl-rail input { left: auto; right: 0; }
   .cl-card { padding-bottom: 20px; }
   .cl-card h2 { font-size: 22px; }
@@ -363,7 +333,7 @@ html:has(.cl-shell) { scroll-padding-top: 80px; }
   .cl-entry .cl-lede { font-size: 16px; line-height: 25px; }
   .cl-pn { grid-template-columns: 1fr; }
   .cl-pn a, .cl-pn .cl-next { grid-column: 1; padding: 0; }
-  .cl-pn a + .cl-next { margin-top: 20px; padding-top: 20px; border-left: none; border-top: 1px solid var(--cl-line); }
+  .cl-pn { gap: 16px; }
   .cl-row-actions summary { min-height: 40px; }
   .cl-tags a { padding: 5px 11px; }
   .cl-tag-type { font-size: 11.5px; padding-inline: 6px; }
@@ -371,10 +341,8 @@ html:has(.cl-shell) { scroll-padding-top: 80px; }
 @media (max-width: 400px) {
   .cl-bar { font-size: 13px; }
   .cl-links a svg { display: none; }
-  .cl-signup[data-signed-in] { display: none; }
 }
 @media (max-width: 355px) {
-  .cl-signup, .cl-links a svg { display: none; }
   .cl-stamp { gap: 6px; }
   .cl-stamp time, .cl-copy { font-size: 12px; }
   .cl-stamp .cl-copy svg { display: none; }

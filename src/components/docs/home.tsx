@@ -1,43 +1,39 @@
-import {
-  ArrowRight, ArrowUpRight, Banknote, Building2, ChartNoAxesCombined, CirclePercent,
-  CodeXml, LayoutGrid, Link2, PanelsTopLeft, Server, Store, Terminal, UserRound,
-  UserRoundCheck, Wallet, Waypoints, type LucideIcon,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import metadata from '../../../content/docs/meta.json';
 import { Spot, type SpotName } from './spot';
 import { HomeExplorer } from './home-explorer';
 import './home.css';
 
-type GuideCard = [SpotName, LucideIcon, string, string, string, string?];
+type GuideCard = [SpotName, string, string, string, string?];
 
 const popular: GuideCard[] = [
-  ['start-guide', Building2, '/docs/brand/quickstart', 'Launch a program', 'Set your commission and welcome your first partners.', 'Brand'],
-  ['become-a-partner', UserRound, '/docs/partners', 'Become a partner', 'Find a program and share your first referral link.', 'Partner'],
-  ['tracking', CodeXml, '/docs/tracking', 'Set up tracking', 'Connect a click to a signup and a paid order.', 'Developer'],
-  ['mcp-server', Waypoints, '/docs/ai/mcp', 'MCP server', 'Connect an AI tool and choose what it can access.', 'All roles'],
+  ['start-guide', '/docs/brand/quickstart', 'Launch a program', 'Set your commission and welcome your first partners.', 'Brand'],
+  ['become-a-partner', '/docs/partners', 'Become a partner', 'Find a program and share your first referral link.', 'Partner'],
+  ['tracking', '/docs/tracking', 'Set up tracking', 'Connect a click to a signup and a paid order.', 'Developer'],
+  ['mcp-server', '/docs/ai/mcp', 'MCP server', 'Connect an AI tool and choose what it can access.', 'All roles'],
 ];
 
 const topics: GuideCard[] = [
-  ['commission-rules', CirclePercent, '/docs/brand/commission-rules', 'Commission rules', 'Set rates and choose how long rewards last.'],
-  ['applications', UserRoundCheck, '/docs/brand/partners', 'Applications', 'Review partners before they share your offer.'],
-  ['performance', ChartNoAxesCombined, '/docs/brand/performance', 'Performance', 'Compare clicks, revenue and commissions.'],
-  ['partner-payouts', Wallet, '/docs/brand/payouts', 'Partner payouts', 'Review an invoice and see when funds clear.'],
-  ['marketplace', Store, '/docs/partners/join', 'Marketplace', 'Find a program that fits your audience.'],
-  ['referral-links', Link2, '/docs/partners/links', 'Referral links', 'Create a link for each channel you use.'],
-  ['programs', LayoutGrid, '/docs/partners/dashboard', 'Your programs', 'Check applications and track your earnings.'],
-  ['withdrawals', Banknote, '/docs/partners/payouts', 'Withdrawals', 'Read your balance and request a transfer.'],
-  ['stripe-payments', PanelsTopLeft, '/docs/tracking/stripe-payments', 'Stripe payments', 'Choose how to report each payment.'],
-  ['server-tracking', Server, '/docs/tracking/server', 'Server tracking', 'Send a purchase from your backend.'],
-  ['api-reference', CodeXml, '/docs/api', 'API reference', 'Find request fields and response examples.'],
-  ['command-line', Terminal, '/docs/cli', 'Command line', 'Test a referral from your terminal.'],
+  ['commission-rules', '/docs/brand/commission-rules', 'Commission rules', 'Set rates and choose how long rewards last.'],
+  ['applications', '/docs/brand/partners', 'Applications', 'Review partners before they share your offer.'],
+  ['performance', '/docs/brand/performance', 'Performance', 'Compare clicks, revenue and commissions.'],
+  ['partner-payouts', '/docs/brand/payouts', 'Partner payouts', 'Review an invoice and see when funds clear.'],
+  ['marketplace', '/docs/partners/join', 'Marketplace', 'Find a program that fits your audience.'],
+  ['referral-links', '/docs/partners/links', 'Referral links', 'Create a link for each channel you use.'],
+  ['programs', '/docs/partners/dashboard', 'Your programs', 'Check applications and track your earnings.'],
+  ['withdrawals', '/docs/partners/payouts', 'Withdrawals', 'Read your balance and request a transfer.'],
+  ['stripe-payments', '/docs/tracking/stripe-payments', 'Stripe payments', 'Choose how to report each payment.'],
+  ['server-tracking', '/docs/tracking/server', 'Server tracking', 'Send a purchase from your backend.'],
+  ['api-reference', '/docs/api', 'API reference', 'Find request fields and response examples.'],
+  ['command-line', '/docs/cli', 'Command line', 'Test a referral from your terminal.'],
 ];
 
 function Cards({ items, label }: { items: GuideCard[]; label: string }) {
   return <div className="adh-cards" role="group" aria-label={label}>
-    {items.map(([art, Icon, url, title, description, role]) => (
+    {items.map(([art, url, title, description, role]) => (
       <a key={art} className={role ? 'popular-card' : 'explore-card'} href={url}>
         <div className="adh-art">
-          <span><Icon aria-hidden="true" />{role}</span>
+          {role && <span>{role}</span>}
           <Spot name={art} />
         </div>
         <div className="adh-label">

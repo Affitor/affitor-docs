@@ -1,0 +1,36 @@
+/* Docs and release notes share a reading scale while keeping their own page widths. */
+.ad .ad-article, .cl .cl-entry, .cl .cl-entry .cl-lede, .cl .cl-prose {
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: -.007em;
+}
+.ad .ad-article h1, .cl-shell .cl h1 {
+  font-size: 32px;
+  font-weight: 565;
+  line-height: 1.16;
+  letter-spacing: -.042em;
+}
+.ad .ad-prose h2, .cl .cl-prose h2 {
+  font-size: 24px;
+  font-weight: 565;
+  line-height: 1.33;
+  letter-spacing: -.03em;
+}
+.ad .ad-prose h3, .cl .cl-prose h3, .cl .cl-prose h2.cl-h3 {
+  font-size: 20px;
+  font-weight: 565;
+  line-height: 1.33;
+  letter-spacing: -.022em;
+}
+.cl .cl-prose :is(p,li,td) a:not([data-card]) {
+  color: var(--ink);
+  font-weight: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+.cl .cl-prose :is(p,li,td) a:not([data-card]):hover { color: var(--accent); }
+.cl .cl-prose :is(th,td) { padding: 12px 14px; vertical-align: top; }
+.cl .cl-prose th { background: var(--soft); font-weight: 430; font-size: 13px; color: var(--muted); }
+.cl .cl-prose td:first-child { font-weight: 490; color: var(--ink); }
+.cl .cl-prose :not(pre) > code { font: 400 .85em/1.55 var(--docs-mono), monospace; border: 1px solid var(--line); padding: 1px 4px; background: var(--soft); color: var(--ink); border-radius: 4px; }
