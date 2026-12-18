@@ -31,17 +31,14 @@ html[data-docs-theme=dark] .ad-home {
 .ad-home :where(a,button):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px }
 .ad-home .adh-main { position: relative }
 .ad-home .adh-main h1 {
-  color: var(--ink); font-size: clamp(34px, 2.75vw, 41px); font-weight: 630;
+  color: var(--ink); font-size: 32px; font-weight: 630;
   line-height: 1.14; letter-spacing: -.054em; outline: none; scroll-margin-top: 106px;
 }
 .ad-home .adh-main .adh-lead { margin: 11px 0 0; line-height: 1.47; font-size: 16px; text-wrap: pretty }
-.ad-home .adh-filter, .adh-roles, .adh-views, .adh-library-title, .adh-toolbar,
+.ad-home .adh-filter, .adh-views, .adh-library-title, .adh-toolbar,
 .adh-caption, .adh-window-head, .adh-shortcuts, .adh-all { display: flex; align-items: center }
-.ad-home .adh-filter { justify-content: space-between; margin-top: 23px; border-bottom: 1px solid var(--line) }
-.adh-roles { gap: clamp(24px,2vw,36px) }
-.ad-home .adh-roles button { height: 46px; position: relative; gap: 8px; font-weight: 510; color: var(--text) }
-.ad-home .adh-roles button[aria-pressed=true] { color: var(--accent) }
-.ad-home .adh-roles button[aria-pressed=true]::after { content: ''; position: absolute; inset: auto 0 -2px; height: 2px; background: currentColor }
+.ad-home .adh-filter { justify-content: space-between; margin-top: 34px; gap: 8px; flex-wrap: wrap }
+.ad-home .adh-main .adh-filter h2 { margin: 0 }
 .adh-views { gap: 2px }
 .ad-home .adh-views button { width: 30px; height: 29px; color: var(--muted); border-radius: 6px }
 .ad-home .adh-views button[aria-pressed=true] { background: var(--active); color: var(--accent) }
@@ -65,10 +62,8 @@ html[data-docs-theme=dark] .ad-home {
   display: inline-flex; position: absolute; z-index: 1; inset: 15px auto auto 15px;
   align-items: center; gap: 6px; font-size: 12px; font-weight: 510;
 }
-.ad-home .explore-card .adh-art span { inset: 19px auto auto 19px; color: var(--ink) }
-.ad-home .explore-card .adh-art span svg { width: 18px; height: 18px; stroke-width: 1.9 }
-.ad-home .adh-art .ad-spot { position: absolute; bottom: -1%; right: 0; width: 82%; height: 92%; max-width: 201px; pointer-events: none }
-.ad-home .popular-card .ad-spot { bottom: -3%; width: 76%; height: 90% }
+.ad-home .adh-art .ad-spot { position: absolute; bottom: 4%; left: 50%; translate: -50% 0; width: 82%; height: 92%; max-width: 201px; pointer-events: none }
+.ad-home .popular-card .ad-spot { bottom: 0; width: 76%; height: 80% }
 .ad-home .adh-label { padding: 16px 18px 19px }
 .ad-home .explore-card .adh-label { min-height: 120px; padding: 19px }
 .ad-home .adh-label strong {
@@ -124,7 +119,6 @@ html[data-docs-theme=dark] .ad-home {
 .adh-main[data-layout=list] .adh-sections { display: block; border-top: 1px solid var(--line) }
 .adh-main[data-layout=list] .adh-sections > div { display: flex; flex-wrap: wrap; gap: 5px 20px; border: none; border-bottom: 1px solid var(--line); border-radius: 0; padding: 10px 0; align-items: center }
 .adh-main[data-layout=list] .adh-sections h3 { margin: 0; min-width: 150px; font-size: inherit }
-.adh-main[data-layout=list] .adh-art { display: none }
 .adh-demo { min-width: 0; container: adh-demo / inline-size }
 .adh-toolbar { gap: 3px; margin-bottom: 12px }
 .ad-home .adh-toolbar button { color: var(--muted); padding: 7px 14px; font-size: 13px; font-weight: 510; border-radius: 20px }
@@ -184,10 +178,9 @@ html[data-docs-theme=dark] .ad-home {
   .ad-home .adh-main { --adh-gap: 12px }
   .ad-home .adh-label,.ad-home .explore-card .adh-label { padding: 13px; min-height: 0 }
   .ad-home .adh-art { height: 110px }
-  .ad-home .adh-art .ad-spot { width: 80%; height: 80%; bottom: -2% }
+  .ad-home .popular-card .adh-art .ad-spot { height: 72%; bottom: 0 }
   .ad-home .adh-label strong { font-size: 15px }
   .ad-home .adh-label p { font-size: 13px }
-  .adh-roles { gap: 21px }
   .adh-sections { grid-template-columns: repeat(2,minmax(0,1fr)) }
 }
 @container adh (max-width: 730px) {
@@ -197,15 +190,7 @@ html[data-docs-theme=dark] .ad-home {
   .ad-home .adh-steps h2 { font-size: 23px }
   .ad-home .adh-steps li + li { margin-top: 19px }
   .ad-home .adh-steps strong { font-size: 15px }
-  .adh-roles { width: 100%; justify-content: space-between }
-  .ad-home .adh-roles button { font-size: 13.5px; height: 42px }
-  .ad-home .adh-main .adh-roles svg { display: none }
-  .ad-home .adh-views { position: absolute; top: 3px; right: 0 }
   .ad-home .adh-main { display: flex; flex-direction: column }
-  .ad-home .adh-filter { display: contents }
-  .adh-roles { border-bottom: 1px solid var(--line); margin-top: 16px }
-  .ad-home .adh-main .adh-all { order: 1; margin: 16px auto 0; padding: 5px }
-  .ad-home .adh-main .adh-explore { order: 2; margin-top: 30px }
   .ad-home .adh-main h1 { font-size: 32px }
   .ad-home .adh-main .adh-lead { font-size: 15px; line-height: 1.52 }
   .ad-home .adh-main > .adh-cards { margin-top: 19px }
@@ -221,7 +206,7 @@ html[data-docs-theme=dark] .ad-home {
 @container adh (max-width: 490px) {
   .ad-home .adh-main { --adh-gap: 11px }
   .ad-home .adh-art { height: 102px }
-  .ad-home .adh-art span,.ad-home .explore-card .adh-art span { inset: 10px auto auto 10px }
+  .ad-home .adh-art span { inset: 10px auto auto 10px }
   .ad-home .adh-label,.ad-home .explore-card .adh-label { padding: 11px }
   .ad-home .adh-label strong { font-size: 14px; line-height: 19px }
   .ad-home .adh-label p { line-height: 19px }
@@ -229,12 +214,9 @@ html[data-docs-theme=dark] .ad-home {
   .ad-home .adh-main h2,.ad-home .adh-workflows h2 { margin-bottom: 17px }
   .ad-home .adh-library-title h2 { margin-bottom: 0 }
   .adh-sections { grid-template-columns: 1fr }
-  .adh-roles { gap: 8px }
   .ad-home .adh-dialog { padding: 42px 8px 8px }
 }
 @container adh (max-width: 315px) {
-  .ad-home .adh-roles button { font-size: 12px }
-  .ad-home .adh-main h1 { font-size: 28px }
   .ad-home .adh-art { height: 90px }
   .ad-home .adh-art span { font-size: 11px }
   .ad-home .adh-label p { font-size: 12px }
