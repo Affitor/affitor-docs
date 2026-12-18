@@ -179,6 +179,7 @@ heading area and opening together. Avoid repeating the same summary below the ba
 Use `metaDescription` only for a separate search snippet (up to 160 characters).
 
 - Lead with the reader's question. Compare options on the same criteria, identify limitations and explain where Affitor fits. Verify time-sensitive claims against dated primary sources before publication.
+- In comparison posts, use paired **Competitor** and **Affitor** labels under each H2 criterion. Acknowledge the competitor's strengths and make a summary table the final section.
 - Keep vendor links as evidence next to a specific claim or in a compact source note. Avoid opening recommendations that send readers to a vendor's pricing page. Consolidate repeated citations. Give the reader one relevant next step on Affitor.
 - Keep the article centered with the outline on the right. Use the template's navigation and ordinary prose for context. Skip extra sidebars, inline navigation lists and decorative info boxes.
 - Pair the square grid image with an 8:3 banner using the same motif. For illustrated covers use `public/blog/covers/<slug>-square.svg` and `<slug>-banner.svg`. For comparisons use verified marks in the existing logo layout. Check the card, banner and share image independently.
@@ -202,6 +203,7 @@ surfaces: [cli]
 ```
 
 - Say what shipped, who can use it and how to try it. Link to the relevant guide or product action.
+- Keep the body to 65–130 words of prose. Skip labels such as “Added”, “Fixed” and “Improved”.
 - For a UI change show the relevant state. For a CLI change give a runnable command. Use the shared date and navigation layout. Avoid admonitions.
 - Keep weekly digests to concise linked bullets without a banner. For entries with banner metadata, check both `banner-light.png` and `banner-dark.png` under `public/docs/changelog/<slug>/`.
 - Check what appears in the index and `/changelog.json`. Use the schema's action or deprecation fields when applicable.
