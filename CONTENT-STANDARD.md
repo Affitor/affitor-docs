@@ -2,15 +2,48 @@
 
 ## Publishing standards
 
-Start here for every Docs, Blog and Changelog contribution, whether written by a person or an agent.
-Use the current [schema](source.config.ts) and the nearest example below. The comparison appendix
-records earlier research. The rules in this section take precedence over historical examples.
+### Choose a content type
 
-| Format | Start from | Fields to set | Preview |
+Writers and agents start with one question in the reader’s words. Choose the page that can answer it and give the reader a clear next step.
+
+| Type | Reader’s question | Affitor example | Publish at |
 | --- | --- | --- | --- |
-| Docs | [Guide](content/docs/partners/links.mdx) or [reference](content/docs/api/errors.mdx) | title, description, kind, last_updated | Overview, directory, article, search, breadcrumbs and Markdown |
-| Blog / News | [Article](content/blog/affiliate-marketplace-levels.mdx) | title, description, date, category, authors | Grid, article, social preview and Markdown |
-| Changelog | [Entry](content/changelog/affitor-cli.mdx) | title, description, date, type, audience | Index, entry, Markdown and feed |
+| **Docs** | How do I complete a task or use an API? | [Track a signup](https://affitor.com/docs/tracking/signups) explains how to connect a referral click to a customer and verify the result. | `/docs/<path>` |
+| **Help** | I tried it. Why didn’t it work? | [Clicks, no signups](https://affitor.com/docs/help#find-help) starts with a symptom. For a confirmed signup, check whether the server sent the click ID with the customer ID. | `/docs/help` |
+| **Changelog** | What changed in the product, and do I need to act? | The [November 13 release note](https://affitor.com/changelog/partner-payout-page) announced that partners could add a payout method and withdraw on the same page. | `/changelog/<slug>` |
+| **Blog** | What approach should I take, and why? | The [Marketplace guide](https://affitor.com/blog/affiliate-marketplace-levels) compares Live, Launch and Verified so a brand can decide which level to aim for. | `/blog/<slug>` |
+| **News** | What happened at Affitor, when, and why does it matter? | Sample headline for a [March 2026 milestone](https://affitor.com/about) — “Affitor releases [affiliate-skills](https://github.com/Affitor/affiliate-skills) as open source.” | `/blog/<slug>` with `category: News` |
+
+**Blog and News share one feed.** Use News for a confirmed company event, partnership or milestone. If the reader needs to make a decision, choose Blog even when an event prompted the story. For example, [Lemon Squeezy alternatives](https://affitor.com/blog/lemon-squeezy-shutting-down-alternatives) helps readers choose a replacement, so it belongs in Blog under `Comparison`. A product release warrants a Changelog entry. Add News only for a separate company announcement.
+
+### Check for an existing answer
+
+Search published pages, [content sources](content/) and open pull requests. Try the reader’s wording, the exact screen label or error, and synonyms such as “payout” and “withdrawal.” Verify requests and meeting notes against the product or a public primary source. Keep private details out of public contributions.
+
+- **Link** to the exact section if it solves the problem. Improve the title or search terms if readers cannot find it.
+- **Update** the existing answer for a missing step or changed rule. Preserve the URL and heading IDs. If a fix is already in review, contribute to that draft.
+- **Create** a page only for a distinct, unanswered question. Keep current steps and limits in Docs, recovery in Help and release facts in Changelog. Link to the relevant section instead of copying it.
+- **Report a product defect** if the documented steps fail in the product. Avoid presenting a bug as intended behavior.
+
+Record the question, type, closest URL and section (or no match), and reason for the decision in the task or pull request.
+
+#### One topic, three questions
+
+- **What changed on the Payout page?** Keep the change and date in the [release note](https://affitor.com/changelog/partner-payout-page).
+- **How do I withdraw?** Link to [Request a withdrawal](https://affitor.com/docs/partners/payouts#withdraw). “How do I cash out?” has the same answer.
+- **Why can’t I withdraw?** Start in [Help](https://affitor.com/docs/help#find-help) with what the partner sees. If the amount is **Awaiting brand payment**, wait for the brand to pay. If the button says **Add payout method**, [finish payout setup](https://affitor.com/docs/partners/payouts#finish-payout-setup).
+
+### Source files and review checks
+
+Use the [schema](source.config.ts) for accepted fields. These rules take precedence over the historical comparisons in the appendix.
+
+| Type | Source and example | Fields to set | Preview |
+| --- | --- | --- | --- |
+| Docs | [`content/docs/`](content/docs/) · [Guide](content/docs/partners/links.mdx) or [reference](content/docs/api/errors.mdx) | title, description, kind, last_updated | Overview, directory, article, search, breadcrumbs and Markdown |
+| Help | [`content/docs/help/`](content/docs/help/) · [Symptom index](content/docs/help/index.mdx) | title, description, kind, last_updated | First check, expected result, recovery and destination |
+| Changelog | [`content/changelog/`](content/changelog/) · [Entry](content/changelog/affitor-cli.mdx) | title, description, date, type, audience | Index, entry, Markdown and feed |
+| Blog | [`content/blog/`](content/blog/) · [Guide](content/blog/affiliate-marketplace-levels.mdx) | title, description, date, category, authors | Grid, article, social preview and Markdown |
+| News | [`content/blog/`](content/blog/) · [Category filter](src/components/blog/feed.tsx) | Same fields as Blog with `category: News` | Blog listing, News filter, article, social preview and Markdown |
 
 ### Shared layout
 
@@ -37,7 +70,7 @@ records earlier research. The rules in this section take precedence over histori
    no "we're excited to announce." A skimmer reading only the first line of anything we
    publish gets the point.
 
-2. **Titles are tasks and benefits, never feature nouns.** Stripe sidebar items are
+2. **Match the title to the reader’s question.** Name the task in Docs, the symptom in Help, the change in Changelog, the decision in Blog or the event in News. Stripe sidebar items are
    task-phrased ("Create a Stripe-hosted checkout page"); Mercury help titles are verbs
    ("Create debit and credit cards", never "Cards"); Mercury release headlines start with
    a verb or outcome ("Invoice customers in over 100 currencies"); Vercel headings are
@@ -69,7 +102,10 @@ records earlier research. The rules in this section take precedence over histori
 
 ## 2. Template: Docs guide page
 
-Stack mapping: fumadocs MDX in `content/docs/**`. Components already available:
+Use [an existing guide](content/docs/brand/quickstart.mdx) to see how [`content/docs/`](content/docs/) maps to [the live site](https://affitor.com/docs/brand/quickstart).
+For [Help](https://affitor.com/docs/help), start with the symptom. Give the first check, explain what each result means, and show the next action. Link to a technical guide only for steps that require it.
+
+The [MDX components](mdx-components.tsx) include
 `PageMeta`, `Callout`, `Checklist`, `CodeGroup`, `Mermaid`, `Flow`/`FlowStep`,
 `FeatureCards`/`FeatureCard`, `VerifySuccess`, `CommonMistakes`, `NextStep`.
 
@@ -155,16 +191,16 @@ the dek, never buried. (Dub: plan-availability Tip directly under the title.)</C
 
 ## 3. Template: Docs reference page (API-style)
 
-Use [the API reference](content/docs/api/) for current endpoints and examples.
+Write one page per endpoint in [`content/docs/api/`](content/docs/api/). For example,
+[`track-sale.mdx`](content/docs/api/track-sale.mdx) publishes at [Track a sale](https://affitor.com/docs/api/track-sale).
 Use `kind: reference` with the actual revision date. Check the method, parameter names,
-units, authentication requirements, error responses and retry behavior against the public API.
+units, authentication requirements, error responses and retry behavior against the [OpenAPI source](public/docs/openapi.yaml).
 
 ### Reference rules
 
 - No screenshots, no Mermaid, no PageMeta — Stripe changelog/reference pages carry
   zero images; tables and code ARE the media.
-- Deep links to other reference pages pin the anchor precisely
-  (Stripe: `/api/checkout/sessions/create#create_checkout_session-subscription_data`).
+- Link to the specific section the reader needs. For example, the [sale response](https://affitor.com/docs/api/track-sale#response) explains how to check whether a partner received credit.
 - Conditional requirements get an explicit `requirement="conditional"` with the
   condition spelled out in prose when using parameter components.
 - Keep revision dates in frontmatter. Omit bylines from the page body.
@@ -173,15 +209,18 @@ units, authentication requirements, error responses and retry behavior against t
 
 ## 4. Template: Blog / News
 
-Write in `content/blog/<slug>.mdx`. Give the article a named author and an accurate date.
+Publish Blog and News articles in [`content/blog/`](content/blog/). Each `<slug>.mdx` file appears at `/blog/<slug>` on the [Affitor Blog](https://affitor.com/blog).
+Set `title`, `description`, `date`, `category` and `authors`. Quote dates as `YYYY-MM-DD` and set `updated` when you revise a post.
 Use a short description that states the reader's decision or outcome. Check the rendered
 heading area and opening together. Avoid repeating the same summary below the banner.
 Use `metaDescription` only for a separate search snippet (up to 160 characters).
 
-- Lead with the reader's question. Compare options on the same criteria, identify limitations and explain where Affitor fits. Verify time-sensitive claims against dated primary sources before publication.
+- **Blog** — Lead with the reader's question. Compare options on the same criteria, identify limitations and explain where Affitor fits. Use an existing category such as `Guide`, `Comparison` or `Vision`.
+- **News** — Use `category: News` in the same collection. Lead with the verified event, its date, who is affected and what they can do next. Cite a dated source and link to the relevant release or guide for implementation details. The [Blog filter](src/components/blog/feed.tsx) picks up the category from published posts.
+- Verify time-sensitive claims against dated primary sources before publication.
 - In comparison posts, use paired **Competitor** and **Affitor** labels under each H2 criterion. Acknowledge the competitor's strengths and make a summary table the final section.
 - Keep vendor links as evidence next to a specific claim or in a compact source note. Avoid opening recommendations that send readers to a vendor's pricing page. Consolidate repeated citations. Give the reader one relevant next step on Affitor.
-- Keep the article centered with the outline on the right. Use the template's navigation and ordinary prose for context. Skip extra sidebars, inline navigation lists and decorative info boxes.
+- The [blog template](src/app/blog/%5Bslug%5D/page.tsx) centers the article and builds the outline on the right from H2 headings. Check the section links on desktop and mobile. Skip extra sidebars, inline navigation lists and decorative info boxes.
 - Pair the square grid image with an 8:3 banner using the same motif. For illustrated covers use `public/blog/covers/<slug>-square.svg` and `<slug>-banner.svg`. For comparisons use verified marks in the existing logo layout. Check the card, banner and share image independently.
 
 ---

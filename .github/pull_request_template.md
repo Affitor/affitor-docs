@@ -1,6 +1,6 @@
 ## What changed
 
-Describe the reader's goal and list the affected routes.
+For content changes, give one line per reader question. Include the content type, closest existing URL and section (or no match), and why you linked, updated or created a page. List the affected routes.
 
 ## Publishing review
 
