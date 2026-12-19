@@ -2,14 +2,14 @@
 title: "Install the click tracker"
 description: "Install the Affitor tracker on landing pages and check why a click might be missing after a consent or site change."
 kind: guide
-last_updated: "2026-12-15"
+last_updated: "2026-12-19"
 ---
 
 Load the Affitor tracker once on each page where a visitor can land through a partner link. Include signup and checkout pages that read the referral. If you allow [other destinations](/docs/brand/partner-links), check those hosts separately.
 
 ## Get the script for your program [#get-the-script-for-your-program]
 
-Open **Program settings → Integrations**. On **Tracking script**, choose **Set up** or **Manage**. Under **Tracking**, expand **Install by hand** if it’s collapsed. Choose **Script tag** and copy the snippet for your program.
+Open **Program settings → Tracking**. Under **Add the script**, choose **Show** if the step is closed. Choose **Script tag** and copy the snippet for your program.
 
 Place the script in your shared `<head>`. This version waits for consent. Replace `YOUR_PROGRAM_ID` with the numeric ID shown in your snippet. The browser does not need your API key.
 
@@ -63,6 +63,6 @@ Start with [the reserved test link](/docs/tracking/test#test-click). For a real 
 | A click ID on one host only | Check browser storage and cookie scope. For subdomains you control, review `data-affitor-cookie-domain`, such as `.example.com`. |
 | A debug event only | Debug mode can send test events. A real partner URL can still create a real click. |
 
-Use **Sites → Check now** for the primary site. Other hosts can show click activity without a script check. Then [track the signup](/docs/tracking/signups).
+Use **Add the script → Check now** for the primary site. Other hosts appear under **Check it works** with click activity but no script check. Then [track the signup](/docs/tracking/signups).
 
 <NextStep title="Track a signup on your site" href="/docs/tracking/signups" />

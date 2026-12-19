@@ -18,7 +18,7 @@ info:
     Server-to-server calls use your **program API key** as a Bearer token:
     `Authorization: Bearer <PROGRAM_API_KEY>`.
     Owners and admins create and rotate it in your advertiser dashboard under
-    Program settings › Developers › API keys. A key is shown once, when it is
+    Program settings › Developer › API keys. A key is shown once, when it is
     created or rotated; rotating stops the old key immediately.
 
     ## Test mode
