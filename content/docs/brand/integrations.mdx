@@ -2,31 +2,40 @@
 title: "Check your tracking and payment integrations"
 description: "Check the tracker on your main site, review Stripe or server payment status and diagnose a missing sale."
 kind: guide
-last_updated: "2026-12-15"
+last_updated: "2026-12-19"
 ---
 
-Open **Settings → Integrations** for the program you're checking. Start with **Needs attention**. A site marked **Installed** can still be missing sales, so check your payment source separately. If you don't see **Integrations**, open **Tracking** and look for **Count sales** or the separate **Payments** page.
+Open **Program settings → Tracking** for the program you're checking. The page has four steps: **Add the script**, **Count sign-ups**, **Count sales** and **Check it works**. A working script can still be missing sales, so check your payment source separately. Saved links to the former **Integrations** page open **Tracking**.
 
-<StepMedia name="webhooks" alt="Integrations showing Stripe under Needs attention, the installed script and the Polar setup option." />
+<StepMedia name="tracking" alt="The Tracking page with the script installed, Stripe connected and three sites listed under Check it works." />
 
-*Stripe still needs attention even though the tracking script is installed.*
+*Clicks arrive from two sites. The third has had none in 30 days.*
 
 ## Check the tracking script [#check-the-tracking-script]
 
-1. On the **Tracking script** card, choose **Set up** or **Manage**.
-2. Under **Sites**, match the main domain to the **Website** saved in **Business**. If you see **No sites yet**, check that setting first.
-3. Select **Check now** beside the main site. **Script found** means Affitor detected the installation. **First click** shows when click activity began.
-4. If Affitor couldn't load the site, check the public address. If the site loads but says **Not installed**, follow [click tracking setup](/docs/tracking/clicks) and check the version deployed to that domain.
+1. Read the status beside **Add the script**. **Last click** shows how long ago the newest click came in. **Installed** means the site check found the script, or Affitor received an event or a test click.
+2. To check your main site again, choose **Show** if the step is closed, then select **Check now**. The main site is the **Website** saved in **Business**.
+3. Under **Check it works**, find your site in the table and compare **Tracker** with the meanings below. If you see **No sites yet**, add your website in **Business**.
 
-Other domains from [Partner links](/docs/brand/partner-links) can appear with click activity only. **Check now** tests the main site.
+| Tracker | What it means |
+| --- | --- |
+| **Tracker seen** | A click was recorded on this site. **Last click** shows when. |
+| **Script found** | Affitor found the script on your main site but has no click to show for it. |
+| **Not installed** | Your main site loaded without the script. Follow [click tracking setup](/docs/tracking/clicks) and check the version deployed to that domain. |
+| **Could not check** | Affitor couldn't load your main site. Check the public address. |
+| **Not checked** | Affitor has no check result or click to show for your main site. Select **Check now**. |
+| **No click in 30 days** | No click was recorded on this other site in the last 30 days. Check the script there yourself. |
+| **Not available** | Affitor couldn't read the clicks for this other site. Open the page again later. |
+
+Other sites come from [Partner links](/docs/brand/partner-links). They show click activity only, because **Check now** tests the main site. Test clicks don't appear in this table.
 
 ## Check how sales reach Affitor [#check-how-sales-reach-affitor]
 
 | Source | Where to look | What confirms the connection |
 | --- | --- | --- |
-| Stripe | On the Stripe card, choose **Connect** or **Finish**. The program Owner completes the connection in Stripe. | **Connected** means the account is linked. Confirm separately that the account accepts charges and that checkout carries the referral details. |
-| Server API | Under **Payments** or **Count sales**, open **Server API**. If offered, **Send a test sale** shows a request for your developer to run on the server. | Use **Check again**. **Received** can include a test sale from your server. |
-| Polar | **Set up** opens the [Polar integration guide](/docs/integrations/polar). | Verify delivery to your app and the sale it reports to Affitor. Opening the guide leaves the connection unchanged. |
+| Stripe | Under **Count sales**, the program Owner chooses **Connect Stripe** or **Finish in Stripe**. | **Connected** means the account is linked. Confirm separately that the account accepts charges and that checkout carries the referral details. |
+| Server API | Under **Count sales**, find **Server API**. Before the first sale, **Send a test sale** shows a request for your developer to run on the server. | **Received** shows when the latest sale came in. It can be a test sale from your server. |
+| Polar | Under **Count sales**, **Guide** opens Affitor's Polar page. Follow the [Polar integration guide](/docs/integrations/polar) to set it up. | Verify delivery to your app and the sale it reports to Affitor. The Polar row shows no status. |
 
 Use one source per purchase. If [connected Stripe](/docs/tracking/connect-stripe) already sends the sale, sending it separately through your server can double count it.
 
@@ -40,6 +49,6 @@ For Polar, your app receives the webhook and reports the result to Affitor.
 
 ## Verify a live program [#verify-a-live-program]
 
-Use **Check it works** when available to [test the tracking sequence](/docs/tracking/test). For a live purchase, compare the partner, date and amount in **Commissions** with the actual order. If the test passed but the order is missing, [diagnose the missing event](/docs/tracking/diagnostics).
+Once a sales source is connected, select **Run check** under **Check it works** to [test the tracking sequence](/docs/tracking/test). For a live purchase, compare the partner, date and amount in **Commissions** with the actual order. If the test passed but the order is missing, [diagnose the missing event](/docs/tracking/diagnostics).
 
 <NextStep title="Verify your tracking setup" href="/docs/tracking/test" />

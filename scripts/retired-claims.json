@@ -394,5 +394,11 @@
     "why": "The Refer a brand click window is 60 days since the web release that moved it from 30; the 30-day hold on rewards is separate.",
     "since": "2026-12-17",
     "allow": []
+  },
+  {
+    "pattern": "settings (?:→|›|>) \\**integrations|integrations (?:→|›|>) \\**(?:polar|tracking script)|\\*\\*tracking script\\*\\* card|expand \\*\\*install by hand\\*\\*|\\*\\*first click\\*\\* shows",
+    "why": "Program settings has no Integrations page: the script, Stripe, the Server API and Polar are on Program settings → Tracking, whose status reads Last click.",
+    "since": "2026-12-19",
+    "allow": []
   }
 ]
