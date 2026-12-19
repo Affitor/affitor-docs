@@ -81,7 +81,7 @@
               "title": "What do you want to do?",
               "label": "All guides",
               "url": "/docs",
-              "description": "Choose a guide to launch an affiliate program, join as a partner, connect tracking or find the right Affitor API.",
+              "description": "Choose a guide to set up an affiliate program, join as a partner, connect tracking or find the right Affitor API.",
               "breadcrumb": "Affitor",
               "audience": "Start here",
               "keywords": [],
@@ -136,8 +136,8 @@
           "items": [
             {
               "id": "30",
-              "title": "Launch your first affiliate program",
-              "label": "Launch a program",
+              "title": "Set up your first affiliate program",
+              "label": "Set up a program",
               "url": "/docs/brand/quickstart",
               "description": "Set a partner reward, connect your site and checkout, and verify a referral before inviting partners to your first program.",
               "breadcrumb": "Launch & manage",
@@ -150,7 +150,7 @@
               "title": "Set up your program",
               "label": "Program overview",
               "url": "/docs/brand/setup",
-              "description": "Choose a program website, attribution window, commission hold period and application rules. Check the settings before launch.",
+              "description": "Choose a program website, attribution window, commission hold period and application rules. Check the settings before you publish.",
               "breadcrumb": "Launch & manage",
               "audience": "Brands",
               "keywords": [],
@@ -183,7 +183,7 @@
               "title": "Check your marketplace listing and Verified badge",
               "label": "Marketplace listing",
               "url": "/docs/brand/marketplace",
-              "description": "Check whether your program can appear in the Marketplace and what the Verified badge tells a prospective partner.",
+              "description": "See what your program needs to be Published, Launched and Verified on the Affitor Marketplace, and how to fix a missing check.",
               "breadcrumb": "Launch & manage",
               "audience": "Brands",
               "keywords": [],
@@ -192,7 +192,7 @@
             {
               "id": "71",
               "title": "Check your tracking and payment integrations",
-              "label": "Integrations",
+              "label": "Tracking checks",
               "url": "/docs/brand/integrations",
               "description": "Check the tracker on your main site, review Stripe or server payment status and diagnose a missing sale.",
               "breadcrumb": "Launch & manage",
@@ -827,18 +827,18 @@
     }
   ],
   "media": {
-    "webhooks": {
+    "tracking": {
       "desktop": {
-        "src": "/docs/brand/webhooks-desktop.webp",
+        "src": "/docs/brand/tracking-desktop.webp",
         "width": 1496,
-        "height": 766
+        "height": 1834
       },
       "mobile": {
-        "src": "/docs/brand/webhooks-mobile.webp",
+        "src": "/docs/brand/tracking-mobile.webp",
         "width": 716,
-        "height": 798
+        "height": 2200
       },
-      "alt": "Integrations showing Stripe under Needs attention, the installed script and the Polar setup option."
+      "alt": "The Tracking page with the script installed, Stripe connected and three sites listed under Check it works."
     },
     "menu": {
       "desktop": {

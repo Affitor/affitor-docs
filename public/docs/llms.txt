@@ -19,7 +19,7 @@
 
 ## Brands
 
-- [Launch your first affiliate program](https://affitor.com/docs/brand/quickstart.md)
+- [Set up your first affiliate program](https://affitor.com/docs/brand/quickstart.md)
 - [Set up your program](https://affitor.com/docs/brand/setup.md)
 - [Change program settings](https://affitor.com/docs/brand/settings.md)
 - [Check who can change a setting](https://affitor.com/docs/brand/team-roles.md)

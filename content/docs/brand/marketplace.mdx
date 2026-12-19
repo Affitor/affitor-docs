@@ -1,11 +1,21 @@
 ---
 title: "Check your marketplace listing and Verified badge"
-description: "Check whether your program can appear in the Marketplace and what the Verified badge tells a prospective partner."
+description: "See what your program needs to be Published, Launched and Verified on the Affitor Marketplace, and how to fix a missing check."
 kind: guide
-last_updated: "2026-12-15"
+last_updated: "2026-12-19"
 ---
 
-A published program can have a working public link before it appears in the default Marketplace list. Check the public page, the listing and the **Verified** badge separately.
+Your program moves through three statuses: **Published**, **Launched** and **Verified**. Each one makes it easier for partners to find and trust you. To see where your program stands, open **Settings → Setup**.
+
+## Compare the three statuses [#compare-statuses]
+
+| Status | What you need | What partners see |
+| --- | --- | --- |
+| **Published** | A saved reward, then select **Publish**. | Your public program page. In the Marketplace, your card shows under **All programs** with a **Pre-launch** label. |
+| **Launched** | Every check in [the listing requirements](#listing-requirements). | Your card in the default Marketplace list, with no **Pre-launch** label. |
+| **Verified** | Everything in [the Verified requirements](#check-the-verified-badge), including your first paid partner commission. | A blue check mark beside your program name. Your card also shows under **Verified only**. |
+
+There is nothing to apply for. After you publish, Affitor updates the status as the checks pass.
 
 ## Find your program as a partner would [#find-your-program-as-a-partner-would]
 
@@ -13,9 +23,9 @@ A published program can have a working public link before it appears in the defa
 2. Open the [Marketplace](https://affitor.com/marketplace). Clear any search filters, including **Verified only**, and search for your business name.
 3. If the card is missing, turn on **All programs** when available. A **Pre-launch** label means partners can find the page in this broader list while its default listing is still pending. A hidden program can stay out of both lists.
 
-## Meet the listing requirements [#listing-requirements]
+## Get Launched: meet the listing requirements [#listing-requirements]
 
-Open **Settings → Setup** for the same program. If your dashboard shows a **Setup guide**, check the **Launch** section too.
+Open **Settings → Setup** for the same program. After you publish, **First results** on your dashboard also shows these checks under **Launch** until they all pass.
 
 | Check | What to do |
 | --- | --- |
@@ -24,17 +34,55 @@ Open **Settings → Setup** for the same program. If your dashboard shows a **Se
 | Description under 40 characters | Edit **Business → Profile → Description**. Describe the product and audience in at least 40 characters. A longer tagline won't fill this field. |
 | Commission | Check the saved reward, attribution window and hold period. Follow the link beside the failed check to correct the relevant terms. |
 | Payments | Confirm Stripe can accept charges, or check that your server reported a qualifying real paid sale linked to a referral. |
+| Tracking | Record one click and one lead for this program. A visit through your test link and a test signup sent with your program key both count. **Run check** in the dashboard doesn't. [Run a tracking test](/docs/tracking/test). |
+
+The **Tracking** section in **Settings → Setup** shows real events only, so a test doesn't change it. A passed test shows under **Launch** in **First results**. You can also check the [test response](/docs/tracking/test). Programs first listed before December 19, 2026 need only the click, not the lead.
 
 For example, your **Server API** card can say **Received** after a test purchase. That purchase alone won't pass the Marketplace payment check. [Review your payment connection](/docs/brand/integrations).
 
 Partners can read your description and follow **Partner kit** if you've added a link. Your **Contact email** stays off the public page.
 
-## Check the Verified badge [#check-the-verified-badge]
+## Get Verified [#check-the-verified-badge]
 
-The check mark beside your program name is a separate signal. When the **Verified** section appears in your setup guide, use it to check the program page, the website and product, end-to-end tracking, real customer payments and the first partner payout.
+The blue check mark tells partners that you have paid partner commissions on this program. Your program needs all of these at the same time:
 
-**Checking** means the result is still pending. **Nothing to pay yet** can appear before your first partner payment. Completing a checklist alone doesn't guarantee a badge. An overdue invoice can affect the badge even before the program pauses.
+| Requirement | What to do |
+| --- | --- |
+| Launched | Meet every listing requirement above and keep the program in the Marketplace list. |
+| **Program page complete** | Save the name, website, logo, description and terms. |
+| **Real click in the last 30 days** | Get at least one real visit through a partner link. Test clicks don't count. |
+| **First partner commission paid** | Pay an Affitor invoice that includes a commission from a real partner sale on this program. |
+| No overdue invoice | Pay each Affitor invoice for this program by its due date. |
+| Not removed by Affitor | If Affitor removed the badge, [contact support](/docs/help/contact). |
 
-If the program is live and all listing checks pass but the card is still missing, [contact support](/docs/help/contact). Include the public URL, which filters you tried and the exact status shown in **Setup**.
+Follow your progress under **First results** at the top of your dashboard. Once your program is listed, **Verified** shows the three checks in bold.
+
+### What counts as a paid commission [#what-counts-as-a-paid-commission]
+
+The sale must come from a partner's customer, and you must have paid the invoice with that commission on it. These don't count:
+
+- Test sales
+- Purchases by your team, or by a partner for themselves
+- A sale that was later refunded, even in part
+- A commission of $0
+
+Until you have paid for a commission that counts, the row says **Done when you pay your first invoice**.
+
+### When to expect the badge [#when-to-expect-the-badge]
+
+1. A partner brings you a customer, and the sale earns a commission.
+2. The commission waits for your program's hold period, in case of a refund.
+3. It goes on your next weekly invoice. If the program's commissions total less than the invoice minimum, $10 by default, they carry forward to a later week.
+4. You pay the invoice. The last check is done.
+
+See [how invoices work](/docs/brand/payouts).
+
+### Why the badge disappeared [#why-the-badge-disappeared]
+
+The badge goes away when any requirement above stops being met. For example, 30 days pass without a real click, or an invoice becomes overdue. It comes back by itself once everything passes again, unless Affitor removed it. The Marketplace list is cached, so a change can take 30 minutes or more to show there.
+
+## Ask for help [#ask-for-help]
+
+If every listing check passes but your card is still missing, [contact support](/docs/help/contact). Include the public URL, which filters you tried and the exact status shown in **Setup**.
 
 <NextStep title="Set up your program" href="/docs/brand/setup" />
