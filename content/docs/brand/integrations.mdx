@@ -13,7 +13,7 @@ Open **Program settings → Tracking** for the program you're checking. The page
 
 ## Check the tracking script [#check-the-tracking-script]
 
-1. Read the status beside **Add the script**. **Last click** shows how long ago the newest click came in. **Installed** means the site check found the script, or Affitor received an event or a test click.
+1. Read the status beside **Add the script**. **Last click** shows how long ago the newest click came in on any of your sites. **Installed** means the site check found the script or a test click came in. **Receiving events** means Affitor has sign-ups or sales but no click yet, for example from your server.
 2. To check your main site again, choose **Show** if the step is closed, then select **Check now**. The main site is the **Website** saved in **Business**.
 3. Under **Check it works**, find your site in the table and compare **Tracker** with the meanings below. If you see **No sites yet**, add your website in **Business**.
 
@@ -21,13 +21,13 @@ Open **Program settings → Tracking** for the program you're checking. The page
 | --- | --- |
 | **Tracker seen** | A click was recorded on this site. **Last click** shows when. |
 | **Script found** | Affitor found the script on your main site but has no click to show for it. |
-| **Not installed** | Your main site loaded without the script. Follow [click tracking setup](/docs/tracking/clicks) and check the version deployed to that domain. |
+| **Not installed** | Affitor loaded your main site but didn't find the script in the page's HTML. An npm or tag manager install can read this way even when it works, so open [the test link](/docs/tracking/test#test-click) to check it. For a script tag, check the version deployed to that domain. |
 | **Could not check** | Affitor couldn't load your main site. Check the public address. |
-| **Not checked** | Affitor has no check result or click to show for your main site. Select **Check now**. |
-| **No click in 30 days** | No click was recorded on this other site in the last 30 days. Check the script there yourself. |
-| **Not available** | Affitor couldn't read the clicks for this other site. Open the page again later. |
+| **Not checked** | Affitor hasn't confirmed the script on your main site. Select **Check now**. If nothing changes, Affitor has received events or a test click, but the check didn't find the script in the page's HTML. That is expected with a server-only setup and can happen with npm. Once a real click is matched to this site, it reads **Tracker seen**. |
+| **No click in 30 days** | No click was recorded in the last 30 days on the pages you allow for this other site. For **One page**, only that exact page counts. Check the script there yourself. |
+| **Not available** | Affitor couldn't confirm recent clicks for this other site. Open the page again later. It can also stay this way when your program gets more than 1,000 clicks in 30 days. |
 
-Other sites come from [Partner links](/docs/brand/partner-links). They show click activity only, because **Check now** tests the main site. Test clicks don't appear in this table.
+Other sites come from [Partner links](/docs/brand/partner-links). They show click activity only, because **Check now** tests the main site. Test clicks don't appear in this table. If **Last click** reads **Not available** for your main site, check that the site is saved in **Partner links**.
 
 ## Check how sales reach Affitor [#check-how-sales-reach-affitor]
 

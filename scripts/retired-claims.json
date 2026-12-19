@@ -396,8 +396,8 @@
     "allow": []
   },
   {
-    "pattern": "settings (?:→|›|>) \\**integrations|integrations (?:→|›|>) \\**(?:polar|tracking script)|\\*\\*tracking script\\*\\* card|expand \\*\\*install by hand\\*\\*|\\*\\*first click\\*\\* shows",
-    "why": "Program settings has no Integrations page: the script, Stripe, the Server API and Polar are on Program settings → Tracking, whose status reads Last click.",
+    "pattern": "program settings\\** (?:→|›|>) \\**(?:integrations|payments)|\\*\\*settings (?:→|›|>) integrations|integrations (?:→|›|>) \\**(?:polar|tracking script)|\\*\\*tracking script\\*\\* card|expand \\*\\*install by hand\\*\\*|\\*\\*first click\\*\\* shows",
+    "why": "Program settings has no Integrations or Payments page: the script, Stripe, the Server API and Polar are on Program settings → Tracking, whose status reads Last click.",
     "since": "2026-12-19",
     "allow": []
   }
