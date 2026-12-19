@@ -2,7 +2,7 @@
 title: "Connect a Stripe account"
 description: "Connect your Stripe account to the right program, check payment status and confirm checkout carries the referral."
 kind: guide
-last_updated: "2026-12-15"
+last_updated: "2026-12-19"
 ---
 
 The program owner can connect the Stripe account that charges your customers. Stripe then sends supported Checkout and invoice events to Affitor. You approve access in Stripe. No Stripe secret key or separate Affitor webhook is needed for this connection.
@@ -15,16 +15,15 @@ If your server already reports these purchases, [choose a single reporting path]
 
 ## Connect it to your program [#step-3-connect-it-to-your-program]
 
-1. Select the program in Affitor. Open **Program settings → Integrations** and find **Stripe**.
-2. Choose **Connect** for a new connection or **Finish** for one in progress. If your settings show **Payments** or **Tracking → Count sales** directly, open the Stripe row there.
-3. Select **Connect Stripe** or **Finish in Stripe**. Only the Owner can authorize the connection. If you see **Owner only**, ask the [program owner](/docs/brand/team-roles) to complete this step.
-4. In the Stripe tab, choose the account that takes payment and authorize access. Return to Affitor and check the status. If authorization expires, restart from the program. The authorization window is 10 minutes.
+1. Select the program in Affitor. Open **Program settings → Tracking** and find **Stripe** under **Count sales**.
+2. Select **Connect Stripe** for a new connection or **Finish in Stripe** for one in progress. Only the Owner can authorize the connection. If you see **Owner only** without a button, ask the [program owner](/docs/brand/team-roles) to complete this step.
+3. In the Stripe tab, choose the account that takes payment and authorize access. Return to Affitor and check the status. If authorization expires, restart from the program. The authorization window is 10 minutes.
 
 ## Read the status [#read-the-status]
 
 | What you see | Next action |
 | --- | --- |
-| **Not connected** | Check the program and start the connection. |
+| **Not connected** beside **Count sales**, or no status on the Stripe row | Check the program and start the connection. |
 | **Not finished** | Return to Stripe and complete the remaining account details. |
 | **Connected** | Check the masked account ID where shown. Confirm in Stripe that charges and payouts are enabled. |
 
@@ -38,7 +37,7 @@ Complete the test checkout and check that the session is paid. In **Commissions*
 
 ## Switch accounts carefully [#switch-accounts-carefully]
 
-**Change** opens the payment settings. Affitor cannot silently replace an existing connection. Disconnect through Stripe only after checking which programs use that account. Revoking access affects all programs connected to it, including future renewal and refund deliveries.
+Affitor cannot silently replace an existing connection, and a connected Stripe row has no button to change it. Disconnect through Stripe only after checking which programs use that account. Revoking access affects all programs connected to it, including future renewal and refund deliveries.
 
 Connect the replacement account and repeat the checkout test. [Check missing events](/docs/tracking/diagnostics) if the connection succeeds but a purchase is absent.
 
