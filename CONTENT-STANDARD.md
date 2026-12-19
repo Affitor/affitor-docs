@@ -1,12 +1,63 @@
 # Affitor Content Standard
 
-How we write docs, reference pages, blog posts, and changelog entries.
-Every rule below traces to a verified observation of Dub, Mercury, Stripe, or Vercel
-(pages fetched and cross-checked June–July 2026). Where their practices diverge, we say
-which one we follow and why.
+## Publishing standards
 
-**Scope of surfaces:** `content/docs/**` (fumadocs guides + API reference),
-`content/changelog/*.mdx`, and a future `affitor.com/blog`.
+### Choose a content type
+
+Writers and agents start with one question in the reader’s words. Choose the page that can answer it and give the reader a clear next step.
+
+| Type | Reader’s question | Affitor example | Publish at |
+| --- | --- | --- | --- |
+| **Docs** | How do I complete a task or use an API? | [Track a signup](https://affitor.com/docs/tracking/signups) explains how to connect a referral click to a customer and verify the result. | `/docs/<path>` |
+| **Help** | I tried it. Why didn’t it work? | [Clicks, no signups](https://affitor.com/docs/help#find-help) starts with a symptom. For a confirmed signup, check whether the server sent the click ID with the customer ID. | `/docs/help` |
+| **Changelog** | What changed in the product, and do I need to act? | The [November 13 release note](https://affitor.com/changelog/partner-payout-page) announced that partners could add a payout method and withdraw on the same page. | `/changelog/<slug>` |
+| **Blog** | What approach should I take, and why? | The [Marketplace guide](https://affitor.com/blog/affiliate-marketplace-levels) compares Live, Launch and Verified so a brand can decide which level to aim for. | `/blog/<slug>` |
+| **News** | What happened at Affitor, when, and why does it matter? | Sample headline for a [March 2026 milestone](https://affitor.com/about) — “Affitor releases [affiliate-skills](https://github.com/Affitor/affiliate-skills) as open source.” | `/blog/<slug>` with `category: News` |
+
+**Blog and News share one feed.** Use News for a confirmed company event, partnership or milestone. If the reader needs to make a decision, choose Blog even when an event prompted the story. For example, [Lemon Squeezy alternatives](https://affitor.com/blog/lemon-squeezy-shutting-down-alternatives) helps readers choose a replacement, so it belongs in Blog under `Comparison`. A product release warrants a Changelog entry. Add News only for a separate company announcement.
+
+### Check for an existing answer
+
+Search published pages, [content sources](content/) and open pull requests. Try the reader’s wording, the exact screen label or error, and synonyms such as “payout” and “withdrawal.” Verify requests and meeting notes against the product or a public primary source. Keep private details out of public contributions.
+
+- **Link** to the exact section if it solves the problem. Improve the title or search terms if readers cannot find it.
+- **Update** the existing answer for a missing step or changed rule. Preserve the URL and heading IDs. If a fix is already in review, contribute to that draft.
+- **Create** a page only for a distinct, unanswered question. Keep current steps and limits in Docs, recovery in Help and release facts in Changelog. Link to the relevant section instead of copying it.
+- **Report a product defect** if the documented steps fail in the product. Avoid presenting a bug as intended behavior.
+
+Record the question, type, closest URL and section (or no match), and reason for the decision in the task or pull request.
+
+#### One topic, three questions
+
+- **What changed on the Payout page?** Keep the change and date in the [release note](https://affitor.com/changelog/partner-payout-page).
+- **How do I withdraw?** Link to [Request a withdrawal](https://affitor.com/docs/partners/payouts#withdraw). “How do I cash out?” has the same answer.
+- **Why can’t I withdraw?** Start in [Help](https://affitor.com/docs/help#find-help) with what the partner sees. If the amount is **Awaiting brand payment**, wait for the brand to pay. If the button says **Add payout method**, [finish payout setup](https://affitor.com/docs/partners/payouts#finish-payout-setup).
+
+### Source files and review checks
+
+Use the [schema](source.config.ts) for accepted fields. These rules take precedence over the historical comparisons in the appendix.
+
+| Type | Source and example | Fields to set | Preview |
+| --- | --- | --- | --- |
+| Docs | [`content/docs/`](content/docs/) · [Guide](content/docs/partners/links.mdx) or [reference](content/docs/api/errors.mdx) | title, description, kind, last_updated | Overview, directory, article, search, breadcrumbs and Markdown |
+| Help | [`content/docs/help/`](content/docs/help/) · [Symptom index](content/docs/help/index.mdx) | title, description, kind, last_updated | First check, expected result, recovery and destination |
+| Changelog | [`content/changelog/`](content/changelog/) · [Entry](content/changelog/affitor-cli.mdx) | title, description, date, type, audience | Index, entry, Markdown and feed |
+| Blog | [`content/blog/`](content/blog/) · [Guide](content/blog/affiliate-marketplace-levels.mdx) | title, description, date, category, authors | Grid, article, social preview and Markdown |
+| News | [`content/blog/`](content/blog/) · [Category filter](src/components/blog/feed.tsx) | Same fields as Blog with `category: News` | Blog listing, News filter, article, social preview and Markdown |
+
+### Shared layout
+
+- Use the page template for the title, navigation and metadata. Start body headings at H2. Keep published heading IDs stable.
+- Use Geist at 16 px with 1.6 line height. Desktop H1 is 32 px for Docs and Changelog and 40 px for Blog. H2 is 24 px and H3 is 20 px. Let shared styles handle smaller screens and themes.
+- Write descriptive links, language-tagged code fences and tables with header rows. Use the shared underline, syntax colors and horizontal scrolling. Keep custom CSS, inline styles and class overrides out of MDX.
+- Keep Docs Overview illustrated. Use a single task illustration per card without a second decorative icon beside the label. All guides is the text directory. Preserve the sidebar, breadcrumbs, right outline and previous/next navigation on articles.
+
+### Before review
+
+1. Check every factual claim, image and destination. Use synthetic examples. Keep private data out of contributions.
+2. Run `npm run build` followed by `npm run check:publishing` and the remaining [workflow checks](.github/workflows/agent-surface.yml). Rebuild after a change. The publishing check inspects authored styles, built pages, base typography, Docs cards and Blog assets.
+3. Inspect desktop and mobile in both themes. Follow the primary action and check heading links, wrapping, keyboard access and image crops. Confirm the same facts in the Markdown version and relevant feeds.
+4. Add the affected URLs, preview evidence and results to the pull request. Flag missing evidence and design exceptions for review. Keep changes to a shared pattern, this standard and its tests together.
 
 ---
 
@@ -19,7 +70,7 @@ which one we follow and why.
    no "we're excited to announce." A skimmer reading only the first line of anything we
    publish gets the point.
 
-2. **Titles are tasks and benefits, never feature nouns.** Stripe sidebar items are
+2. **Match the title to the reader’s question.** Name the task in Docs, the symptom in Help, the change in Changelog, the decision in Blog or the event in News. Stripe sidebar items are
    task-phrased ("Create a Stripe-hosted checkout page"); Mercury help titles are verbs
    ("Create debit and credit cards", never "Cards"); Mercury release headlines start with
    a verb or outcome ("Invoice customers in over 100 currencies"); Vercel headings are
@@ -45,18 +96,16 @@ which one we follow and why.
    content negotiation and a "Copy page" button. Our frontmatter (`title`, `description`)
    must be complete and accurate on every page, because it doubles as the machine index.
 
-6. **Docs are evergreen and anonymous; announcements are dated and human-signed.**
-   Dub, Mercury, and Stripe show no author or date on docs guides — docs are product
-   surface, not content. But changelogs and blogs at all four carry real named authors
-   with roles and avatars (Dub: "Steven Tey, Founder & CEO"; Vercel: "Software Engineer,
-   Compute"; Stripe blog: headshot + LinkedIn + exact role). Sign what you ship; keep
-   reference material timeless.
+6. **Give readers the right context.** Keep guides evergreen, credit Blog authors and date Changelog entries. Use the fields defined for each format.
 
 ---
 
 ## 2. Template: Docs guide page
 
-Stack mapping: fumadocs MDX in `content/docs/**`. Components already available:
+Use [an existing guide](content/docs/brand/quickstart.mdx) to see how [`content/docs/`](content/docs/) maps to [the live site](https://affitor.com/docs/brand/quickstart).
+For [Help](https://affitor.com/docs/help), start with the symptom. Give the first check, explain what each result means, and show the next action. Link to a technical guide only for steps that require it.
+
+The [MDX components](mdx-components.tsx) include
 `PageMeta`, `Callout`, `Checklist`, `CodeGroup`, `Mermaid`, `Flow`/`FlowStep`,
 `FeatureCards`/`FeatureCard`, `VerifySuccess`, `CommonMistakes`, `NextStep`.
 
@@ -66,6 +115,8 @@ Stack mapping: fumadocs MDX in `content/docs/**`. Components already available:
 ---
 title: "Track sales from your backend"        # task-phrased, imperative (Stripe/Mercury pattern)
 description: "Send attributed sales to Affitor after payment succeeds."  # one-line dek; also the machine summary (Mercury: dek doubles as llms.txt description)
+kind: guide
+last_updated: "2026-12-15"  # replace with the actual revision date
 ---
 
 One or two opening sentences stating what the reader will accomplish, dense with
@@ -140,153 +191,61 @@ the dek, never buried. (Dub: plan-availability Tip directly under the title.)</C
 
 ## 3. Template: Docs reference page (API-style)
 
-Stack mapping: `content/docs/api-reference/*.mdx` with `ParamList`/`ParamField`,
-`ResponseTabs`, `CodeGroup`. Current `track-sale.mdx` is close to standard already.
-
-### Skeleton
-
-```mdx
----
-title: "Track Sale"                          # the resource/operation name — reference pages may use nouns
-description: "Record an attributed sale and create the partner commission from your backend"
----
-
-One sentence: when and why you call this. (Stripe: explains WHY in one sentence,
-then shows the interface.)
-
-## Endpoint
-```POST https://api.affitor.com/api/v1/track/sale```   # method + URL + auth header shown together
-
-## Authentication
-{/* One short paragraph + one example header line. Where to find the key. */}
-
-## Request fields
-<ParamList>
-  <ParamField name="..." type="..." required>
-    Description states behavior AND consequence: "Used for duplicate detection —
-    re-sending the same value returns 409." (Stripe changelog tables pair every
-    parameter with its change and affected resource; our field docs pair every
-    field with its runtime effect.)
-  </ParamField>
-</ParamList>
-
-## Example request
-{/* One copy-paste-runnable block, curl first; <CodeGroup> for SDK variants. */}
-
-## Responses
-<ResponseTabs>...</ResponseTabs>
-{/* Success AND error shapes. Errors as a table: code | meaning | what to do
-    (Stripe test-card table pattern: matrix of scenario → expected result). */}
-
-## Related
-{/* Flat bullet list of sibling endpoints and the guide that uses this endpoint —
-    Stripe "See also" is a flat 5-link list, no cards needed on reference pages. */}
-```
+Write one page per endpoint in [`content/docs/api/`](content/docs/api/). For example,
+[`track-sale.mdx`](content/docs/api/track-sale.mdx) publishes at [Track a sale](https://affitor.com/docs/api/track-sale).
+Use `kind: reference` with the actual revision date. Check the method, parameter names,
+units, authentication requirements, error responses and retry behavior against the [OpenAPI source](public/docs/openapi.yaml).
 
 ### Reference rules
 
 - No screenshots, no Mermaid, no PageMeta — Stripe changelog/reference pages carry
   zero images; tables and code ARE the media.
-- Deep links to other reference pages pin the anchor precisely
-  (Stripe: `/api/checkout/sessions/create#create_checkout_session-subscription_data`).
+- Link to the specific section the reader needs. For example, the [sale response](https://affitor.com/docs/api/track-sale#response) explains how to check whether a partner received credit.
 - Conditional requirements get an explicit `requirement="conditional"` with the
-  condition spelled out in prose (already done in `track-sale.mdx` — keep it).
-- No author, no date (Dub/Mercury/Stripe docs show neither).
+  condition spelled out in prose when using parameter components.
+- Keep revision dates in frontmatter. Omit bylines from the page body.
 
 ---
 
-## 4. Template: Blog post (future affitor.com/blog)
+## 4. Template: Blog / News
 
-### Length bands (observed)
+Publish Blog and News articles in [`content/blog/`](content/blog/). Each `<slug>.mdx` file appears at `/blog/<slug>` on the [Affitor Blog](https://affitor.com/blog).
+Set `title`, `description`, `date`, `category` and `authors`. Quote dates as `YYYY-MM-DD` and set `updated` when you revise a post.
+Use a short description that states the reader's decision or outcome. Check the rendered
+heading area and opening together. Avoid repeating the same summary below the banner.
+Use `metaDescription` only for a separate search snippet (up to 160 characters).
 
-| Band | Words | Use for | Model |
-|---|---|---|---|
-| S | 400–700 | Product announcements, data notes | Dub blog ~400–500; Stripe data post ~550 |
-| M | 700–1,300 | Launches, engineering posts | Vercel 700–1,100 (5 min read); Stripe eng ~1,250 |
-| L | 1,800–3,000 | Guides, comparisons | Mercury guides ~1,800–2,000; Dub comparisons ~2,500–3,000 |
-
-### Skeleton
-
-```
-Category label + date above H1        (Dub, Mercury, Stripe, Vercel — all four)
-H1: plain sentence or quantified outcome
-    (customer stories: "How X runs Y for 120,000 companies" — Vercel)
-One-line dek stating the payoff       (Mercury: single sentence under every H1)
-Byline: name + exact role + avatar    (Stripe: "Product Manager, Link Consumer
-    Product", linked; makes every post an accountable practitioner's statement)
-Hero image: OPTIONAL — Vercel announcement posts ship with zero images and are
-    the stronger pattern for us; if used, one branded 16:9, never stock
-Intro: 1–3 paragraphs, thesis in sentence one; open with a hard number when we
-    have one ("We surveyed 394 customers..." — Stripe)
-Body: 3–6 H2s, each 100–250 words (Vercel); headings shaped as claims/benefits
-    ("Built to start fast", "Backends are back" — Vercel), never "Overview"
-Media: max 2 inline visuals + max 1–4 code blocks with filename labels;
-    customer quotes as attributed pull-quote blocks (Vercel), proof woven into
-    the argument, not a testimonials section (Dub comparison posts)
-Close: short forward-looking section ("What's next") ending in dual CTA —
-    product link + docs link (Dub, Vercel)
-```
-
-### Blog rules
-
-- **No TOC, no related-posts module, no share buttons at launch** — Vercel proves
-  radical omission works (zero hits for Related/Share/On-this-page in post HTML);
-  add a TOC only if we start publishing L-band posts regularly (Dub uses a sticky
-  sidebar TOC on 2,500-word comparisons).
-- Comparison posts: repeat a bold `Competitor` / `Affitor` label pair inside every
-  H2 criterion (Dub — verified as bold labels, not H3s), end with a summary table
-  as the last section, concede competitor strengths honestly before positioning us.
-- Every post written by a named practitioner, not "The Affitor Team" (Stripe).
-- Serve markdown to agents: same URL + `.md` or Accept-header negotiation
-  (Vercel/Stripe dual-publishing).
+- **Blog** — Lead with the reader's question. Compare options on the same criteria, identify limitations and explain where Affitor fits. Use an existing category such as `Guide`, `Comparison` or `Vision`.
+- **News** — Use `category: News` in the same collection. Lead with the verified event, its date, who is affected and what they can do next. Cite a dated source and link to the relevant release or guide for implementation details. The [Blog filter](src/components/blog/feed.tsx) picks up the category from published posts.
+- Verify time-sensitive claims against dated primary sources before publication.
+- In comparison posts, use paired **Competitor** and **Affitor** labels under each H2 criterion. Acknowledge the competitor's strengths and make a summary table the final section.
+- Keep vendor links as evidence next to a specific claim or in a compact source note. Avoid opening recommendations that send readers to a vendor's pricing page. Consolidate repeated citations. Give the reader one relevant next step on Affitor.
+- The [blog template](src/app/blog/%5Bslug%5D/page.tsx) centers the article and builds the outline on the right from H2 headings. Check the section links on desktop and mobile. Skip extra sidebars, inline navigation lists and decorative info boxes.
+- Pair the square grid image with an 8:3 banner using the same motif. For illustrated covers use `public/blog/covers/<slug>-square.svg` and `<slug>-banner.svg`. For comparisons use verified marks in the existing logo layout. Check the card, banner and share image independently.
 
 ---
 
 ## 5. Template: Changelog entry
 
-Affitor already ships benefit-first frontmatter — keep and refine:
+Write one file per entry in `content/changelog/<slug>.mdx`. Use an actual release date.
+This example reflects the [CLI announcement](content/changelog/affitor-cli.mdx).
 
 ```mdx
 ---
-title: Invite partners in bulk            # feature as verb/benefit phrase, sentence case (Dub: "Advanced analytics filters"; Mercury: "Invoice customers in over 100 currencies")
-date: '2026-07-05'
-category: Dashboard                       # keep: Mercury tags entries by product/category and makes tags filterable
-benefit: Onboard your whole partner list in one paste instead of one invite at a time.   # one sentence, second person — this is the index excerpt AND the social dek
-authors: [son]                            # ADD: all four sign changelog entries with real humans (Dub: founder byline; Vercel: 1–6 engineers with roles)
+title: Create an affiliate program from your terminal
+description: Set up a program and get its tracking script with the Affitor CLI.
+date: 2026-04-10
+type: feature
+audience: [developers, brands]
+surfaces: [cli]
 ---
-
-First sentence = the complete announcement, stated as done, product name linked.
-("You can now..." — Dub/Mercury; "Affitor now supports..." — Vercel form.)
-
-One short paragraph or a 3-bullet list of capabilities. No H2 per feature even in
-roundups — Dub demotes secondary items to bullets so a roundup stays the same
-length as a single-feature post.
-
-One visual OR one code block, not both:
-- UI feature → one screenshot from the capture rig (Mercury: exactly one 16:9
-  screenshot per release entry)
-- API/CLI feature → one runnable code block (Vercel: "ship a runnable code sample
-  instead of a screenshot"; code is the proof the feature exists)
-
-Closing sentence = imperative CTA link, always:
-"Invite your first batch of partners →" into the product (Mercury: CTA deep-links
-into app flows) or "Read the bulk-invite docs" (Vercel: fixed closing docs link).
 ```
 
-### Changelog rules
-
-- **65–130 words of prose.** Dub runs 65–110; Mercury 25–128 (median 57); Vercel
-  150–300 including bigger features. If it needs more, the extra belongs in docs —
-  the changelog is a routing layer, not documentation (Dub: every mentioned
-  sub-feature hyperlinks to its help/docs/API page).
-- **No "Added/Fixed/Improved" changelog-speak.** Mercury explicitly avoids it;
-  every entry reads as a mini product announcement.
-- **Big features may escalate, same template:** add H2s in Vercel's near-fixed
-  order — feature sections → "Under the hood" → "Pricing" → "Get started". Small
-  entry = intro + one visual + CTA, no headings.
-- Index stays a flat reverse-chron list: date + title + benefit line; tags/category
-  as filter affordances (Mercury tag pills double as filters). RSS/JSON feed when
-  we build the public page (Mercury `feed.json`, Dub RSS).
+- Say what shipped, who can use it and how to try it. Link to the relevant guide or product action.
+- Keep the body to 65–130 words of prose. Skip labels such as “Added”, “Fixed” and “Improved”.
+- For a UI change show the relevant state. For a CLI change give a runnable command. Use the shared date and navigation layout. Avoid admonitions.
+- Keep weekly digests to concise linked bullets without a banner. For entries with banner metadata, check both `banner-light.png` and `banner-dark.png` under `public/docs/changelog/<slug>/`.
+- Check what appears in the index and `/changelog.json`. Use the schema's action or deprecation fields when applicable.
 
 ---
 
@@ -379,12 +338,3 @@ into app flows) or "Read the bulk-invite docs" (Vercel: fixed closing docs link)
 | Metadata | Date, authors | Date + filterable product/category tag pills | date.release version, Breaking flag, affected products | Date, authors, "1 min read", Blog/Changelog breadcrumb |
 | Closing | Imperative CTA sentence with link | CTA deep-link INTO the product | "Related changes" links | Fixed docs-link closing sentence |
 | Feed | RSS | JSON Feed 1.1 mirror | .md dual-publish | RSS |
-
-### Affitor decisions (where the four diverge)
-
-- Changelog author: **yes** (Dub/Vercel) — small team, founder-signed entries are cheap credibility.
-- Changelog media: Mercury's one-screenshot rule for UI, Vercel's code-block rule for API/CLI.
-- Changelog CTA: Mercury's into-the-product link when the feature is clickable; Vercel's docs link otherwise.
-- Blog chrome: Vercel's radical omission (no TOC/related/share) until volume justifies more.
-- Docs verification section: Stripe's mandatory "Test your integration" — ours is "Verify it worked" via `<VerifySuccess>`.
-- LLM plumbing: adopt llms.txt + per-page markdown (`.md`) as a build target — all four ship it; we currently don't.

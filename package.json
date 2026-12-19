@@ -9,6 +9,7 @@
     "build": "next build",
     "start": "next start",
     "check:pkgnames": "bash scripts/check-dead-package-names.sh",
+    "check:publishing": "node scripts/check-publishing.mjs",
     "gen:llms": "node scripts/gen-llms.js"
   },
   "keywords": [],
@@ -33,6 +34,12 @@
     "react-dom": "^19.2.5",
     "tailwindcss": "^4.2.2",
     "typescript": "^6.0.2"
+  },
+  "devDependencies": {
+    "parse5": "^7.3.0",
+    "remark": "^15.0.1",
+    "remark-mdx": "^3.1.1",
+    "unist-util-visit": "^5.1.0"
   },
   "resolutions": {
     "compute-scroll-into-view": "3.1.1",
