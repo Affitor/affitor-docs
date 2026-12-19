@@ -10,41 +10,47 @@ surfaces:
 - marketplace
 - tracking
 - mcp
-description: Give each partner group its own page and application form, see clicks for every site you track, and check a page exists before creating an affiliate link.
+description: Give each partner group its own page and application form, see clicks for each site partners can link to, and check a page before creating an affiliate link.
 context:
   avoid:
   - "Saying a group page is listed in the marketplace or in search engines: partners reach it by its link."
   - "Saying partners are emailed when they move to another group: a move sends no email."
   - "Saying a move changes past commissions: the group's terms apply to the partner's next commissions."
   - "Saying every sign-up tracking step is required to Publish: click and sign-up tracking are needed for the Marketplace, not for Publish."
-  - "Saying partners can link to any site: the brand's allowed sites are fixed, and the partner chooses the page."
+  - "Saying partners can link to any site or any page: the brand's allowed sites and pages are fixed."
+  - "Saying the Default group has its own page: it uses your program page, which you edit in Business."
+  - "Saying a group's rewards apply to every partner in it: a partner with their own terms keeps them, and a program that prices by product pays the same in every group."
 ---
 
 ### New
 
-- **Partner groups** can each have their own page. In [Groups](https://affitor.com/brand/groups), open a group, choose **Page**, then **Publish**, and share the link with the partners you want.
+- **Partner groups** other than Default can each have their own page. In [Groups](https://affitor.com/brand/groups), open a group, choose **Page**, then **Publish**.
+
+- **Publish** needs a sale reward on the group. The page opens once your program is published, and partners reach it by its link.
 
 - Each group page has its own **Headline**, **About** and **Application form**. Mark each question **Required** or **Optional**.
 
-- A new partner who applies on a group's page joins that group once approved, with its rewards. A current partner can apply there to change group.
+- A new partner who applies on a group's page joins that group when approved, unless you pick another in **Approve**. A current partner can apply there to change group.
 
 - **Auto-approve** can differ by group. A group you never set follows your program.
 
-- **Approve** lets you pick the partner's group. A partner's profile shows their group **History**.
+- **Approve** asks which group the partner joins when you approve one partner at a time. A partner's profile shows their group **History**.
 
 - **Categories** sit under Description on the [Business](https://affitor.com/brand/settings/general) page. Pick one of the marketplace's 15.
 
-- [Partner links](https://affitor.com/brand/settings/partner-links) lists every site with its allowed pages, when the tracker was last seen, and **Clicks 30 days**.
+- [Partner links](https://affitor.com/brand/settings/partner-links) shows **Clicks 30 days** for each site and when the last click came. Addresses with and without `www` count as one site.
 
-- Partners creating an **affiliate link** type only the page, because the brand's site is already filled in. The form says **Page found** or **Page not found** before they create it.
+- Partners creating an **affiliate link** type only the page on your site. With several allowed sites, they pick the site first.
 
-- The saved affiliate link appears with **Copy** and a QR code.
+- The form checks the page and says **Page found** or **Page not found**. If it says **Couldn’t check**, partners can still create the link.
+
+- The saved affiliate link appears with **Copy link** and a QR code.
 
 ### Improved
 
 - [Tracking](https://affitor.com/brand/settings/tracking) is one page with four steps: **Add the script**, **Count sign-ups**, **Count sales** and **Check it works**. Integrations in Program settings moved here, and its old link opens Tracking.
 
-- Click and sign-up tracking say **Needed for the Marketplace** in Setup, Tracking and Get started.
+- The click row in Setup and Get started, and the **Count sign-ups** card on Tracking, say **Needed for the Marketplace**.
 
 - **Description** on Business is one plain box. Text pasted from a Google Doc or a web page keeps its headings, lists and quotes on your program page.
 
@@ -54,8 +60,6 @@ context:
 
 - The Program settings menu follows the setup order: Setup, Business, Branding, Groups, Partner links, Tracking. **Activity log** is under Administration.
 
-- **Link format** offers `?via=` or `?aff=`. Links already shared keep working with either.
-
 - A category sent by API or an AI agent must be one of the marketplace's 15. Anything else returns an error that lists them.
 
 ### Fixed
@@ -63,8 +67,6 @@ context:
 - A partner invite you cancel in time stays cancelled, even if the partner accepts at the same moment.
 
 - A partner who accepts an invite to a group starts in that group, not in Default first.
-
-- A visit counts for your site with or without `www` and with extra parameters in the address.
 
 - The marketplace keeps loading when many program pages are opened at once.
 
