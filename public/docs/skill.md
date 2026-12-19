@@ -25,7 +25,7 @@ Affitor tracks affiliate **click → lead (signup) → sale** and attributes rev
 
 ## 1. Prerequisites — verify before writing code
 
-1. Confirm `AFFITOR_API_KEY` is present in the environment (`test -n "$AFFITOR_API_KEY"`). **Do not echo its value.** If missing, stop and tell the founder to set it. The key needs the **Full access** permission (Program settings › Developers › API keys): a **Tracking only** key gets `403 insufficient_key_permission` from the readiness check in §8.
+1. Confirm `AFFITOR_API_KEY` is present in the environment (`test -n "$AFFITOR_API_KEY"`). **Do not echo its value.** If missing, stop and tell the founder to set it. The key needs the **Full access** permission (Program settings › Developer › API keys): a **Tracking only** key gets `403 insufficient_key_permission` from the readiness check in §8.
 2. Note `PROGRAM_ID` and `API_BASE` from the trigger line. Keep `PROGRAM_ID` as a non-secret config value (a public env var like `NEXT_PUBLIC_AFFITOR_PROGRAM_ID` is fine — it is not a secret).
 3. Detect the stack: package manager (`npm` / `pnpm` / `yarn` / `bun` from the lockfile), framework (Next.js App Router vs Pages Router, Vite/React, plain HTML), and payment provider (Stripe vs other).
 
@@ -189,7 +189,7 @@ Pick the **first** mode that fits the brand's stack. Do not double-report the sa
 
 ### 6a. Stripe (recommended) — metadata + webhook autocapture
 
-**Connect Stripe first.** This mode records nothing until the brand's Stripe account is connected to the program in the Affitor dashboard: program menu → **Program settings** → **Payments** → **Connect Stripe**. Only the program owner can do this, in the browser; the API key cannot. Ask the founder to do it, and rely on this mode only once the Stripe card there reads **Connected**. If Stripe will not be connected, use §6b or §6c instead.
+**Connect Stripe first.** This mode records nothing until the brand's Stripe account is connected to the program in the Affitor dashboard: program menu → **Program settings** → **Tracking** → **Count sales** → **Connect Stripe**. Only the program owner can do this, in the browser; the API key cannot. Ask the founder to do it, and rely on this mode only once the Stripe row there reads **Connected**. If Stripe will not be connected, use §6b or §6c instead.
 
 If the brand uses Stripe Checkout, you do **not** call a sale API. Inject the metadata fields below when creating the Checkout Session; Affitor's Stripe Connect webhook reads them and creates the sale + commission automatically. Once Stripe is connected, do not also call `trackSale` for the same Stripe payments (inspect any existing manual call before combining the paths): a subscription's first payment can be recorded twice.
 
