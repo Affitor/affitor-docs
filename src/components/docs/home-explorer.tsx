@@ -8,7 +8,7 @@ import { useDocsHash } from './controls';
 const Demo = lazy(() => import('./home-demo'));
 const paths = [
   {
-    id: 'run-a-program', label: 'Brand', title: 'Launch your program',
+    id: 'run-a-program', label: 'Brand', title: 'Set up your program',
     steps: [
       ['/docs/brand/quickstart', 'Create a program', 'Choose your website and set a commission.'],
       ['/docs/tracking', 'Connect tracking', 'Match a referral click to a paid order.'],
