@@ -7,7 +7,7 @@ import './home.css';
 type GuideCard = [SpotName, string, string, string, string?];
 
 const popular: GuideCard[] = [
-  ['start-guide', '/docs/brand/quickstart', 'Launch a program', 'Set your commission and welcome your first partners.', 'Brand'],
+  ['start-guide', '/docs/brand/quickstart', 'Set up a program', 'Set your commission and welcome your first partners.', 'Brand'],
   ['become-a-partner', '/docs/partners', 'Become a partner', 'Find a program and share your first referral link.', 'Partner'],
   ['tracking', '/docs/tracking', 'Set up tracking', 'Connect a click to a signup and a paid order.', 'Developer'],
   ['mcp-server', '/docs/ai/mcp', 'MCP server', 'Connect an AI tool and choose what it can access.', 'All roles'],

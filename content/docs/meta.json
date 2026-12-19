@@ -81,7 +81,7 @@
               "title": "What do you want to do?",
               "label": "All guides",
               "url": "/docs",
-              "description": "Choose a guide to launch an affiliate program, join as a partner, connect tracking or find the right Affitor API.",
+              "description": "Choose a guide to set up an affiliate program, join as a partner, connect tracking or find the right Affitor API.",
               "breadcrumb": "Affitor",
               "audience": "Start here",
               "keywords": [],
@@ -136,8 +136,8 @@
           "items": [
             {
               "id": "30",
-              "title": "Launch your first affiliate program",
-              "label": "Launch a program",
+              "title": "Set up your first affiliate program",
+              "label": "Set up a program",
               "url": "/docs/brand/quickstart",
               "description": "Set a partner reward, connect your site and checkout, and verify a referral before inviting partners to your first program.",
               "breadcrumb": "Launch & manage",
@@ -150,7 +150,7 @@
               "title": "Set up your program",
               "label": "Program overview",
               "url": "/docs/brand/setup",
-              "description": "Choose a program website, attribution window, commission hold period and application rules. Check the settings before launch.",
+              "description": "Choose a program website, attribution window, commission hold period and application rules. Check the settings before you publish.",
               "breadcrumb": "Launch & manage",
               "audience": "Brands",
               "keywords": [],
