@@ -2,7 +2,7 @@
 title: "Check your marketplace listing and Verified badge"
 description: "Check whether your program can appear in the Marketplace and what the Verified badge tells a prospective partner."
 kind: guide
-last_updated: "2026-12-15"
+last_updated: "2026-12-17"
 ---
 
 A published program can have a working public link before it appears in the default Marketplace list. Check the public page, the listing and the **Verified** badge separately.
@@ -24,16 +24,34 @@ Open **Settings → Setup** for the same program. If your dashboard shows a **Se
 | Description under 40 characters | Edit **Business → Profile → Description**. Describe the product and audience in at least 40 characters. A longer tagline won't fill this field. |
 | Commission | Check the saved reward, attribution window and hold period. Follow the link beside the failed check to correct the relevant terms. |
 | Payments | Confirm Stripe can accept charges, or check that your server reported a qualifying real paid sale linked to a referral. |
+| Tracking | Record one click and one lead for this program ([what counts](#tracking)). The **Tracking** row in **Launch** says **No click recorded yet**, **No lead recorded yet** or **No click or lead recorded yet**. When it is the next step, it links to **Tracking** settings. |
 
 For example, your **Server API** card can say **Received** after a test purchase. That purchase alone won't pass the Marketplace payment check. [Review your payment connection](/docs/brand/integrations).
+
+### What counts for Tracking [#tracking]
+
+The check confirms that your tracking runs. It doesn't need partner traffic, so your setup tests count:
+
+- **Click:** a visit to your site through the reserved test link (`?via=affitor-test`), or a click on any partner link for this program. Test clicks sent from the dashboard (**Check it works → Run check**) or with `additional_data.test_mode` don't count. See [Track a click](/docs/api/track-click).
+- **Lead:** a test signup sent with your program key and `additional_data.test_mode` (without a key, also put `program_id` in `additional_data`), or a real signup. The signup from **Run check** doesn't count, and neither does a provisional lead that your program still needs your server to confirm. See [Track a lead](/docs/api/track-lead).
+
+A program first listed before December 19, 2026 (Pacific time) keeps its listing without a click until January 11, 2027 (Pacific time), and without a lead for now. A program that has never been listed needs a click and a lead before it is listed.
 
 Partners can read your description and follow **Partner kit** if you've added a link. Your **Contact email** stays off the public page.
 
 ## Check the Verified badge [#check-the-verified-badge]
 
-The check mark beside your program name is a separate signal. When the **Verified** section appears in your setup guide, use it to check the program page, the website and product, end-to-end tracking, real customer payments and the first partner payout.
+The check mark beside your program name builds on the listing. Your program has **Verified** when it is listed in the Marketplace, its listing checks still pass, and it also has:
 
-**Checking** means the result is still pending. **Nothing to pay yet** can appear before your first partner payment. Completing a checklist alone doesn't guarantee a badge. An overdue invoice can affect the badge even before the program pauses.
+| Check | What it needs |
+| --- | --- |
+| Tracking works end to end | A real click, sign-up and sale in the last 30 days. Test events don't count. |
+| Real customer payments | A paid sale of at least $5, in US dollars, from a customer a partner referred. Test sales don't count. |
+| First partner paid | A partner commission from a real sale, paid out. |
+
+The badge is checked each time it is read, with no grace period. It goes away when a check stops passing, when an invoice is overdue, or when Affitor removes it. The Marketplace list can show the previous badge for up to 30 minutes.
+
+The **Verified** section of your setup guide shows each check. **Checking** means the result is still pending. The rows about your website (**Website shows your product** and **Website shows no red flags**) can stay on **Checking**: the badge doesn't use them today. **Nothing to pay yet** can appear before your first partner payment.
 
 If the program is live and all listing checks pass but the card is still missing, [contact support](/docs/help/contact). Include the public URL, which filters you tried and the exact status shown in **Setup**.
 
