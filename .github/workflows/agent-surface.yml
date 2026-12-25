@@ -20,6 +20,9 @@ jobs:
       - run: node scripts/check-site-nav.mjs
       - run: node scripts/check-docs-redirects.mjs --check
       - run: npm run build
+      - name: Check publishing standards
+        continue-on-error: true
+        run: npm run check:publishing
       - run: node scripts/check-agent-surface.mjs
       - run: node scripts/check-docs-host.mjs
       - run: node scripts/check-docs-host-http.mjs
