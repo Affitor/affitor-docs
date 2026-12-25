@@ -1,0 +1,25 @@
+---
+title: Tax forms take City and Post code, and IBANs keep their letters
+date: 2026-12-24
+type: digest
+audience:
+- partners
+surfaces:
+- dashboard
+description: W-8BEN and W-8BEN-E tax forms now accept City and Post code, and the payout method form keeps the letters of an IBAN and checks it before saving.
+context:
+  avoid:
+  - "Saying City and Post code are required: both are optional."
+  - "Saying the form checks that a bank account exists: it checks the IBAN's own check digits, so it catches typing mistakes only."
+  - "Saying ACH accounts take letters: a US account number for ACH is still digits only."
+---
+
+### Fixed
+
+- W-8BEN and W-8BEN-E tax forms in [Payouts](https://affitor.com/account/payouts) now accept **City** and **Post code**. Before, a form with either one filled in was refused.
+
+- If a field on the tax form can't be accepted, the message now names that field.
+
+- When you add a **Bank account (BIC/SWIFT)** in Payouts, **Account number** keeps the letters of an IBAN. Before, it dropped them.
+
+- An IBAN whose check digits don't match now shows an error instead of being saved.
