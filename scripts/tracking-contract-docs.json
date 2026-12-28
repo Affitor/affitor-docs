@@ -47,17 +47,7 @@
       "count": 2
     },
     {
-      "file": "content/blog/partnerstack-vs-rewardful.mdx",
-      "rule": "attribution_window_default_days",
-      "count": 1
-    },
-    {
       "file": "content/blog/rewardful-alternatives.mdx",
-      "rule": "attribution_window_default_days",
-      "count": 3
-    },
-    {
-      "file": "content/blog/rewardful-vs-firstpromoter.mdx",
       "rule": "attribution_window_default_days",
       "count": 3
     },
@@ -67,9 +57,39 @@
       "count": 3
     },
     {
+      "file": "content/blog/dub-vs-partnerstack.mdx",
+      "rule": "attribution_window_default_days",
+      "count": 1
+    },
+    {
+      "file": "content/blog/dub-vs-tolt.mdx",
+      "rule": "attribution_window_default_days",
+      "count": 1
+    },
+    {
+      "file": "content/blog/firstpromoter-vs-dub.mdx",
+      "rule": "attribution_window_default_days",
+      "count": 1
+    },
+    {
+      "file": "content/blog/partnerstack-vs-rewardful.mdx",
+      "rule": "attribution_window_default_days",
+      "count": 1
+    },
+    {
+      "file": "content/blog/rewardful-vs-dub.mdx",
+      "rule": "attribution_window_default_days",
+      "count": 1
+    },
+    {
+      "file": "content/blog/rewardful-vs-firstpromoter.mdx",
+      "rule": "attribution_window_default_days",
+      "count": 1
+    },
+    {
       "file": "content/blog/tolt-vs-rewardful.mdx",
       "rule": "attribution_window_default_days",
-      "count": 3
+      "count": 1
     }
   ],
   "elsewhere": [
@@ -194,11 +214,6 @@
       "why": "Rewardful's cell in the pricing table."
     },
     {
-      "file": "content/blog/partnerstack-vs-rewardful.mdx",
-      "match": "uses cookie-based attribution with a \\[60-day default window\\]",
-      "why": "Rewardful's window."
-    },
-    {
       "file": "content/blog/rewardful-alternatives.mdx",
       "match": "Cookie, 60-day default, first- or last-touch",
       "why": "Rewardful's cell in the pricing table."
@@ -215,28 +230,6 @@
       "why": "Rewardful's window."
     },
     {
-      "file": "content/blog/rewardful-vs-firstpromoter.mdx",
-      "match": "A 60-day window is generous",
-      "why": "Rewardful's window, in a comparison."
-    },
-    {
-      "file": "content/blog/rewardful-vs-firstpromoter.mdx",
-      "match": "Cookie, 60-day default, first- or last-touch",
-      "count": 2,
-      "why": "Rewardful's cell: in the pricing table and in the comparison row, where the Affitor cell is checked."
-    },
-    {
-      "file": "content/blog/rewardful-vs-firstpromoter.mdx",
-      "match": "Rewardful's default cookie window is 60 days and can be changed per campaign",
-      "count": 2,
-      "why": "Rewardful's window, in the summary and the FAQ."
-    },
-    {
-      "file": "content/blog/rewardful-vs-firstpromoter.mdx",
-      "match": "attribution is cookie-based with a \\[60-day default window\\]",
-      "why": "Rewardful's window."
-    },
-    {
       "file": "content/blog/tolt-alternatives.mdx",
       "match": "Attribution is cookie-based \\(first- or last-touch, with a 60-day default window you can change per campaign\\)",
       "why": "Rewardful's window, in its Cons paragraph (the sentence itself does not name it)."
@@ -248,21 +241,235 @@
       "why": "Rewardful's cell in the pricing tables."
     },
     {
-      "file": "content/blog/tolt-vs-rewardful.mdx",
-      "match": "Cookie, 60-day default, first- or last-touch",
+      "file": "content/blog/dub-vs-partnerstack.mdx",
+      "match": "\\*\\*90-day cookie, adjustable\\*\\*",
+      "why": "Cookie window of Dub or PartnerStack, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/dub-vs-partnerstack.mdx",
+      "match": "\\*\\*90-day cookie\\*\\*",
+      "why": "Cookie window of Dub or PartnerStack, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/dub-vs-partnerstack.mdx",
+      "match": "Both use a 90-day cookie\\.",
+      "why": "Cookie window of Dub or PartnerStack, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/dub-vs-partnerstack.mdx",
+      "match": "First-party cookie, 90 days by default",
+      "why": "Cookie window of Dub or PartnerStack, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/dub-vs-partnerstack.mdx",
+      "match": "First-party cookie, 90 days from the click",
+      "why": "Cookie window of Dub or PartnerStack, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/dub-vs-partnerstack.mdx",
+      "match": "- \\*\\*Attribution:\\*\\* both use a 90-day cookie\\.",
+      "why": "Cookie window of Dub or PartnerStack, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/dub-vs-tolt.mdx",
+      "match": "Dub's cookie lasts 90 days by default and you can change the number of days\\.",
       "count": 2,
-      "why": "Rewardful's cell: in the pricing table and in the comparison row, where the Affitor cell is checked."
+      "why": "Dub's cookie window."
+    },
+    {
+      "file": "content/blog/dub-vs-tolt.mdx",
+      "match": "Tolt lets you set the cookie duration yourself, up to 365 days\\.",
+      "count": 2,
+      "why": "Tolt's cookie window."
+    },
+    {
+      "file": "content/blog/dub-vs-tolt.mdx",
+      "match": "\\*\\*90-day cookie, adjustable\\*\\*",
+      "why": "Cookie window of Dub or Tolt, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/dub-vs-tolt.mdx",
+      "match": "\\*\\*Cookie up to 365 days, you set it\\*\\*",
+      "why": "Cookie window of Dub or Tolt, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/dub-vs-tolt.mdx",
+      "match": "First-party cookie, 90 days by default",
+      "why": "Cookie window of Dub or Tolt, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/dub-vs-tolt.mdx",
+      "match": "You set the cookie duration, up to 365 days",
+      "why": "Cookie window of Dub or Tolt, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/dub-vs-tolt.mdx",
+      "match": "- \\*\\*Attribution:\\*\\* Dub defaults to a 90-day cookie and last-click\\.",
+      "why": "Dub's cookie window."
+    },
+    {
+      "file": "content/blog/dub-vs-tolt.mdx",
+      "match": "Tolt lets you set the cookie up to 365 days and defaults to first-click\\.",
+      "why": "Tolt's cookie window."
+    },
+    {
+      "file": "content/blog/firstpromoter-vs-dub.mdx",
+      "match": "FirstPromoter's cookie lasts 60 days by default and Dub's lasts 90, and both let you change the number of days\\.",
+      "count": 2,
+      "why": "Cookie window of FirstPromoter or Dub, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/firstpromoter-vs-dub.mdx",
+      "match": "\\*\\*60-day cookie, adjustable\\*\\*",
+      "why": "Cookie window of FirstPromoter or Dub, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/firstpromoter-vs-dub.mdx",
+      "match": "\\*\\*90-day cookie, adjustable\\*\\*",
+      "why": "Cookie window of FirstPromoter or Dub, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/firstpromoter-vs-dub.mdx",
+      "match": "Cookie lasts 60 days by default",
+      "why": "Cookie window of FirstPromoter or Dub, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/firstpromoter-vs-dub.mdx",
+      "match": "First-party cookie, 90 days by default",
+      "why": "Cookie window of FirstPromoter or Dub, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/firstpromoter-vs-dub.mdx",
+      "match": "Dub's default cookie is 30 days longer, and you can change either one before launch\\.",
+      "why": "Dub's cookie window."
+    },
+    {
+      "file": "content/blog/firstpromoter-vs-dub.mdx",
+      "match": "The default cookie is 60 days on FirstPromoter and 90 days on Dub\\.",
+      "why": "Cookie window of FirstPromoter or Dub, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/partnerstack-vs-rewardful.mdx",
+      "match": "PartnerStack's cookie lasts 90 days from the initial click and restarts when the customer clicks the link again\\.",
+      "count": 2,
+      "why": "PartnerStack's cookie window."
+    },
+    {
+      "file": "content/blog/partnerstack-vs-rewardful.mdx",
+      "match": "\\*\\*90-day cookie\\*\\*",
+      "why": "Cookie window of PartnerStack or Rewardful, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/partnerstack-vs-rewardful.mdx",
+      "match": "\\*\\*60-day cookie, adjustable\\*\\*",
+      "why": "Cookie window of PartnerStack or Rewardful, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/partnerstack-vs-rewardful.mdx",
+      "match": "First-party cookie, 90 days from the initial click",
+      "why": "Cookie window of PartnerStack or Rewardful, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/partnerstack-vs-rewardful.mdx",
+      "match": "First-party cookie, 60 days by default",
+      "why": "Cookie window of PartnerStack or Rewardful, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/partnerstack-vs-rewardful.mdx",
+      "match": "PartnerStack's cookie is 30 days longer\\.",
+      "why": "PartnerStack's cookie window."
+    },
+    {
+      "file": "content/blog/partnerstack-vs-rewardful.mdx",
+      "match": "- \\*\\*Attribution:\\*\\* the cookie is 90 days on PartnerStack; 60 days by default and adjustable on Rewardful\\.",
+      "why": "Cookie window of PartnerStack or Rewardful, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/rewardful-vs-dub.mdx",
+      "match": "Rewardful's cookie lasts 60 days by default and Dub's lasts 90, and both let you change the number of days\\.",
+      "count": 2,
+      "why": "Cookie window of Rewardful or Dub, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/rewardful-vs-dub.mdx",
+      "match": "\\*\\*60-day cookie, adjustable\\*\\*",
+      "why": "Cookie window of Rewardful or Dub, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/rewardful-vs-dub.mdx",
+      "match": "\\*\\*90-day cookie, adjustable\\*\\*",
+      "why": "Cookie window of Rewardful or Dub, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/rewardful-vs-dub.mdx",
+      "match": "First-party cookie, 60 days by default",
+      "why": "Cookie window of Rewardful or Dub, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/rewardful-vs-dub.mdx",
+      "match": "First-party cookie, 90 days by default",
+      "why": "Cookie window of Rewardful or Dub, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/rewardful-vs-dub.mdx",
+      "match": "Dub's default cookie is 30 days longer, and you can change either one before launch\\.",
+      "why": "Dub's cookie window."
+    },
+    {
+      "file": "content/blog/rewardful-vs-dub.mdx",
+      "match": "- \\*\\*Attribution:\\*\\* the default cookie is 60 days on Rewardful and 90 days on Dub; both are adjustable and offer first or last click\\.",
+      "why": "Cookie window of Rewardful or Dub, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/rewardful-vs-firstpromoter.mdx",
+      "match": "\\*\\*60-day cookie, adjustable\\*\\*",
+      "count": 2,
+      "why": "Cookie window of Rewardful or FirstPromoter, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/rewardful-vs-firstpromoter.mdx",
+      "match": "The two are close to identical: a 60-day default cookie you can change, and a choice of first or last click\\.",
+      "why": "Cookie window of Rewardful or FirstPromoter, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/rewardful-vs-firstpromoter.mdx",
+      "match": "First-party cookie, 60 days by default",
+      "why": "Cookie window of Rewardful or FirstPromoter, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/rewardful-vs-firstpromoter.mdx",
+      "match": "Cookie lasts 60 days by default",
+      "why": "Cookie window of Rewardful or FirstPromoter, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/rewardful-vs-firstpromoter.mdx",
+      "match": "- \\*\\*Attribution:\\*\\* both have a 60-day default cookie you can change, and a choice of first or last click\\.",
+      "why": "Cookie window of Rewardful or FirstPromoter, in the comparison; not Affitor's."
     },
     {
       "file": "content/blog/tolt-vs-rewardful.mdx",
-      "match": "Rewardful's default cookie window is 60 days, changeable per campaign",
-      "count": 2,
-      "why": "Rewardful's window, in the summary and the FAQ."
+      "match": "\\*\\*Cookie up to 365 days, you set it\\*\\*",
+      "why": "Cookie window of Tolt or Rewardful, in the comparison; not Affitor's."
     },
     {
       "file": "content/blog/tolt-vs-rewardful.mdx",
-      "match": "uses a cookie with a \\[60-day default window\\]",
-      "why": "Rewardful's window."
+      "match": "\\*\\*60-day cookie, adjustable\\*\\*",
+      "why": "Cookie window of Tolt or Rewardful, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/tolt-vs-rewardful.mdx",
+      "match": "You set the cookie duration, up to 365 days",
+      "why": "Cookie window of Tolt or Rewardful, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/tolt-vs-rewardful.mdx",
+      "match": "First-party cookie, 60 days by default",
+      "why": "Cookie window of Tolt or Rewardful, in the comparison; not Affitor's."
+    },
+    {
+      "file": "content/blog/tolt-vs-rewardful.mdx",
+      "match": "- \\*\\*Attribution:\\*\\* Tolt lets you set the cookie up to 365 days and defaults to first-click\\.",
+      "why": "Tolt's cookie window."
     }
   ],
   "pins": [
