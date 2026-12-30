@@ -17,7 +17,8 @@ export function helpPages({ topics, articles }) {
   ];
 }
 
-export function helpMarkdown({ title, topic, article }, { articles }, media) {
+export function helpMarkdown(page, { articles }, media) {
+  const { title, topic, article } = page;
   const to = (key) => ({ title: articles[key].title, href: `${HELP}/article/${articles[key].slug}` });
   if (topic) return `# ${title}\n\n${topic.description}\n\n${topic.ids.map((key) => `- ${link(to(key))}`).join('\n')}\n`;
   const sections = article.sections.flatMap((s) => [
