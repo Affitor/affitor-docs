@@ -536,6 +536,10 @@
               "Your application is pending. Check Programs → Pending for the decision."
             ],
             [
+              "Not approved",
+              "The brand declined your application, so there’s no link to share. Check the program’s audience and promotion rules before asking the brand for feedback."
+            ],
+            [
               "Your link is in the program",
               "Open the program and select Links."
             ],
@@ -570,7 +574,7 @@
           "href": "/docs/partners/join#application-status"
         }
       ],
-      "updated": "2026-12-17"
+      "updated": "2026-12-30"
     },
     "destination": {
       "key": "destination",
