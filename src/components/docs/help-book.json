@@ -3152,7 +3152,7 @@
       "topic": "access",
       "title": "Can I be a brand and a partner with one account?",
       "deck": "Switch between running your program and promoting others without a second account.",
-      "intro": "Yes. Use **Switch to partner** and **Switch to brand** in your account menu. You keep the same sign-in, email, name and photo on both sides.",
+      "intro": "Yes. Use **Switch to partner** and **Switch to brand** in your account menu. You keep the same sign-in, email and photo on both sides.",
       "sections": [
         {
           "key": "partner",
@@ -3188,7 +3188,7 @@
         {
           "key": "shared",
           "heading": "What the two sides share",
-          "body": "Your name and photo belong to your account. Change them in **Your account → Profile** and both sides show the new ones. Your program has its own name and logo in **Program settings**.",
+          "body": "Your sign-in, email and photo belong to your account. Change your photo in **Your account → Profile** and both sides show the new one. Your program has its own name and logo in **Program settings**.",
           "steps": [],
           "after": "",
           "actions": [],
@@ -3202,6 +3202,10 @@
         "listing"
       ],
       "guides": [
+        {
+          "title": "Get started as a partner",
+          "href": "/docs/partners"
+        },
         {
           "title": "Start from a brand account",
           "href": "/docs/partners#start-from-a-brand-account"
