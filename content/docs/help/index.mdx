@@ -1,35 +1,83 @@
 ---
-title: "Find a fix or get help"
-description: "Trace missing tracking events, unexpected rewards or a blocked payout to the right guide and find who can help."
+title: "How can we help?"
+description: "Find answers about Affitor programs, referral links, commissions, payouts and tracking."
 kind: faq
-last_updated: "2026-12-15"
+last_updated: "2026-12-17"
 ---
 
-Start with the last thing you know worked. If a visit appears but the purchase is missing, investigate the payment before changing the click tracker. If a commission exists, check its status before troubleshooting a withdrawal.
+## Finding & joining programs [#applications]
 
-## Find help by symptom [#find-help]
+Choose a program, apply and check what happens after you submit.
 
-| What you see | First check | Open the guide |
-| --- | --- | --- |
-| No clicks after installation | Was the tracker present on the landing page, and did the browser have permission to run it? | [Test a click](/docs/tracking/test#test-click) |
-| Clicks, no signups | Did your server link the same click to the new customer? | [Track a signup](/docs/tracking/signups) |
-| Signup, no sale | Which system was responsible for reporting the charge? | [Diagnose a missing event](/docs/tracking/diagnostics#events) |
-| HTTP 200, no reward | Read the reason and both returned IDs. | [Interpret a sale](/docs/api/track-sale#response) |
-| A request says duplicate | Compare its transaction ID with the original payment. | [Resolve a duplicate](/docs/api/track-sale#duplicate) |
-| A program disappeared | Check **All**, search and the account you signed in with. | [Read Programs](/docs/partners/dashboard) |
-| You can’t share a link | Check for **Pending**, **Paused** or **Not active**. | [Find a saved link](/docs/partners/links) |
-| A partner can’t withdraw | Check the unpaid invoice, then the partner’s available balance. | [Brand billing](/docs/brand/payouts) or [partner payout](/docs/partners/payouts) |
-| The amount is lower than requested | Compare the latest notice with the withdrawal row. | [Canceled or reduced requests](/docs/partners/payouts#withdrawal-status) |
-| An action is missing | Check the selected program and your role. | [Team permissions](/docs/brand/team-roles) |
+- [Which program fits my audience?](/docs/help/article/choose-an-affiliate-program)
+- [Why is my application still pending?](/docs/help/article/application-pending)
+- [Why can’t I submit my application?](/docs/help/article/submit-an-application)
+- [Why did a program disappear?](/docs/help/article/find-a-missing-program)
+- [How do I message a brand about my application?](/docs/help/article/message-a-brand)
 
-## Search for the exact message [#search-for-the-exact-message]
+## Referral links [#links]
 
-Use the search box and enter a short phrase such as “No link yet” or an error code like `duplicate_transaction`. For an unfamiliar term, open the [glossary](/docs/glossary). If you’re integrating an endpoint, start with [API errors](/docs/api/errors).
+Find the right link for a product, a campaign or a brand invitation.
 
-## Decide whom to contact [#decide-whom-to-contact]
+- [Where is my referral link?](/docs/help/article/copy-my-referral-link)
+- [Can I share a link to a specific page?](/docs/help/article/link-to-a-page)
+- [Which post brought in my clicks and sales?](/docs/help/article/compare-referral-links)
+- [Which link should I use to refer a brand?](/docs/help/article/refer-a-brand)
 
-For application decisions, promotion rules or participation in one program, open **Chat** and find the conversation. To start one, choose **New message** and search for the program. You can also choose **Message** if it appears on the program page. For a sign-in issue, a failed transfer or a problem affecting several programs, [contact Affitor](/docs/help/contact).
+## Commissions & rewards [#earnings]
 
-If a feature appears unavailable, write down when it last worked and which page was affected. Avoid submitting a payment or withdrawal again just to see if it succeeds. [Report an incident](/docs/help/contact#report-an-issue) with the details you already have.
+Trace a missing commission, check who gets credit and follow a reward.
 
-<NextStep title="Contact support or report an issue" href="/docs/help/contact" />
+- [Why is my commission missing?](/docs/help/article/missing-commission)
+- [Who gets credit if a customer clicks two links?](/docs/help/article/two-referral-links)
+- [What does Pending mean on my balance?](/docs/help/article/pending-balance)
+- [Do I have to approve every commission?](/docs/help/article/commission-approval)
+- [Why did a commission change after a refund?](/docs/help/article/commission-after-a-refund)
+- [I referred a brand. Where’s my reward?](/docs/help/article/brand-referral-reward)
+
+## Payouts & withdrawals [#payouts]
+
+Check your available balance, request a withdrawal and track a transfer.
+
+- [Why can’t I withdraw my earnings?](/docs/help/article/cannot-withdraw)
+- [Where is the withdrawal I requested?](/docs/help/article/track-a-withdrawal)
+- [Why was my withdrawal reduced or canceled?](/docs/help/article/withdrawal-changed)
+
+## Running a program [#programs]
+
+List your program, recruit partners and manage who can take action.
+
+- [Why isn’t my program in the Marketplace?](/docs/help/article/program-not-listed)
+- [My program is live. How do I find partners?](/docs/help/article/find-your-first-partners)
+- [Why can’t I see an action in my program?](/docs/help/article/missing-program-action)
+- [How do I remove or restore a partner?](/docs/help/article/remove-or-restore-a-partner)
+
+## Invoices & fees [#billing]
+
+Check which commissions appear on an invoice and how fees are calculated.
+
+- [Why is an approved commission missing from the invoice?](/docs/help/article/commission-missing-from-invoice)
+- [I paid the invoice. Why is my partner still waiting?](/docs/help/article/partner-waiting-for-payment)
+- [When will Affitor start charging me?](/docs/help/article/affitor-fees)
+
+## Tracking & integrations [#tracking]
+
+Connect your checkout and find missing clicks, signups or sales.
+
+- [Why aren’t clicks showing up?](/docs/help/article/missing-clicks)
+- [I see clicks but no signups. What should I check?](/docs/help/article/clicks-but-no-signups)
+- [I see a signup but no sale. What should I check?](/docs/help/article/signup-but-no-sale)
+- [Can I track sales without Stripe?](/docs/help/article/track-sales-without-stripe)
+- [Is Stripe connected to the right account?](/docs/help/article/check-stripe-account)
+- [My test passed. Why is there no live sale?](/docs/help/article/test-vs-live-tracking)
+- [The sale returned HTTP 200. Why is there no commission?](/docs/help/article/sale-response-without-commission)
+- [What does duplicate_transaction mean?](/docs/help/article/duplicate-transaction)
+
+## Account & sign-in [#access]
+
+Get a sign-in code, verify your email or reset your password.
+
+- [I didn’t get my sign-in code. What should I do?](/docs/help/article/missing-sign-in-code)
+- [My verification link expired. How do I get another one?](/docs/help/article/expired-verification-link)
+- [How do I reset a forgotten password?](/docs/help/article/forgot-password)
+- [How do I change my password while signed in?](/docs/help/article/change-password)

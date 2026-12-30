@@ -14,6 +14,8 @@ import { source } from '@/lib/source';
 import { contextFor } from '@/lib/docs-nav';
 import { getDocArticle } from '@/lib/agent-md';
 import { DOCS_URL, shareCard } from '@/lib/site';
+import { HelpHome } from '@/components/docs/help-hub';
+import { helpMeta } from '@/lib/help-meta';
 import { DocsShell } from '@/components/docs-shell';
 import { StepMedia } from '@/components/docs/step-media';
 import { ExploreGrid, WorkflowTable } from '@/components/docs/home';
@@ -92,7 +94,7 @@ export default async function DocsPage({ params }: Props) {
   if (!page) notFound();
   return <DocsShell url={page.url} title={page.data.title}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: getDocArticle(page).jsonLd }} />
-    <DocsArticle page={page} />
+    {page.url === '/docs/help' ? <HelpHome /> : <DocsArticle page={page} />}
   </DocsShell>;
 }
 
@@ -102,6 +104,7 @@ export async function generateMetadata({ params }: Props) {
   const page = source.getPage((await params).slug);
   if (!page) notFound();
   const { title, description } = page.data;
+  if (page.url === '/docs/help') return helpMeta(title, description ?? '', 'home');
   return {
     title: { absolute: title + ' · Affitor Docs' }, description,
     openGraph: { title, description, images: [shareCard(title)] },

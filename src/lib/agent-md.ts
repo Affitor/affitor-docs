@@ -1,3 +1,5 @@
+import book from '@/components/docs/help-book.json';
+import { helpMarkdown, helpPages } from './help-markdown.mjs';
 import { source } from '@/lib/source';
 import docsMeta from '@/../content/docs/meta.json';
 import { docsMarkdown } from './docs-markdown.mjs';
@@ -38,7 +40,14 @@ export function blogIndex() {
   return `# Affitor Blog\n\n> ${BLOG_DESCRIPTION}\n\n## Posts\n\n${lines.join('\n')}\n`;
 }
 
+const help = helpPages(book);
+export const helpIds = help.map((page) => page.id);
+
 async function renderBody(slug: string[]): Promise<string | null> {
+  // /docs/help/topic/<key>.md and /docs/help/article/<slug>.md
+  const helpPage = help.find((page) => page.id === slug.join('/'));
+  if (helpPage) return helpMarkdown(helpPage, book, docsMeta.media);
+
   // /blog.md: one line per post (each post has its own twin).
   if (slug.length === 1 && slug[0] === 'blog') return blogIndex();
 
@@ -128,6 +137,9 @@ function blogIndexPage(): AgentPage {
 export function getAgentPages(): AgentPage[] {
   return [
     ...source.getPages().map(getDocMetadata),
+    ...help.map(({ id, updated }): AgentPage => ({
+      id, type: 'doc', url: `${DOCS_URL}/${id}`, markdownUrl: `${DOCS_URL}/${id}.md`, kind: 'faq', updated,
+    })),
     blogIndexPage(),
     ...blog.map((post): AgentPage => {
       const id = `blog/${postSlug(post.info.path)}`;

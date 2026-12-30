@@ -1,3 +1,5 @@
+import { topics, articleURL, topicURL, getArticle } from '@/components/docs/help-model';
+import { rank } from '@/components/docs/help-search';
 import { source } from '@/lib/source';
 import { guide, guides } from '@/lib/docs-nav';
 import { createFromSource } from 'fumadocs-core/search/server';
@@ -25,10 +27,22 @@ export async function GET(request: Request) {
   const exact = guides.filter(item =>
     [item.title, item.label, ...(item.keywords ?? [])].some(term => term.toLowerCase() === query)
   );
-  if (!exact.length) return response;
+  const hits: ({ key:string } | undefined)[] = rank(query).hits;
+  const help = [
+    ...Object.entries(topics).filter(([, topic]) => topic.name.toLowerCase().includes(query))
+      .map(([key, topic]) => ({url:topicURL(key), content:topic.name, section:'Help'})),
+    ...hits.flatMap(hit => {
+      if (!hit) return [];
+      const { key } = hit;
+      const article = getArticle(key);
+      return article ? [{url:articleURL(key), content:article.title, section:'Help / '+topics[article.topic].name}] : [];
+    }),
+  ];
+  if (!exact.length && !help.length) return response;
   const matches = await response.json();
   return Response.json([
     ...exact.map(item => ({ id: item.url, url: item.url, type: 'page', content: item.title })),
+    ...help.map(item => ({...item, id:item.url, type:'page'})),
     ...matches.filter((match: { url: string }) => !exact.some(item => item.url === match.url)),
   ]);
 }

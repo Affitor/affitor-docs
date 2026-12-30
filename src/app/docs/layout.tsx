@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import localFont from 'next/font/local';
 import './docs.css';
+import './help.css';
 import '../reading.css';
 
 const sans = localFont({ src: '../fonts/Geist.woff2', weight: '100 900', variable: '--docs-sans', display: 'swap' });

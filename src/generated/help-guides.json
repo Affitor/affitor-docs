@@ -1,0 +1,1726 @@
+{
+ "guides": [
+  [
+   "What do you want to do?",
+   "/docs",
+   "Choose a guide to set up an affiliate program, join as a partner, connect tracking or find the right Affitor API.",
+   [],
+   [
+    [
+     "Run a program",
+     "/docs#run-a-program"
+    ],
+    [
+     "Earn as a partner",
+     "/docs#earn-as-a-partner"
+    ],
+    [
+     "Connect your product",
+     "/docs#connect-your-product"
+    ],
+    [
+     "Explore Affitor",
+     "/docs#explore-affitor"
+    ],
+    [
+     "Follow a workflow",
+     "/docs#workflows"
+    ]
+   ],
+   false
+  ],
+  [
+   "How Affitor works",
+   "/docs/how-it-works",
+   "Follow a customer from a partner link to a paid order. See where a click, signup, sale and commission appear in Affitor.",
+   [],
+   [
+    [
+     "Follow one customer",
+     "/docs/how-it-works#follow-one-customer"
+    ],
+    [
+     "Know which record to check",
+     "/docs/how-it-works#know-which-record-to-check"
+    ],
+    [
+     "Choose who connects tracking",
+     "/docs/how-it-works#choose-who-connects-tracking"
+    ]
+   ],
+   false
+  ],
+  [
+   "How pricing works",
+   "/docs/pricing",
+   "See how performance-based pricing works: 3.5% of partner-driven revenue after each program's first $10,000, and where it shows on your invoice.",
+   [
+    "fee",
+    "fees",
+    "platform fee"
+   ],
+   [
+    [
+     "What counts toward $10,000?",
+     "/docs/pricing#what-counts-toward-10-000"
+    ],
+    [
+     "When does the 3.5% start?",
+     "/docs/pricing#example"
+    ],
+    [
+     "See it on your invoice",
+     "/docs/pricing#see-it-on-your-invoice"
+    ]
+   ],
+   false
+  ],
+  [
+   "Common questions",
+   "/docs/faq",
+   "Check when Affitor starts charging, how to try tracking and why a successful sale might have no commission.",
+   [],
+   [
+    [
+     "Can I try Affitor before taking a payment?",
+     "/docs/faq#can-i-try-affitor-before-taking-a-payment"
+    ],
+    [
+     "When does Affitor start charging?",
+     "/docs/faq#when-does-affitor-start-charging"
+    ],
+    [
+     "Why didn’t an approved commission appear on this invoice?",
+     "/docs/faq#why-didn-t-an-approved-commission-appear-on-this-invoice"
+    ],
+    [
+     "Why am I invoiced when no partner has reached $20?",
+     "/docs/faq#why-am-i-invoiced-before-a-partner-reaches-20"
+    ],
+    [
+     "Do I have to replace my checkout?",
+     "/docs/faq#do-i-have-to-replace-my-checkout"
+    ],
+    [
+     "Which customer identifier should I send?",
+     "/docs/faq#which-customer-identifier-should-i-send"
+    ],
+    [
+     "Who gets credit if two people shared a link?",
+     "/docs/faq#who-gets-credit-if-two-people-shared-a-link"
+    ],
+    [
+     "Can a sale succeed without a commission?",
+     "/docs/faq#can-a-sale-succeed-without-a-commission"
+    ],
+    [
+     "What happens after a refund?",
+     "/docs/faq#what-happens-after-a-refund"
+    ]
+   ],
+   false
+  ],
+  [
+   "Set up your first affiliate program",
+   "/docs/brand/quickstart",
+   "Set a partner reward, connect your site and checkout, and verify a referral before inviting partners to your first program.",
+   [],
+   [
+    [
+     "Create a brand account",
+     "/docs/brand/quickstart#create-account"
+    ],
+    [
+     "Setup checklist",
+     "/docs/brand/quickstart#launch-checklist"
+    ],
+    [
+     "Verify the first real referral",
+     "/docs/brand/quickstart#verify-the-first-real-referral"
+    ],
+    [
+     "Moving from another platform?",
+     "/docs/brand/quickstart#moving-from-another-platform"
+    ]
+   ],
+   false
+  ],
+  [
+   "Set up your program",
+   "/docs/brand/setup",
+   "Choose a program website, attribution window, commission hold period and application rules. Check the settings before you publish.",
+   [],
+   [
+    [
+     "Add your business",
+     "/docs/brand/setup#add-your-business"
+    ],
+    [
+     "Set your commission",
+     "/docs/brand/setup#step-2-set-your-commission"
+    ],
+    [
+     "Install tracking",
+     "/docs/brand/setup#install-tracking"
+    ],
+    [
+     "Connect payments",
+     "/docs/brand/setup#step-4-connect-payments"
+    ],
+    [
+     "Publish the program",
+     "/docs/brand/setup#step-5-go-live"
+    ]
+   ],
+   false
+  ],
+  [
+   "Change program settings",
+   "/docs/brand/settings",
+   "Change your logo, program details and shared resources. Check what partners will see after you save each change.",
+   [],
+   [
+    [
+     "Preview and save a logo",
+     "/docs/brand/settings#branding"
+    ],
+    [
+     "Update the public page",
+     "/docs/brand/settings#update-the-public-page"
+    ],
+    [
+     "Find other settings",
+     "/docs/brand/settings#find-other-settings"
+    ],
+    [
+     "Find your API key",
+     "/docs/brand/settings#step-2-find-your-api-key"
+    ],
+    [
+     "Rotate an API key",
+     "/docs/brand/settings#step-3-rotate-the-key"
+    ]
+   ],
+   false
+  ],
+  [
+   "Check who can change a setting",
+   "/docs/brand/team-roles",
+   "Compare Owner, Admin, Member and Viewer permissions. Invite teammates, change a role or check who can open partner chats.",
+   [],
+   [
+    [
+     "Find the person who can help",
+     "/docs/brand/team-roles#find-the-person-who-can-help"
+    ],
+    [
+     "Invite a teammate",
+     "/docs/brand/team-roles#invite-a-teammate"
+    ],
+    [
+     "Change a role or add an Owner",
+     "/docs/brand/team-roles#change-a-role-or-add-an-owner"
+    ],
+    [
+     "Partner chats",
+     "/docs/brand/team-roles#partner-chats"
+    ]
+   ],
+   false
+  ],
+  [
+   "Check your marketplace listing and Verified badge",
+   "/docs/brand/marketplace",
+   "See what your program needs to be Published, Launched and Verified on the Affitor Marketplace, and how to fix a missing check.",
+   [],
+   [
+    [
+     "Compare the three statuses",
+     "/docs/brand/marketplace#compare-statuses"
+    ],
+    [
+     "Find your program as a partner would",
+     "/docs/brand/marketplace#find-your-program-as-a-partner-would"
+    ],
+    [
+     "Get Launched: meet the listing requirements",
+     "/docs/brand/marketplace#listing-requirements"
+    ],
+    [
+     "Get Verified",
+     "/docs/brand/marketplace#check-the-verified-badge"
+    ],
+    [
+     "What counts as a paid commission",
+     "/docs/brand/marketplace#what-counts-as-a-paid-commission"
+    ],
+    [
+     "When to expect the badge",
+     "/docs/brand/marketplace#when-to-expect-the-badge"
+    ],
+    [
+     "Why the badge disappeared",
+     "/docs/brand/marketplace#why-the-badge-disappeared"
+    ],
+    [
+     "Ask for help",
+     "/docs/brand/marketplace#ask-for-help"
+    ]
+   ],
+   false
+  ],
+  [
+   "Check your tracking and payment integrations",
+   "/docs/brand/integrations",
+   "Check the tracker on your main site, review Stripe or server payment status and diagnose a missing sale.",
+   [],
+   [
+    [
+     "Check the tracking script",
+     "/docs/brand/integrations#check-the-tracking-script"
+    ],
+    [
+     "Check how sales reach Affitor",
+     "/docs/brand/integrations#check-how-sales-reach-affitor"
+    ],
+    [
+     "Check a payment webhook",
+     "/docs/brand/integrations#check-a-payment-webhook"
+    ],
+    [
+     "Verify a live program",
+     "/docs/brand/integrations#verify-a-live-program"
+    ]
+   ],
+   false
+  ],
+  [
+   "Manage program API keys",
+   "/docs/brand/api-keys",
+   "Choose between Full access and Tracking only, store a program key on your server and replace it when needed.",
+   [],
+   [
+    [
+     "Where to find it",
+     "/docs/brand/api-keys#where-to-find-it"
+    ],
+    [
+     "Choose the right access",
+     "/docs/brand/api-keys#choose-the-right-access"
+    ],
+    [
+     "Replace a key without losing events",
+     "/docs/brand/api-keys#replace-a-key-without-losing-events"
+    ]
+   ],
+   true
+  ],
+  [
+   "Review applications and manage partners",
+   "/docs/brand/partners",
+   "Review an application, find the partner’s original answer, confirm their group after approval or explain a decline.",
+   [],
+   [
+    [
+     "Decide who needs approval",
+     "/docs/brand/partners#decide-who-needs-approval"
+    ],
+    [
+     "Review an application",
+     "/docs/brand/partners#review-an-application"
+    ],
+    [
+     "Find a partner's original answer",
+     "/docs/brand/partners#application-answers"
+    ],
+    [
+     "Follow up on results",
+     "/docs/brand/partners#follow-up-on-results"
+    ]
+   ],
+   false
+  ],
+  [
+   "Remove or restore a partner",
+   "/docs/brand/remove-partner",
+   "Remove or restore a partner as an Owner or Admin. Check what changes for referral links, new sales and existing earnings.",
+   [],
+   [
+    [
+     "Remove a partner",
+     "/docs/brand/remove-partner#remove-a-partner"
+    ],
+    [
+     "What changes",
+     "/docs/brand/remove-partner#what-changes"
+    ],
+    [
+     "Restore a partner",
+     "/docs/brand/remove-partner#restore-a-partner"
+    ],
+    [
+     "If an action is missing",
+     "/docs/brand/remove-partner#missing"
+    ]
+   ],
+   false
+  ],
+  [
+   "Group your partners",
+   "/docs/brand/groups",
+   "Create a partner group, compare rewards and move one or more partners. Verify the terms that apply to the next payment.",
+   [],
+   [
+    [
+     "Create a group with its own terms",
+     "/docs/brand/groups#create-a-group-with-its-own-terms"
+    ],
+    [
+     "Move one partner or several",
+     "/docs/brand/groups#move-one-partner-or-several"
+    ],
+    [
+     "Which rate will the next sale use?",
+     "/docs/brand/groups#which-rate-will-the-next-sale-use"
+    ]
+   ],
+   false
+  ],
+  [
+   "Choose valid link destinations",
+   "/docs/brand/partner-links",
+   "Choose which pages partners can link to. Check the website and path before sharing a new referral destination.",
+   [],
+   [
+    [
+     "Add a landing page",
+     "/docs/brand/partner-links#add-a-landing-page"
+    ],
+    [
+     "If you see Allowed destinations",
+     "/docs/brand/partner-links#if-you-see-allowed-destinations"
+    ],
+    [
+     "Verify a referral click",
+     "/docs/brand/partner-links#verify-a-referral-click"
+    ]
+   ],
+   false
+  ],
+  [
+   "Read and compare program results",
+   "/docs/brand/performance",
+   "Compare clicks, signups, revenue and commissions by partner. Use matching date ranges to explain changes in performance.",
+   [],
+   [
+    [
+     "Read the chart",
+     "/docs/brand/performance#read-the-chart"
+    ],
+    [
+     "Compare partners",
+     "/docs/brand/performance#compare-partners"
+    ],
+    [
+     "Compare dates",
+     "/docs/brand/performance#date-comparison"
+    ],
+    [
+     "Dashboard data reference",
+     "/docs/brand/performance#dashboard-data-reference"
+    ]
+   ],
+   false
+  ],
+  [
+   "Set your commission rules",
+   "/docs/brand/commission-rules",
+   "Set a one-time, recurring or lifetime commission. Work out how product rules and repeat purchases affect the reward.",
+   [],
+   [
+    [
+     "Save a reward",
+     "/docs/brand/commission-rules#save-a-reward"
+    ],
+    [
+     "Choose how long a partner earns from one customer",
+     "/docs/brand/commission-rules#choose-how-long-a-partner-earns-from-one-customer"
+    ],
+    [
+     "What happens when a customer switches plans?",
+     "/docs/brand/commission-rules#product-rules"
+    ],
+    [
+     "Check a change",
+     "/docs/brand/commission-rules#check-a-change"
+    ]
+   ],
+   false
+  ],
+  [
+   "Follow a commission from sale to payout",
+   "/docs/brand/commissions",
+   "Follow an earned commission through review, invoicing and payout. See how a partial refund changes an open commission.",
+   [],
+   [
+    [
+     "Review a pending commission",
+     "/docs/brand/commissions#approval-and-hold-workflow"
+    ],
+    [
+     "Read the status",
+     "/docs/brand/commissions#read-the-status"
+    ],
+    [
+     "Refunds before and after approval",
+     "/docs/brand/commissions#refund-handling"
+    ],
+    [
+     "Check a partial refund",
+     "/docs/brand/commissions#partial-refunds"
+    ]
+   ],
+   false
+  ],
+  [
+   "Manage payouts for your partners",
+   "/docs/brand/payouts",
+   "Review what your brand owes, check the invoice and find out when a partner can request a withdrawal.",
+   [],
+   [
+    [
+     "From an approved sale to a withdrawal",
+     "/docs/brand/payouts#payout-flow"
+    ],
+    [
+     "Why an approved amount may still be unavailable",
+     "/docs/brand/payouts#why-an-approved-amount-may-still-be-unavailable"
+    ],
+    [
+     "Why pay an invoice before a partner reaches $20?",
+     "/docs/brand/payouts#why-pay-before-a-partner-reaches-20"
+    ],
+    [
+     "Help a partner who's waiting",
+     "/docs/brand/payouts#help-a-partner-who-s-waiting"
+    ]
+   ],
+   false
+  ],
+  [
+   "Resolve an overdue invoice",
+   "/docs/brand/overdue-invoices",
+   "Trace an unpaid invoice from reminder to possible program pause. Pay the balance and check what resumes afterward.",
+   [],
+   [
+    [
+     "Pay the open invoice",
+     "/docs/brand/overdue-invoices#pay-the-open-invoice"
+    ],
+    [
+     "When can a program pause?",
+     "/docs/brand/overdue-invoices#invoice-timeline"
+    ],
+    [
+     "If the program still looks paused",
+     "/docs/brand/overdue-invoices#if-the-program-still-looks-paused"
+    ]
+   ],
+   false
+  ],
+  [
+   "Get started as a partner",
+   "/docs/partners",
+   "Create a partner account, verify your email, join an affiliate program and find your first referral link.",
+   [],
+   [
+    [
+     "Create your account",
+     "/docs/partners#create-account"
+    ],
+    [
+     "Finish the setup you see",
+     "/docs/partners#finish-the-setup-you-see"
+    ],
+    [
+     "Join a program and copy your link",
+     "/docs/partners#join-a-program-and-copy-your-link"
+    ],
+    [
+     "After your first share",
+     "/docs/partners#after-your-first-share"
+    ]
+   ],
+   false
+  ],
+  [
+   "Find and join a program",
+   "/docs/partners/join",
+   "Compare programs in the Marketplace, submit an application and check its status if you are still waiting for a link.",
+   [],
+   [
+    [
+     "Find a program that fits",
+     "/docs/partners/join#find-a-program-that-fits"
+    ],
+    [
+     "Send your application",
+     "/docs/partners/join#send-your-application"
+    ],
+    [
+     "Check your application status",
+     "/docs/partners/join#application-status"
+    ]
+   ],
+   false
+  ],
+  [
+   "Get and share your referral link",
+   "/docs/partners/links",
+   "Copy your main link or create a link with a private label and an available key. Compare results for different placements.",
+   [],
+   [
+    [
+     "Recognize the saved link",
+     "/docs/partners/links#recognize-the-saved-link"
+    ],
+    [
+     "Link to a specific page",
+     "/docs/partners/links#link-to-a-specific-page"
+    ],
+    [
+     "Share and measure a link",
+     "/docs/partners/links#share"
+    ],
+    [
+     "If the link is missing",
+     "/docs/partners/links#if-the-link-is-missing"
+    ],
+    [
+     "Refer a brand to Affitor",
+     "/docs/partners/links#refer-a-brand-to-affitor"
+    ]
+   ],
+   false
+  ],
+  [
+   "Read your Programs table",
+   "/docs/partners/dashboard",
+   "Find your applications and active programs, compare clicks with earnings and contact a brand from Chat.",
+   [],
+   [
+    [
+     "Find an application or active program",
+     "/docs/partners/dashboard#find-an-application-or-active-program"
+    ],
+    [
+     "Read a row",
+     "/docs/partners/dashboard#read-a-row"
+    ],
+    [
+     "Inspect one program",
+     "/docs/partners/dashboard#inspect-one-program"
+    ],
+    [
+     "Ask the brand a question",
+     "/docs/partners/dashboard#chat"
+    ]
+   ],
+   false
+  ],
+  [
+   "Manage your account and payout settings",
+   "/docs/partners/settings",
+   "Change your username, switch back to a previous link, manage product emails or check your sign-in and payout settings.",
+   [],
+   [
+    [
+     "Update your profile",
+     "/docs/partners/settings#update-your-profile"
+    ],
+    [
+     "Change your username",
+     "/docs/partners/settings#username"
+    ],
+    [
+     "Turn product emails on or off",
+     "/docs/partners/settings#product-emails"
+    ],
+    [
+     "Manage sign-in",
+     "/docs/partners/settings#manage-sign-in"
+    ],
+    [
+     "Prepare for a withdrawal",
+     "/docs/partners/settings#prepare-for-a-withdrawal"
+    ]
+   ],
+   false
+  ],
+  [
+   "Partner questions",
+   "/docs/partners/faq",
+   "Find out why a program is missing, a link is unavailable or earnings have not reached your withdrawal balance.",
+   [],
+   [
+    [
+     "I signed up. Why is Programs empty?",
+     "/docs/partners/faq#i-signed-up-why-is-programs-empty"
+    ],
+    [
+     "Do I have to write a pitch?",
+     "/docs/partners/faq#do-i-have-to-write-a-pitch"
+    ],
+    [
+     "How long does approval take?",
+     "/docs/partners/faq#how-long-does-approval-take"
+    ],
+    [
+     "Why can’t I copy my link?",
+     "/docs/partners/faq#why-can-t-i-copy-my-link"
+    ],
+    [
+     "My clicks went up. Why didn’t my earnings change?",
+     "/docs/partners/faq#my-clicks-went-up-why-didn-t-my-earnings-change"
+    ],
+    [
+     "What do I need before I can withdraw?",
+     "/docs/partners/faq#what-do-i-need-before-i-can-withdraw"
+    ],
+    [
+     "How long will the transfer take?",
+     "/docs/partners/faq#how-long-will-the-transfer-take"
+    ],
+    [
+     "I introduced a company to Affitor. Where is the reward?",
+     "/docs/partners/faq#i-introduced-a-company-to-affitor-where-is-the-reward"
+    ]
+   ],
+   false
+  ],
+  [
+   "Get paid as a partner",
+   "/docs/partners/payouts",
+   "Check your available balance, request a withdrawal and use Payout history to investigate a canceled or reduced transfer.",
+   [],
+   [
+    [
+     "Read your balance",
+     "/docs/partners/payouts#balance"
+    ],
+    [
+     "Finish payout setup",
+     "/docs/partners/payouts#finish-payout-setup"
+    ],
+    [
+     "Request a withdrawal",
+     "/docs/partners/payouts#withdraw"
+    ],
+    [
+     "Payout history",
+     "/docs/partners/payouts#history"
+    ],
+    [
+     "Canceled or reduced withdrawals",
+     "/docs/partners/payouts#withdrawal-status"
+    ],
+    [
+     "Affitor canceled the request before payment",
+     "/docs/partners/payouts#affitor-canceled-the-request-before-payment"
+    ],
+    [
+     "The transfer could not be sent",
+     "/docs/partners/payouts#the-transfer-could-not-be-sent"
+    ],
+    [
+     "A refund or reversal changed the amount",
+     "/docs/partners/payouts#a-refund-or-reversal-changed-the-amount"
+    ],
+    [
+     "Still need help?",
+     "/docs/partners/payouts#still-need-help"
+    ]
+   ],
+   false
+  ],
+  [
+   "How referral rewards work",
+   "/docs/partners/referral-rewards",
+   "Check which referred brands qualify, calculate both bonuses and the 12-month revenue share, and see when the funds reach your wallet.",
+   [],
+   [
+    [
+     "Get a link and check who gets credit",
+     "/docs/partners/referral-rewards#get-a-link-and-check-who-gets-credit"
+    ],
+    [
+     "Check what the brand has paid",
+     "/docs/partners/referral-rewards#check-what-the-brand-has-paid"
+    ],
+    [
+     "Work through an example",
+     "/docs/partners/referral-rewards#work-through-an-example"
+    ],
+    [
+     "Find your referral earnings",
+     "/docs/partners/referral-rewards#referral-earnings"
+    ]
+   ],
+   false
+  ],
+  [
+   "Tracking overview",
+   "/docs/tracking",
+   "Choose a tracking setup for your site and checkout. Follow the referral from the first click to a recorded sale.",
+   [],
+   [
+    [
+     "Follow one customer",
+     "/docs/tracking#follow-one-customer"
+    ],
+    [
+     "Use the same values throughout",
+     "/docs/tracking#use-the-same-values-throughout"
+    ],
+    [
+     "When a payment has no commission",
+     "/docs/tracking#when-a-payment-has-no-commission"
+    ]
+   ],
+   false
+  ],
+  [
+   "Connect clicks, signups, and sales",
+   "/docs/tracking/setup",
+   "Connect the landing page, signup and checkout using the right identifiers. Verify that the same customer reaches each step.",
+   [],
+   [
+    [
+     "1. Capture the click",
+     "/docs/tracking/setup#1-capture-the-click"
+    ],
+    [
+     "2. Link the signup on your server",
+     "/docs/tracking/setup#2-link-the-signup-on-your-server"
+    ],
+    [
+     "3. Report a paid order",
+     "/docs/tracking/setup#3-report-a-paid-order"
+    ],
+    [
+     "Check the result",
+     "/docs/tracking/setup#check-the-result"
+    ]
+   ],
+   true
+  ],
+  [
+   "Install the click tracker",
+   "/docs/tracking/clicks",
+   "Install the Affitor tracker on landing pages and check why a click might be missing after a consent or site change.",
+   [],
+   [
+    [
+     "Get the script for your program",
+     "/docs/tracking/clicks#get-the-script-for-your-program"
+    ],
+    [
+     "Connect your consent banner",
+     "/docs/tracking/clicks#consent"
+    ],
+    [
+     "Use npm with an app",
+     "/docs/tracking/clicks#use-npm-with-an-app"
+    ],
+    [
+     "Check for a click",
+     "/docs/tracking/clicks#check-for-a-click"
+    ]
+   ],
+   true
+  ],
+  [
+   "Track a signup on your site",
+   "/docs/tracking/signups",
+   "Read the click ID during signup and send it with a stable customer key after your app creates the account.",
+   [],
+   [
+    [
+     "Choose where to send the signup",
+     "/docs/tracking/signups#choose-where-to-send-the-signup"
+    ],
+    [
+     "Confirm the signup from your server",
+     "/docs/tracking/signups#confirm-the-signup-from-your-server"
+    ],
+    [
+     "If signup happens in the browser",
+     "/docs/tracking/signups#if-signup-happens-in-the-browser"
+    ],
+    [
+     "Resolve a missing signup",
+     "/docs/tracking/signups#resolve-a-missing-signup"
+    ]
+   ],
+   true
+  ],
+  [
+   "Verify your tracking setup",
+   "/docs/tracking/test",
+   "Test a referral click before you have a partner, run a complete test chain and verify which events reached Affitor.",
+   [],
+   [
+    [
+     "Test a click without a partner",
+     "/docs/tracking/test#test-click"
+    ],
+    [
+     "Test one call from your server",
+     "/docs/tracking/test#test-one-call-from-your-server"
+    ],
+    [
+     "Test the whole referral chain",
+     "/docs/tracking/test#test-the-whole-referral-chain"
+    ],
+    [
+     "Decide whether to retry",
+     "/docs/tracking/test#decide-whether-to-retry"
+    ]
+   ],
+   true
+  ],
+  [
+   "Diagnose missing tracking events",
+   "/docs/tracking/diagnostics",
+   "Find the first missing click, signup or sale and check the corresponding tracker, customer ID or payment event.",
+   [],
+   [
+    [
+     "Find the first missing step",
+     "/docs/tracking/diagnostics#find-the-first-missing-step"
+    ],
+    [
+     "Read the setup checks",
+     "/docs/tracking/diagnostics#read-the-setup-checks"
+    ],
+    [
+     "Find recent live events",
+     "/docs/tracking/diagnostics#events"
+    ]
+   ],
+   false
+  ],
+  [
+   "Track sales from your server",
+   "/docs/tracking/server",
+   "Report a confirmed sale from your server with the correct amount, tax and transaction ID. Reuse that ID on retries.",
+   [],
+   [
+    [
+     "1. Link the customer before payment",
+     "/docs/tracking/server#1-link-the-customer-before-payment"
+    ],
+    [
+     "2. Verify the endpoint",
+     "/docs/tracking/server#2-verify-the-endpoint"
+    ],
+    [
+     "3. Report confirmed payments",
+     "/docs/tracking/server#3-report-confirmed-payments"
+    ],
+    [
+     "4. Reconcile the outcome",
+     "/docs/tracking/server#4-reconcile-the-outcome"
+    ],
+    [
+     "5. Handle refunds",
+     "/docs/tracking/server#5-handle-refunds"
+    ]
+   ],
+   true
+  ],
+  [
+   "Track subscription renewals",
+   "/docs/tracking/subscriptions",
+   "Report each paid renewal once, distinguish retries from new payments and check the commission term after a plan change.",
+   [],
+   [
+    [
+     "Keep the referral on the subscription",
+     "/docs/tracking/subscriptions#keep-the-referral-on-the-subscription"
+    ],
+    [
+     "Check whether the renewal earns commission",
+     "/docs/tracking/subscriptions#check-whether-the-renewal-earns-commission"
+    ],
+    [
+     "Check plan changes and exceptions",
+     "/docs/tracking/subscriptions#check-plan-changes-and-exceptions"
+    ],
+    [
+     "Refund the right payment",
+     "/docs/tracking/subscriptions#refund-the-right-payment"
+    ]
+   ],
+   true
+  ],
+  [
+   "Choose how to track Stripe payments",
+   "/docs/tracking/stripe-payments",
+   "Choose Stripe Connect or your own server to report a payment. Trace referral details and avoid sending the same sale twice.",
+   [],
+   [
+    [
+     "Choose a path",
+     "/docs/tracking/stripe-payments#choose-a-path"
+    ],
+    [
+     "Report from your server",
+     "/docs/tracking/stripe-payments#option-a-server-side-tracking"
+    ],
+    [
+     "Use Stripe Connect",
+     "/docs/tracking/stripe-payments#option-b-stripe-integration"
+    ],
+    [
+     "Stripe events Affitor reads",
+     "/docs/tracking/stripe-payments#stripe-events-affitor-reads"
+    ],
+    [
+     "How Affitor resolves attribution from Stripe",
+     "/docs/tracking/stripe-payments#how-affitor-resolves-attribution-from-stripe"
+    ],
+    [
+     "Subscription example",
+     "/docs/tracking/stripe-payments#subscription-example"
+    ]
+   ],
+   true
+  ],
+  [
+   "Connect a Stripe account",
+   "/docs/tracking/connect-stripe",
+   "Connect your Stripe account to the right program, check payment status and confirm checkout carries the referral.",
+   [],
+   [
+    [
+     "Choose the account",
+     "/docs/tracking/connect-stripe#choose-the-account"
+    ],
+    [
+     "Connect it to your program",
+     "/docs/tracking/connect-stripe#step-3-connect-it-to-your-program"
+    ],
+    [
+     "Read the status",
+     "/docs/tracking/connect-stripe#read-the-status"
+    ],
+    [
+     "Test a payment in Stripe test mode",
+     "/docs/tracking/connect-stripe#step-4-test-with-stripe-test-mode"
+    ],
+    [
+     "Switch accounts carefully",
+     "/docs/tracking/connect-stripe#switch-accounts-carefully"
+    ]
+   ],
+   false
+  ],
+  [
+   "Pass referral data to Stripe Checkout",
+   "/docs/integrations/stripe-checkout",
+   "Attach Affitor referral fields to a Stripe Checkout Session and carry them forward to paid subscription invoices.",
+   [],
+   [
+    [
+     "Get the right values",
+     "/docs/integrations/stripe-checkout#get-the-right-values"
+    ],
+    [
+     "Create a Checkout Session",
+     "/docs/integrations/stripe-checkout#create-a-checkout-session"
+    ],
+    [
+     "Subscription renewals",
+     "/docs/integrations/stripe-checkout#subscription-renewals"
+    ],
+    [
+     "If you use a Payment Link",
+     "/docs/integrations/stripe-checkout#if-you-use-a-payment-link"
+    ]
+   ],
+   true
+  ],
+  [
+   "Track paid orders from Polar",
+   "/docs/integrations/polar",
+   "Handle a paid Polar order, match it to a referred customer and report the sale once using the order ID.",
+   [],
+   [
+    [
+     "1. Carry the referral into checkout",
+     "/docs/integrations/polar#1-carry-the-referral-into-checkout"
+    ],
+    [
+     "2. Test a sandbox delivery",
+     "/docs/integrations/polar#2-test-a-sandbox-delivery"
+    ],
+    [
+     "3. Report live orders",
+     "/docs/integrations/polar#3-report-live-orders"
+    ],
+    [
+     "4. Keep refund tests separate",
+     "/docs/integrations/polar#4-keep-refund-tests-separate"
+    ]
+   ],
+   true
+  ],
+  [
+   "Add tracking to Next.js",
+   "/docs/integrations/nextjs",
+   "Load the tracker in Next.js, read referral data in the browser and send signup or purchase events from your server.",
+   [],
+   [
+    [
+     "1. Capture the click",
+     "/docs/integrations/nextjs#1-capture-the-click"
+    ],
+    [
+     "2. Track the signup",
+     "/docs/integrations/nextjs#2-track-the-signup"
+    ],
+    [
+     "Use the right signup callback",
+     "/docs/integrations/nextjs#use-the-right-signup-callback"
+    ],
+    [
+     "3. Check the result before billing",
+     "/docs/integrations/nextjs#3-check-the-result-before-billing"
+    ]
+   ],
+   true
+  ],
+  [
+   "Track signups and sales with Node.js",
+   "/docs/integrations/node",
+   "Use Express or Fastify to report a signup and handle a confirmed Stripe Checkout payment from a Node.js server.",
+   [],
+   [
+    [
+     "1. Record a signup",
+     "/docs/integrations/node#1-record-a-signup"
+    ],
+    [
+     "2. Verify the payment",
+     "/docs/integrations/node#2-verify-the-payment"
+    ],
+    [
+     "3. Choose one server",
+     "/docs/integrations/node#3-choose-one-server"
+    ],
+    [
+     "Express",
+     "/docs/integrations/node#express"
+    ],
+    [
+     "Fastify",
+     "/docs/integrations/node#fastify"
+    ],
+    [
+     "4. Check delivery before switching to live payments",
+     "/docs/integrations/node#4-check-delivery-before-switching-to-live-payments"
+    ]
+   ],
+   true
+  ],
+  [
+   "API overview",
+   "/docs/api",
+   "Choose the Affitor endpoint for a click, signup, sale or refund. Check authentication and test options before sending data.",
+   [],
+   [
+    [
+     "Choose where to work",
+     "/docs/api#choose-where-to-work"
+    ],
+    [
+     "Choose an endpoint",
+     "/docs/api#choose-an-endpoint"
+    ],
+    [
+     "Make a first request",
+     "/docs/api#make-a-first-request"
+    ],
+    [
+     "Connect a real order to a referral",
+     "/docs/api#connect-a-real-order-to-a-referral"
+    ]
+   ],
+   true
+  ],
+  [
+   "How attribution works",
+   "/docs/api/attribution",
+   "See which partner earns credit after a second click, a confirmed signup or an existing customer’s next payment.",
+   [],
+   [
+    [
+     "Compare two partner links",
+     "/docs/api/attribution#compare-two-partner-links"
+    ],
+    [
+     "Follow the click ID through signup",
+     "/docs/api/attribution#follow-the-click-id-through-signup"
+    ],
+    [
+     "Check the attribution window",
+     "/docs/api/attribution#check-the-attribution-window"
+    ],
+    [
+     "Check commission duration separately",
+     "/docs/api/attribution#check-commission-duration-separately"
+    ]
+   ],
+   true
+  ],
+  [
+   "Test mode",
+   "/docs/api/test-mode",
+   "Distinguish a test event from a live request. Check how the endpoint handles your key before sending a sale or refund.",
+   [],
+   [
+    [
+     "Choose a key for the request",
+     "/docs/api/test-mode#choose-a-key-for-the-request"
+    ],
+    [
+     "Test one sale",
+     "/docs/api/test-mode#test-one-sale"
+    ],
+    [
+     "Move from tests to real orders",
+     "/docs/api/test-mode#move-from-tests-to-real-orders"
+    ]
+   ],
+   true
+  ],
+  [
+   "Track a click",
+   "/docs/api/track-click",
+   "Send a landing URL to the click endpoint, try the reserved test link and save the click ID for a later signup.",
+   [],
+   [
+    [
+     "Test before you have a partner",
+     "/docs/api/track-click#test-before-you-have-a-partner"
+    ],
+    [
+     "Record a partner visit",
+     "/docs/api/track-click#record-a-partner-visit"
+    ],
+    [
+     "Request fields",
+     "/docs/api/track-click#fields"
+    ],
+    [
+     "Resolve an error",
+     "/docs/api/track-click#resolve-an-error"
+    ]
+   ],
+   true
+  ],
+  [
+   "Track a signup",
+   "/docs/api/track-lead",
+   "Match a referral click to a new customer with the lead endpoint. Check the response before sending the first sale.",
+   [],
+   [
+    [
+     "Test event delivery",
+     "/docs/api/track-lead#test-event-delivery"
+    ],
+    [
+     "Confirm a real signup",
+     "/docs/api/track-lead#confirm-a-real-signup"
+    ],
+    [
+     "Check whether a browser signup is provisional",
+     "/docs/api/track-lead#lead-auth-policy"
+    ],
+    [
+     "Decide whether to retry",
+     "/docs/api/track-lead#decide-whether-to-retry"
+    ]
+   ],
+   true
+  ],
+  [
+   "Track a sale",
+   "/docs/api/track-sale",
+   "Send a test sale, report a paid order and distinguish a credited sale from expired, removed, duplicate or retry outcomes.",
+   [],
+   [
+    [
+     "Send a test",
+     "/docs/api/track-sale#send-a-test"
+    ],
+    [
+     "Test response",
+     "/docs/api/track-sale#test-response"
+    ],
+    [
+     "Report a paid order",
+     "/docs/api/track-sale#paid-order"
+    ],
+    [
+     "Minor units and conversion",
+     "/docs/api/track-sale#minor-units-and-conversion"
+    ],
+    [
+     "Request fields",
+     "/docs/api/track-sale#fields"
+    ],
+    [
+     "Read the response",
+     "/docs/api/track-sale#response"
+    ],
+    [
+     "Recorded",
+     "/docs/api/track-sale#recorded"
+    ],
+    [
+     "Unpriced",
+     "/docs/api/track-sale#unpriced"
+    ],
+    [
+     "Removed",
+     "/docs/api/track-sale#removed"
+    ],
+    [
+     "Expired",
+     "/docs/api/track-sale#expired"
+    ],
+    [
+     "Duplicate",
+     "/docs/api/track-sale#duplicate"
+    ],
+    [
+     "Retry",
+     "/docs/api/track-sale#retry"
+    ],
+    [
+     "Errors and retries",
+     "/docs/api/track-sale#retry-a-sale"
+    ]
+   ],
+   true
+  ],
+  [
+   "Track a refund",
+   "/docs/api/track-refund",
+   "Report a full or partial refund against the original transaction, choose the correct currency unit and retry a refund safely.",
+   [],
+   [
+    [
+     "Check a legacy test key",
+     "/docs/api/track-refund#check-a-legacy-test-key"
+    ],
+    [
+     "Report one partial refund",
+     "/docs/api/track-refund#report-one-partial-refund"
+    ],
+    [
+     "Choose the right units",
+     "/docs/api/track-refund#choose-the-right-units"
+    ],
+    [
+     "Read the result",
+     "/docs/api/track-refund#read-the-result"
+    ],
+    [
+     "Handle errors and retries",
+     "/docs/api/track-refund#handle-errors-and-retries"
+    ]
+   ],
+   true
+  ],
+  [
+   "Run a test event chain",
+   "/docs/api/test-event",
+   "Run the Affitor test event chain to check a simulated referral from click to sale. Interpret what the result proves.",
+   [],
+   [
+    [
+     "Start the chain",
+     "/docs/api/test-event#start-the-chain"
+    ],
+    [
+     "Check all three results",
+     "/docs/api/test-event#check-all-three-results"
+    ],
+    [
+     "Confirm the program is ready",
+     "/docs/api/test-event#confirm-the-program-is-ready"
+    ],
+    [
+     "Handle a rejected request",
+     "/docs/api/test-event#handle-a-rejected-request"
+    ]
+   ],
+   true
+  ],
+  [
+   "Check program readiness",
+   "/docs/api/readiness",
+   "Read the first readiness blocker, correct your program settings and distinguish a passing test from a real sale.",
+   [],
+   [
+    [
+     "Request a status check",
+     "/docs/api/readiness#request-a-status-check"
+    ],
+    [
+     "Interpret a successful check",
+     "/docs/api/readiness#interpret-a-successful-check"
+    ],
+    [
+     "Resolve the first blocker",
+     "/docs/api/readiness#resolve-the-first-blocker"
+    ],
+    [
+     "Decide when to refresh",
+     "/docs/api/readiness#decide-when-to-refresh"
+    ]
+   ],
+   true
+  ],
+  [
+   "Find and fix an API error",
+   "/docs/api/errors",
+   "Use the HTTP status and response body to decide whether to correct a field, check an earlier order or retry later.",
+   [],
+   [
+    [
+     "Choose the next action",
+     "/docs/api/errors#choose-the-next-action"
+    ],
+    [
+     "Error code reference",
+     "/docs/api/errors#error-code-reference"
+    ],
+    [
+     "Error response shape",
+     "/docs/api/errors#error-response-shape"
+    ],
+    [
+     "The platform envelope",
+     "/docs/api/errors#the-platform-envelope"
+    ],
+    [
+     "The typed envelope",
+     "/docs/api/errors#the-typed-envelope"
+    ],
+    [
+     "When the code is missing",
+     "/docs/api/errors#when-the-code-is-missing"
+    ],
+    [
+     "Request IDs",
+     "/docs/api/errors#request-ids"
+    ],
+    [
+     "CLI endpoint errors",
+     "/docs/api/errors#cli-endpoint-errors"
+    ],
+    [
+     "Rate limits (429)",
+     "/docs/api/errors#rate-limits-429"
+    ],
+    [
+     "Check a 200 response that looks wrong",
+     "/docs/api/errors#check-a-200-response-that-looks-wrong"
+    ],
+    [
+     "Check your key or client",
+     "/docs/api/errors#check-your-key-or-client"
+    ],
+    [
+     "Browser requests and CORS",
+     "/docs/api/errors#cors"
+    ],
+    [
+     "Cookies blocked by the browser",
+     "/docs/api/errors#cookies-blocked-by-the-browser"
+    ]
+   ],
+   true
+  ],
+  [
+   "Choose an SDK",
+   "/docs/api/sdks",
+   "Choose an Affitor SDK for your app, map its fields to the HTTP API and handle rate limits and retries.",
+   [],
+   [
+    [
+     "Pick the right import",
+     "/docs/api/sdks#pick-the-right-import"
+    ],
+    [
+     "Capture the referral in the browser",
+     "/docs/api/sdks#capture-the-referral-in-the-browser"
+    ],
+    [
+     "Browser methods",
+     "/docs/api/sdks#browser-methods"
+    ],
+    [
+     "Test a server request",
+     "/docs/api/sdks#test-a-server-request"
+    ],
+    [
+     "Choose a server method",
+     "/docs/api/sdks#choose-a-server-method"
+    ],
+    [
+     "Match SDK inputs to HTTP fields",
+     "/docs/api/sdks#server-inputs"
+    ],
+    [
+     "Handle rate limits",
+     "/docs/api/sdks#rate-limits"
+    ]
+   ],
+   true
+  ],
+  [
+   "Verify your first CLI integration",
+   "/docs/cli",
+   "Use the Affitor CLI to check a project, verify test events and find any setup step still blocking your program.",
+   [],
+   [
+    [
+     "1. Choose your program",
+     "/docs/cli#1-choose-your-program"
+    ],
+    [
+     "2. Check the program and add tracking",
+     "/docs/cli#2-check-the-program-and-add-tracking"
+    ],
+    [
+     "3. Send one test event",
+     "/docs/cli#3-send-one-test-event"
+    ],
+    [
+     "4. Verify the referral chain",
+     "/docs/cli#4-verify-the-referral-chain"
+    ]
+   ],
+   true
+  ],
+  [
+   "Find a CLI command",
+   "/docs/cli/commands",
+   "Find the Affitor CLI command for the step you need and see which operations can change a project or a program.",
+   [],
+   [
+    [
+     "Match the command to your task",
+     "/docs/cli/commands#match-the-command-to-your-task"
+    ],
+    [
+     "Global options",
+     "/docs/cli/commands#global-options"
+    ],
+    [
+     "Create a program with init",
+     "/docs/cli/commands#create-a-program-with-init"
+    ],
+    [
+     "Verify the integration with onboard",
+     "/docs/cli/commands#affitor-onboard"
+    ],
+    [
+     "Interpret agent setup and doctor",
+     "/docs/cli/commands#interpret-agent-setup-and-doctor"
+    ],
+    [
+     "Handle other outcomes",
+     "/docs/cli/commands#handle-other-outcomes"
+    ]
+   ],
+   true
+  ],
+  [
+   "Choose and connect an AI tool",
+   "/docs/ai/connect",
+   "Choose an AI connection for reporting or integration work. Check the account, program and permissions before using a tool.",
+   [],
+   [
+    [
+     "Choose a tool",
+     "/docs/ai/connect#choose-a-tool"
+    ],
+    [
+     "Connect ChatGPT",
+     "/docs/ai/connect#connect-chatgpt"
+    ],
+    [
+     "Connect another app",
+     "/docs/ai/connect#connect-another-app"
+    ],
+    [
+     "Review access and verify the connection",
+     "/docs/ai/connect#review-access-and-verify-the-connection"
+    ]
+   ],
+   false
+  ],
+  [
+   "Set up with a coding agent",
+   "/docs/cli/agent-setup",
+   "Preview the changes a coding agent will make, connect a program or configure local files only, then check the result.",
+   [],
+   [
+    [
+     "1. Preview the project changes",
+     "/docs/cli/agent-setup#1-preview-the-project-changes"
+    ],
+    [
+     "2. Choose how to connect",
+     "/docs/cli/agent-setup#2-choose-how-to-connect"
+    ],
+    [
+     "3. Review the files",
+     "/docs/cli/agent-setup#3-review-the-files"
+    ],
+    [
+     "4. Check the local files",
+     "/docs/cli/agent-setup#4-check-the-local-files"
+    ],
+    [
+     "5. Verify from the agent",
+     "/docs/cli/agent-setup#5-verify-from-the-agent"
+    ]
+   ],
+   true
+  ],
+  [
+   "Affitor MCP server",
+   "/docs/ai/mcp",
+   "Connect to the hosted Affitor MCP server, review app permissions and check which actions are available in your client.",
+   [],
+   [
+    [
+     "Connect an app",
+     "/docs/ai/mcp#connect-an-app"
+    ],
+    [
+     "Find a tool for your task",
+     "/docs/ai/mcp#find-a-tool-for-your-task"
+    ],
+    [
+     "Limit a request to one program",
+     "/docs/ai/mcp#program-connection"
+    ],
+    [
+     "Filter a hosted report",
+     "/docs/ai/mcp#filter-a-report"
+    ],
+    [
+     "Read a report correctly",
+     "/docs/ai/mcp#read-a-report-correctly"
+    ],
+    [
+     "Change or revoke access",
+     "/docs/ai/mcp#change-or-revoke-access"
+    ]
+   ],
+   true
+  ],
+  [
+   "Glossary",
+   "/docs/glossary",
+   "Look up Affitor terms for partner links, attribution, tracking events, commission review, invoices and withdrawals.",
+   [],
+   [
+    [
+     "People and programs",
+     "/docs/glossary#people-and-programs"
+    ],
+    [
+     "Links and attribution",
+     "/docs/glossary#links-and-attribution"
+    ],
+    [
+     "Tracking identifiers",
+     "/docs/glossary#tracking-identifiers"
+    ],
+    [
+     "Earnings and payments",
+     "/docs/glossary#earnings-and-payments"
+    ],
+    [
+     "Browser and server tracking",
+     "/docs/glossary#browser-and-server-tracking"
+    ],
+    [
+     "Integration tools",
+     "/docs/glossary#integration-tools"
+    ]
+   ],
+   false
+  ],
+  [
+   "Contact support or report an issue",
+   "/docs/help/contact",
+   "Reach Affitor Support, message a brand about one program or report a problem with the details needed to investigate it.",
+   [],
+   [
+    [
+     "Choose a contact",
+     "/docs/help/contact#choose-a-contact"
+    ],
+    [
+     "Report an issue",
+     "/docs/help/contact#report-an-issue"
+    ],
+    [
+     "Share feedback while signed in",
+     "/docs/help/contact#share-feedback"
+    ]
+   ],
+   false
+  ]
+ ],
+ "errorIds": [
+  "invalid_request",
+  "no_attribution",
+  "validation_failed",
+  "api_key_rotation_required",
+  "invalid_key",
+  "unauthorized",
+  "ACCOUNT_BLOCKED",
+  "PROVIDER_EMAIL_NOT_VERIFIED",
+  "forbidden",
+  "insufficient_key_permission",
+  "not_found",
+  "duplicate_transaction",
+  "link_disabled",
+  "partner_removed",
+  "unsupported_currency",
+  "rate_limited",
+  "internal_error",
+  "analytics_busy",
+  "participation_unavailable",
+  "already_configured",
+  "invalid_event_type",
+  "missing_options",
+  "network_error",
+  "no_api_key",
+  "no_config",
+  "not_logged_in",
+  "stripe_setup_moved",
+  "unexpected_error"
+ ]
+}

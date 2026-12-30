@@ -335,3 +335,10 @@ html[data-docs-theme=dark] body:has(.ad) dialog[aria-labelledby=feedback-title] 
 html[data-docs-theme=dark] body:has(.ad) dialog[aria-labelledby=feedback-title] button[role=radio][aria-checked=true]{
   background:#182e54;border-color:#91b7ff;color:#b3ceff
 }
+
+/* Keep the return path readable on narrow Help articles. The title follows as H1. */
+.ad-crumb[data-help-article] a:last-of-type{min-width:0;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;max-width:45vw}
+@media(max-width:790px){
+  .ad-crumb[data-help-article] :is(span:nth-last-child(2),span:last-child){display:none}
+  .ad-crumb[data-help-article] a:last-of-type{max-width:none;flex-shrink:1}
+}
