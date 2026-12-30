@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { render } from '@/lib/agent-md';
+import { render, helpIds } from '@/lib/agent-md';
 import { source } from '@/lib/source';
 import { blog } from '@/../.source/server';
 import { postSlug } from '@/components/blog/post-meta';
@@ -26,6 +26,7 @@ export async function GET(
 export function generateStaticParams(): { slug: string[] }[] {
   return [
     { slug: ['index'] },
+    ...helpIds.map(id => ({slug:id.split('/')})),
     { slug: ['blog'] },
     { slug: ['changelog'] },
     ...source

@@ -144,7 +144,7 @@ export function checkTrackingContract(ROOT) {
   for (const section of ['files', 'elsewhere', 'pins', 'required', 'while_mcp_write_off', 'outside_docs']) {
     assert.ok(Array.isArray(inventory[section]), `scripts/tracking-contract-docs.json: section "${section}" is missing`);
   }
-  const files = [...walk(join(ROOT, 'content/docs')), ...walk(join(ROOT, 'content/blog')), join(ROOT, 'public/docs/skill.md'), join(ROOT, 'public/docs/openapi.yaml')];
+  const files = [...walk(join(ROOT, 'content/docs')), ...walk(join(ROOT, 'content/blog')), join(ROOT, 'src/components/docs/help-book.json'), join(ROOT, 'public/docs/skill.md'), join(ROOT, 'public/docs/openapi.yaml')];
   const known = new Set(files.map((path) => relative(ROOT, path)));
   const problems = [];
   const checked = new Set();

@@ -90,6 +90,12 @@
       "file": "content/blog/tolt-vs-rewardful.mdx",
       "rule": "attribution_window_default_days",
       "count": 1
+    },
+    {
+      "file": "src/components/docs/help-book.json",
+      "rule": "attribution_window_default_days",
+      "count": 3,
+      "why": "Help articles: the trial example, the expired-referral example and its window_days response field."
     }
   ],
   "elsewhere": [
@@ -459,6 +465,26 @@
       "file": "content/blog/tolt-vs-rewardful.mdx",
       "match": "- \\*\\*Attribution:\\*\\* Tolt lets you set the cookie up to 365 days and defaults to first-click\\.",
       "why": "Tolt's cookie window."
+    },
+    {
+      "file": "src/components/docs/help-book.json",
+      "match": "10 days after clicking and buys on day 45\\. With a 30-day window",
+      "why": "A sample program with a 30-day window in a Help article."
+    },
+    {
+      "file": "src/components/docs/help-book.json",
+      "match": "The 90-day reversal window",
+      "why": "How long a refund can reverse a commission. Not the attribution window."
+    },
+    {
+      "file": "src/components/docs/help-book.json",
+      "match": "a first purchase 75 days later",
+      "why": "How late the purchase was in the expired-referral example."
+    },
+    {
+      "file": "src/components/docs/help-book.json",
+      "match": "The purchase fell 15 days outside the window",
+      "why": "The elapsed time beyond the attribution limit in the same example."
     }
   ],
   "pins": [

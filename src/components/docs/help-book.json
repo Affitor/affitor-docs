@@ -1,0 +1,3149 @@
+{
+  "topics": {
+    "applications": {
+      "name": "Finding & joining programs",
+      "description": "Choose a program, apply and check what happens after you submit.",
+      "ids": [
+        "choose",
+        "apply",
+        "submit",
+        "missing-program",
+        "chat"
+      ],
+      "updated": "2026-12-17"
+    },
+    "links": {
+      "name": "Referral links",
+      "description": "Find the right link for a product, a campaign or a brand invitation.",
+      "ids": [
+        "no-link",
+        "destination",
+        "compare",
+        "refer"
+      ],
+      "updated": "2026-12-17"
+    },
+    "earnings": {
+      "name": "Commissions & rewards",
+      "description": "Trace a missing commission, check who gets credit and follow a reward.",
+      "ids": [
+        "commission",
+        "credit",
+        "commission-status",
+        "approval",
+        "refund",
+        "reward"
+      ],
+      "updated": "2026-12-17"
+    },
+    "payouts": {
+      "name": "Payouts & withdrawals",
+      "description": "Check your available balance, request a withdrawal and track a transfer.",
+      "ids": [
+        "withdraw",
+        "transfer",
+        "changed"
+      ],
+      "updated": "2026-12-17"
+    },
+    "programs": {
+      "name": "Running a program",
+      "description": "List your program, recruit partners and manage who can take action.",
+      "ids": [
+        "listing",
+        "recruit",
+        "action",
+        "remove"
+      ],
+      "updated": "2026-12-17"
+    },
+    "billing": {
+      "name": "Invoices & fees",
+      "description": "Check which commissions appear on an invoice and how fees are calculated.",
+      "ids": [
+        "invoice",
+        "partner-waiting",
+        "pricing"
+      ],
+      "updated": "2026-12-17"
+    },
+    "tracking": {
+      "name": "Tracking & integrations",
+      "description": "Connect your checkout and find missing clicks, signups or sales.",
+      "ids": [
+        "click",
+        "signup",
+        "sale",
+        "gateway",
+        "connect",
+        "test",
+        "http",
+        "duplicate"
+      ],
+      "updated": "2026-12-17"
+    },
+    "access": {
+      "name": "Account & sign-in",
+      "description": "Get a sign-in code, verify your email or reset your password.",
+      "ids": [
+        "code",
+        "verify",
+        "password",
+        "security"
+      ],
+      "updated": "2026-12-17"
+    }
+  },
+  "articles": {
+    "choose": {
+      "key": "choose",
+      "slug": "choose-an-affiliate-program",
+      "topic": "applications",
+      "title": "Which program fits my audience?",
+      "deck": "Compare what your readers can do, which action earns a commission and how long they have to act.",
+      "intro": "Choose a product you can demonstrate. Then check whether the action your readers are likely to take qualifies for a commission.",
+      "sections": [
+        {
+          "key": "fit",
+          "heading": "Start with a task your readers need to finish",
+          "body": "If you teach freelancers how to invoice clients, look for a tool you can use to create and send a sample invoice.",
+          "steps": [
+            "Search **Marketplace** for the product or brand. If it’s missing, clear your filters or choose **Filter → All programs** when available.",
+            "Compare two program pages. Check **Website** for the product, **Terms** for promotion rules and **Partner kit** for materials, where available."
+          ],
+          "after": "",
+          "actions": [
+            {
+              "title": "Explore Marketplace",
+              "href": "https://affitor.com/marketplace"
+            }
+          ],
+          "image": "",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "terms",
+          "heading": "Compare the same three details",
+          "body": "",
+          "steps": [],
+          "after": "For example, a reader starts a trial 10 days after clicking and buys on day 45. With a 30-day window, a recorded signup on day 10 passes the timing check. Without that signup, the purchase on day 45 falls outside the window.",
+          "actions": [],
+          "image": "",
+          "table": [
+            [
+              "Check",
+              "What to find out"
+            ],
+            [
+              "Qualifying action",
+              "Does a free signup count, or does the customer need to pay?"
+            ],
+            [
+              "Attribution window",
+              "How soon must someone sign up after clicking? Without a recorded signup, check when the first purchase must happen. Look for “Credit for” on the program page."
+            ],
+            [
+              "Commission duration",
+              "Can renewals earn a commission? If the duration is unclear, ask the brand before counting on repeat payments."
+            ]
+          ],
+          "example": null
+        },
+        {
+          "key": "apply",
+          "heading": "Apply to the program you chose",
+          "body": "",
+          "steps": [
+            "Choose **Apply to promote**. In the optional note, describe the tutorial and where you’ll share it.",
+            "Review the rates and accept the terms if you agree. Send the application and finish any account steps.",
+            "Check **Programs**. **Pending** means the brand still needs to decide. Once **Active**, open the program’s **Links** to copy your URL."
+          ],
+          "after": "",
+          "actions": [
+            {
+              "title": "Open Programs",
+              "href": "https://affitor.com/partner"
+            }
+          ],
+          "image": "application",
+          "table": null,
+          "example": null
+        }
+      ],
+      "related": [
+        "apply",
+        "no-link",
+        "compare"
+      ],
+      "guides": [
+        {
+          "title": "Compare programs in the Marketplace",
+          "href": "/docs/partners/join#find-a-program-that-fits"
+        },
+        {
+          "title": "Share and measure a link",
+          "href": "/docs/partners/links#share"
+        }
+      ],
+      "updated": "2026-12-17"
+    },
+    "apply": {
+      "key": "apply",
+      "slug": "application-pending",
+      "topic": "applications",
+      "title": "Why is my application still pending?",
+      "deck": "Match the status in Programs to the action on the Marketplace page.",
+      "intro": "**Pending** means the brand still needs to decide. Check your application in **Programs** without applying again.",
+      "sections": [
+        {
+          "key": "status",
+          "heading": "Check the account and program",
+          "body": "",
+          "steps": [
+            "Sign in with the same email you used to apply. Open **Programs** and select **Pending**.",
+            "Search for the program by name. On a phone, look just below the name for its status.",
+            "If the program is missing, select **All** and clear the search. It may have moved to **Active**."
+          ],
+          "after": "In the example, Northline is pending and Daybridge is active.",
+          "actions": [
+            {
+              "title": "Open Programs",
+              "href": "https://affitor.com/partner"
+            }
+          ],
+          "image": "dashboard",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "next",
+          "heading": "Read the result",
+          "body": "The Marketplace card and the program page use different labels for the same application.",
+          "steps": [],
+          "after": "For a question about a promotion rule, open **Chat → New message** and look for the program. A pending application may have no **Message** shortcut. The brand decides when to review it.",
+          "actions": [
+            {
+              "title": "Open Chat",
+              "href": "https://affitor.com/partner/chat"
+            }
+          ],
+          "image": "",
+          "table": [
+            [
+              "What you see",
+              "Next step"
+            ],
+            [
+              "Pending or View application",
+              "Wait for the brand. “After approval” in the Link column means your link isn’t available yet."
+            ],
+            [
+              "Joined or View dashboard",
+              "Open the program in Programs. If its status is Active, choose Links to copy a saved URL."
+            ],
+            [
+              "Your program or Edit program",
+              "You’re viewing the program as its manager. Check which account you used to apply."
+            ],
+            [
+              "No application under All",
+              "Return to the application page and complete any unfinished email or account step before trying again."
+            ]
+          ],
+          "example": null
+        }
+      ],
+      "related": [
+        "missing-program",
+        "chat",
+        "no-link"
+      ],
+      "guides": [
+        {
+          "title": "Marketplace status labels",
+          "href": "/docs/partners/join#application-status"
+        }
+      ],
+      "updated": "2026-12-17"
+    },
+    "submit": {
+      "key": "submit",
+      "slug": "submit-an-application",
+      "topic": "applications",
+      "title": "Why can’t I submit my application?",
+      "deck": "Find out why the button is disabled or why the application still needs verification.",
+      "intro": "The **How will you promote it?** field is optional. If you can’t continue, check whether the rates have loaded, the terms are accepted and the form needs an email address.",
+      "sections": [
+        {
+          "key": "check",
+          "heading": "Check the application form",
+          "body": "",
+          "steps": [
+            "Open the program in **Marketplace** and choose **Apply to promote**. Wait for the commission details. The terms checkbox stays disabled while the rates are missing.",
+            "Read the program terms. If you agree, select **I agree to the program terms**. The example shows the box before you select it.",
+            "If you’re signed in, choose **Send application**. If you see **Email**, enter the address you want to use for this program and select **Continue**."
+          ],
+          "after": "",
+          "actions": [
+            {
+              "title": "Explore Marketplace",
+              "href": "https://affitor.com/marketplace"
+            }
+          ],
+          "image": "application",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "account",
+          "heading": "Finish the account step",
+          "body": "If you see **Create your account to send it**, the application still needs an account.",
+          "steps": [
+            "Check the address, then choose **Continue with Google** or **Email me a code** if offered.",
+            "For email, check the address shown under **Sent to**. Enter all six digits and choose **Verify and apply**. If the message is missing, use **Resend code** when the countdown ends."
+          ],
+          "after": "",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "after",
+          "heading": "Confirm the application went through",
+          "body": "Open **Programs → All** with that account. **Pending** means the brand received your application. **Active** means you can open the program and copy your link.",
+          "steps": [],
+          "after": "If you see neither status, clear the search and reopen the program page. If the rates still won’t load, note the program URL and exact message for Affitor Support. Leave out verification codes.",
+          "actions": [
+            {
+              "title": "Open Programs",
+              "href": "https://affitor.com/partner"
+            }
+          ],
+          "image": "",
+          "table": null,
+          "example": null
+        }
+      ],
+      "related": [
+        "apply",
+        "code"
+      ],
+      "guides": [
+        {
+          "title": "Send your application",
+          "href": "/docs/partners/join#send-your-application"
+        }
+      ],
+      "updated": "2026-12-17"
+    },
+    "missing-program": {
+      "key": "missing-program",
+      "slug": "find-a-missing-program",
+      "topic": "applications",
+      "title": "Why did a program disappear?",
+      "deck": "Check the full program list, sign-in address and Marketplace status before reapplying.",
+      "intro": "A program can disappear from **Pending** when it becomes active. Start in **Programs → All** to see applications and enrollments together.",
+      "sections": [
+        {
+          "key": "check",
+          "heading": "Remove filters and check the account",
+          "body": "",
+          "steps": [
+            "Clear **Search programs** and select **All**. Search again using the program name from the brand’s page.",
+            "On a phone, read the status under the program name. On a computer, look in the **Status** column.",
+            "If there’s no match, check the address in your account. If you applied with a different address, sign in with that one and check **All** again."
+          ],
+          "after": "In the example, **Active** would hide Northline because its application is pending.",
+          "actions": [
+            {
+              "title": "Open Programs",
+              "href": "https://affitor.com/partner"
+            }
+          ],
+          "image": "dashboard",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "listing",
+          "heading": "Compare the original program page",
+          "body": "Open the program URL the brand shared, if you have it. A Marketplace search and your list of enrolled programs can show different results.",
+          "steps": [],
+          "after": "A missing row alone doesn’t tell you whether the brand declined your application. If the page and **Programs** disagree, give Affitor Support the program name, URL, previous status and when you last saw it.",
+          "actions": [],
+          "image": "",
+          "table": [
+            [
+              "What the page shows",
+              "What to do"
+            ],
+            [
+              "View application",
+              "Check Pending with the account you used to apply."
+            ],
+            [
+              "View dashboard",
+              "Open the dashboard. Check the program status before sharing a saved link."
+            ],
+            [
+              "Edit program",
+              "You’re viewing a program you manage. Check the account again."
+            ],
+            [
+              "Apply to promote",
+              "Check for an unfinished account or email verification step before sending another application."
+            ]
+          ],
+          "example": null
+        }
+      ],
+      "related": [
+        "apply",
+        "chat"
+      ],
+      "guides": [
+        {
+          "title": "Find an application or active program",
+          "href": "/docs/partners/dashboard#find-an-application-or-active-program"
+        }
+      ],
+      "updated": "2026-12-17"
+    },
+    "chat": {
+      "key": "chat",
+      "slug": "message-a-brand",
+      "topic": "applications",
+      "title": "How do I message a brand about my application?",
+      "deck": "Find a conversation, confirm the recipient and ask the brand a specific question.",
+      "intro": "Open **Chat** and choose the conversation for the program. If the application has no **Message** shortcut, you can look for the brand under **New message**.",
+      "sections": [
+        {
+          "key": "find",
+          "heading": "Find the right program",
+          "body": "",
+          "steps": [
+            "In **Programs → All**, check the exact program name and whether your application is **Pending** or **Active**.",
+            "Open **Chat**. Look for an existing conversation about that program. If the program page has a **Message** button, you can use that shortcut.",
+            "For a new conversation, select **New message**. Choose the program from the list or type its name if you see a search field. Check the recipient before sending."
+          ],
+          "after": "",
+          "actions": [
+            {
+              "title": "Open Chat",
+              "href": "https://affitor.com/partner/chat"
+            }
+          ],
+          "image": "help-chat",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "include",
+          "heading": "Ask one question the brand can answer",
+          "body": "Include the program, when you applied and where you plan to promote the product. For example, “I applied to Northline on Tuesday. I’d like to show the product in my weekly newsletter. Does the program allow newsletter placements?”",
+          "steps": [],
+          "after": "For a missing referral, give the link label, approximate time and time zone. Keep customer details, sign-in codes and payment information out of the conversation.",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "unavailable",
+          "heading": "If you can’t find the brand",
+          "body": "Clear any search filters and check the account you used to apply. If the program is still unavailable to message, return to **Programs → Pending** to follow the decision. An empty Chat list doesn’t mean the application was declined.",
+          "steps": [],
+          "after": "",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": null
+        }
+      ],
+      "related": [
+        "apply",
+        "missing-program",
+        "commission"
+      ],
+      "guides": [
+        {
+          "title": "Find a program in Chat",
+          "href": "/docs/partners/dashboard#chat"
+        }
+      ],
+      "updated": "2026-12-17"
+    },
+    "no-link": {
+      "key": "no-link",
+      "slug": "copy-my-referral-link",
+      "topic": "links",
+      "title": "Where is my referral link?",
+      "deck": "Copy the complete address on a computer or phone, or find out why the copy button is missing.",
+      "intro": "Open **Programs → Active** and use the copy button for your program. The domain in the table leaves out your referral code.",
+      "sections": [
+        {
+          "key": "desktop",
+          "heading": "On a computer",
+          "body": "",
+          "steps": [
+            "Find the program by name. In the **Link** column, click the copy icon beside **Main link**. Look for **Link copied**.",
+            "For a particular campaign, select the program name, open **Links** and copy the URL from the matching row."
+          ],
+          "after": "",
+          "actions": [
+            {
+              "title": "Open Programs",
+              "href": "https://affitor.com/partner"
+            }
+          ],
+          "image": "",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "mobile",
+          "heading": "On a phone",
+          "body": "The program list hides the link column on small screens. Tap an active program’s name, then choose **Copy link** for its main URL or open **Links** for other saved URLs.",
+          "steps": [],
+          "after": "Paste the URL into a draft. You might see https://example.com/r/matt or https://example.com/?via=matt. Keep the full address, including **?aff=** if your program uses it.",
+          "actions": [],
+          "image": "dashboard",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "missing",
+          "heading": "If there’s no copy button",
+          "body": "",
+          "steps": [],
+          "after": "If your program was paused or you were removed, stop sharing. Check with the brand in **Chat** before resuming, even if an old URL is visible.",
+          "actions": [
+            {
+              "title": "Open Chat",
+              "href": "https://affitor.com/partner/chat"
+            }
+          ],
+          "image": "",
+          "table": [
+            [
+              "What you see",
+              "What to do"
+            ],
+            [
+              "After approval",
+              "Your application is pending. Check Programs → Pending for the decision."
+            ],
+            [
+              "Your link is in the program",
+              "Open the program and select Links."
+            ],
+            [
+              "Couldn’t load the link",
+              "Reload Programs. If Links also shows an error, choose Try again."
+            ],
+            [
+              "No link yet",
+              "Open the active program and wait for its links to load. If the list stays empty, ask the brand to check its website settings."
+            ],
+            [
+              "Paused by the brand or Not active",
+              "Check the status under Programs → All."
+            ]
+          ],
+          "example": null
+        }
+      ],
+      "related": [
+        "apply",
+        "destination",
+        "compare"
+      ],
+      "guides": [
+        {
+          "title": "If the link is missing",
+          "href": "/docs/partners/links#if-the-link-is-missing"
+        },
+        {
+          "title": "Check your application status",
+          "href": "/docs/partners/join#application-status"
+        }
+      ],
+      "updated": "2026-12-17"
+    },
+    "destination": {
+      "key": "destination",
+      "slug": "link-to-a-page",
+      "topic": "links",
+      "title": "Can I share a link to a specific page?",
+      "deck": "Set a path like /pricing, recognize a fixed destination and check the saved link.",
+      "intro": "You can link to a specific page when the brand allows it. Create a separate link for that page. The brand controls the destination of your main link.",
+      "sections": [
+        {
+          "key": "create",
+          "heading": "Create a link to the page",
+          "body": "",
+          "steps": [
+            "Open **Programs**, select an active program and choose **Links → Create link**.",
+            "Under **Destination URL**, enter the page after the site address, such as **pricing**. If the program lists more than one site, choose the site first. A fixed page has a locked path.",
+            "Under **Affiliate link**, enter a short key and wait for **Available**. If the key is taken, choose another. You can’t change the key after creating the link.",
+            "Enter a **Label** such as “Pricing tutorial.” Only you see it. Check the address under **Preview**, then select **Create**."
+          ],
+          "after": "Copy the saved URL from **Links** and open it to confirm where visitors land. For example, if you chose **/pricing?plan=pro**, check that the intended plan appears.",
+          "actions": [
+            {
+              "title": "Open Programs",
+              "href": "https://affitor.com/partner"
+            }
+          ],
+          "image": "help-create",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "blocked",
+          "heading": "If the destination is unavailable",
+          "body": "If the form says **Page not found**, check the selected site and path. A rule for a single page can also restrict the plan or other details in the URL.",
+          "steps": [],
+          "after": "If **Create link** is unavailable or the site is missing, ask the brand to check **Program settings → Partner links**. Give them the exact page you want to share. **Page found** by itself doesn’t confirm that checkout tracking works.",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": null
+        }
+      ],
+      "related": [
+        "no-link",
+        "compare"
+      ],
+      "guides": [
+        {
+          "title": "Link to a specific page",
+          "href": "/docs/partners/links#link-to-a-specific-page"
+        },
+        {
+          "title": "If you see Allowed destinations",
+          "href": "/docs/brand/partner-links#if-you-see-allowed-destinations"
+        }
+      ],
+      "updated": "2026-12-30"
+    },
+    "compare": {
+      "key": "compare",
+      "slug": "compare-referral-links",
+      "topic": "links",
+      "title": "Which post brought in my clicks and sales?",
+      "deck": "Track a newsletter and a video separately, then compare clicks, signups and paid conversions.",
+      "intro": "Use a different saved link for each post. If both posts already use one URL, its combined totals can’t tell you which post sent a particular visitor.",
+      "sections": [
+        {
+          "key": "label",
+          "heading": "Create a link for each placement",
+          "body": "",
+          "steps": [
+            "Open **Programs**, choose an active program and select **Links → Create link**. Pick the landing page your readers should reach.",
+            "Use “Newsletter” as the **Label** and enter an available key under **Affiliate link**, such as **newsletter**. Create the link and copy its saved URL into the newsletter.",
+            "Repeat for “Video description” with the same destination and a different key, such as **video**. Paste that URL into the video description. Check that the published URLs have different codes."
+          ],
+          "after": "",
+          "actions": [
+            {
+              "title": "Open Programs",
+              "href": "https://affitor.com/partner"
+            }
+          ],
+          "image": "help-links",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "compare",
+          "heading": "Compare the rows on a computer",
+          "body": "Open **Links** and match each row to its saved URL. **Clicks** counts visits, **Leads** counts recorded signups and **Sales** counts paid conversions.",
+          "steps": [],
+          "after": "The video generated more clicks and signups. The newsletter generated more paid conversions. To compare the money each link earned, check **Earnings** in the same rows.",
+          "actions": [],
+          "image": "",
+          "table": [
+            [
+              "Example placement",
+              "Clicks",
+              "Leads",
+              "Sales"
+            ],
+            [
+              "Newsletter",
+              "40",
+              "8",
+              "3"
+            ],
+            [
+              "Video description",
+              "120",
+              "12",
+              "1"
+            ]
+          ],
+          "example": null
+        },
+        {
+          "key": "period",
+          "heading": "Check the reporting period",
+          "body": "If the posts went live on different dates, the older link has had more time to collect clicks. Choose a matching date range in **Overview** to compare clicks by link.",
+          "steps": [],
+          "after": "The date range in **Overview** doesn’t filter the totals in **Links**. **Sales** in **Overview** covers the whole program, so use the separate **Sales** counts in **Links** when comparing placements.",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": null
+        }
+      ],
+      "related": [
+        "destination",
+        "click",
+        "credit"
+      ],
+      "guides": [
+        {
+          "title": "Create and measure separate links",
+          "href": "/docs/partners/links#share"
+        },
+        {
+          "title": "Read a program report",
+          "href": "/docs/partners/dashboard#inspect-one-program"
+        }
+      ],
+      "updated": "2026-12-30"
+    },
+    "refer": {
+      "key": "refer",
+      "slug": "refer-a-brand",
+      "topic": "links",
+      "title": "Which link should I use to refer a brand?",
+      "deck": "Choose the link for a new advertiser or a product customer and check where the referral appears.",
+      "intro": "Use **Referrals** to invite a company to run its own program on Affitor. Use **Programs → Links** to promote a product to customers.",
+      "sections": [
+        {
+          "key": "check",
+          "heading": "Which address goes where?",
+          "body": "These are examples. Copy your own full URL from the matching screen.",
+          "steps": [],
+          "after": "",
+          "actions": [
+            {
+              "title": "Open Referrals",
+              "href": "https://affitor.com/partner/referrals?link=1"
+            },
+            {
+              "title": "Open Programs",
+              "href": "https://affitor.com/partner"
+            }
+          ],
+          "image": "",
+          "table": [
+            [
+              "Who will open it?",
+              "Example URL"
+            ],
+            [
+              "A founder setting up a program on Affitor",
+              "https://affitor.com/r/matt-d"
+            ],
+            [
+              "A reader considering a product",
+              "https://example.com/pricing?via=matt"
+            ]
+          ],
+          "example": null
+        },
+        {
+          "key": "brand",
+          "heading": "Invite a company to Affitor",
+          "body": "",
+          "steps": [
+            "Open **Referrals → Refer a brand** and choose **Copy link**. If copying fails, select the full URL displayed. No application is required.",
+            "Ask the person creating the company’s first program to open your link before signing up.",
+            "Check **Referrals → Your brands**. Choose **Show all** if available. On a computer, check **Signed up**, **Stage** and **Earned**. Signup alone earns no reward."
+          ],
+          "after": "",
+          "actions": [],
+          "image": "help-refer",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "product",
+          "heading": "Promote a product",
+          "body": "In **Programs → Active**, select the program and open **Links**. Copy the saved URL for your post. On a computer, check that row’s **Clicks**, **Leads** and **Sales**. Review individual rewards under **Commissions**.",
+          "steps": [],
+          "after": "",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "missing",
+          "heading": "If the referral is missing",
+          "body": "**Missing company.** Compare the shared URL with your current link. A username change disables the old link. Credit follows the signup. The last qualifying click in the 60 days before signup keeps it, even if the person clicks another link before creating a program. If nobody got credit at signup, the last qualifying click in the 60 days before the first program counts. If the brand is still missing, give Affitor the company name and those dates.",
+          "steps": [],
+          "after": "**Missing purchase.** Check that the post kept your referral code. If clicks appear but a purchase is missing, ask the brand in **Chat** to check the order. Include the link label and approximate purchase time.",
+          "actions": [
+            {
+              "title": "Read the Refer Program terms",
+              "href": "https://affitor.com/legal/refer-program"
+            }
+          ],
+          "image": "",
+          "table": null,
+          "example": null
+        }
+      ],
+      "related": [
+        "reward",
+        "no-link"
+      ],
+      "guides": [
+        {
+          "title": "Get a link and check who gets credit",
+          "href": "/docs/partners/referral-rewards#get-a-link-and-check-who-gets-credit"
+        },
+        {
+          "title": "Recognize the saved link",
+          "href": "/docs/partners/links#recognize-the-saved-link"
+        }
+      ],
+      "updated": "2026-12-30"
+    },
+    "commission": {
+      "key": "commission",
+      "slug": "missing-commission",
+      "topic": "earnings",
+      "title": "Why is my commission missing?",
+      "deck": "Trace a referral from the visit to the payment and the commission.",
+      "intro": "Start with the program’s qualifying action. If it pays for purchases, a click or free signup alone earns no commission. A commission marked **Pending** is already recorded and waiting for review.",
+      "sections": [
+        {
+          "key": "shared",
+          "heading": "I promoted a product",
+          "body": "",
+          "steps": [
+            "Open **Programs** and choose the program. In **Overview**, select dates that cover both the visit and the expected purchase.",
+            "Compare **Clicks**, **Leads**, **Sales** and **Earnings**. If your view shows **Signups** and **Paid signups**, check both. Check the referral window and reward terms.",
+            "If you see clicks but no earnings, open **Links** on a computer and match the URL you shared. A click with no **Leads** or **Sales** can be a visit only. If you know a customer paid, check the link code and ask the brand to trace that order.",
+            "If you see a sale, open **Commissions → All statuses**. Find the row by date. **On hold** means the commission needs attention. **Not eligible** can mean a one-time reward was already earned for that customer or the recurring reward period ended."
+          ],
+          "after": "For an unexplained gap, open **Chat** and message the brand with the program, link label, date and time zone. Leave customer and payment details out of the message.",
+          "actions": [
+            {
+              "title": "Open Programs",
+              "href": "https://affitor.com/partner"
+            },
+            {
+              "title": "Open Chat",
+              "href": "https://affitor.com/partner/chat"
+            }
+          ],
+          "image": "help-links",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "program",
+          "heading": "I run the program and have a paid order",
+          "body": "",
+          "steps": [
+            "Match the program and payment date to your own order records. Confirm the charge succeeded in live mode.",
+            "If Affitor has no sale, open **Settings → Tracking → Count sales** and check which service reports the charge. Check that the payment used the same customer key as signup, or that guest checkout kept the original click ID.",
+            "If you find the sale, open **Commissions**. Compare the row with the commission terms in effect for that order. A renewal can still belong to the original partner after the reward term ends."
+          ],
+          "after": "Ask your developer to trace the original payment if it is missing. Sending it a second time with a new transaction ID can count the order twice.",
+          "actions": [
+            {
+              "title": "Open Commissions",
+              "href": "https://affitor.com/brand/commissions"
+            },
+            {
+              "title": "Open Tracking",
+              "href": "https://affitor.com/brand/settings/tracking"
+            }
+          ],
+          "image": "",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "api",
+          "heading": "I reported the sale through the API",
+          "body": "Read the original response even when the request returned HTTP 200.",
+          "steps": [],
+          "after": "",
+          "actions": [],
+          "image": "",
+          "table": [
+            [
+              "Response",
+              "Next step"
+            ],
+            [
+              "commission_id is present",
+              "Find the commission in the same program and check its status."
+            ],
+            [
+              "attributed is false",
+              "Read reason and stop retrying. For an expired referral, compare the click with the signup date, or the payment date if there was no signup."
+            ],
+            [
+              "money_status is fx_pending",
+              "Keep the sale ID for reconciliation. Affitor recorded the sale without a usable exchange rate. Resending it won’t price the sale."
+            ],
+            [
+              "data.test_mode is true",
+              "The request tested delivery. Check your environment before comparing it with live earnings."
+            ]
+          ],
+          "example": null
+        }
+      ],
+      "related": [
+        "credit",
+        "approval",
+        "http"
+      ],
+      "guides": [
+        {
+          "title": "Read a program report",
+          "href": "/docs/partners/dashboard#inspect-one-program"
+        },
+        {
+          "title": "Interpret a sale response",
+          "href": "/docs/api/track-sale#response"
+        }
+      ],
+      "updated": "2026-12-30"
+    },
+    "credit": {
+      "key": "credit",
+      "slug": "two-referral-links",
+      "topic": "earnings",
+      "title": "Who gets credit if a customer clicks two links?",
+      "deck": "Follow two partner links through signup and the first purchase.",
+      "intro": "For two partners promoting the same program, the program’s attribution rule decides which eligible click gets credit while the referral is open. Once Affitor confirms the signup or attributes a purchase, another click cannot transfer that customer.",
+      "sections": [
+        {
+          "key": "two-links",
+          "heading": "Check when the second click happened",
+          "body": "A visitor opens Alex’s link on Monday and Blair’s link on Tuesday. Both links belong to the same program, and the browser still has Monday’s click ID.",
+          "steps": [],
+          "after": "A different browser or cleared cookies can split the visits. A click count alone can’t tell you who earned the commission.",
+          "actions": [],
+          "image": "help-credit",
+          "table": [
+            [
+              "When Blair’s link opens",
+              "Who keeps the referral?"
+            ],
+            [
+              "Before signup, first-click rule",
+              "Alex. Blair may still see a visit in the click report."
+            ],
+            [
+              "Before signup, last-click rule",
+              "Blair can get credit if the new click qualifies and the referral is still open."
+            ],
+            [
+              "After a provisional signup",
+              "The referral may still be open. The brand should confirm the signup from its server."
+            ],
+            [
+              "After a confirmed signup or attributed purchase",
+              "The partner already linked to the customer keeps the referral."
+            ]
+          ],
+          "example": null
+        },
+        {
+          "key": "later",
+          "heading": "Check a payment after a trial",
+          "body": "",
+          "steps": [
+            "Open **Programs**, choose the program and check its referral window. For the first payment, compare the eligible click with the recorded signup. Without a signup, compare it with the payment.",
+            "For a 60-day window, a confirmed signup on day 20 passes the timing check even if the first payment is on day 75. With no signup, a first payment on day 75 falls outside the window.",
+            "Open **Commissions** for the payment date. For a renewal, check whether the offer pays once or for a limited period. The original referral can stay in place after commissions end."
+          ],
+          "after": "If the order still looks wrong, ask the brand to compare the confirmed signup with the sale result. Share the link label and approximate dates without customer details.",
+          "actions": [
+            {
+              "title": "Open Programs",
+              "href": "https://affitor.com/partner"
+            }
+          ],
+          "image": "",
+          "table": null,
+          "example": null
+        }
+      ],
+      "related": [
+        "commission",
+        "compare",
+        "sale"
+      ],
+      "guides": [
+        {
+          "title": "Compare two partner links",
+          "href": "/docs/api/attribution#compare-two-partner-links"
+        },
+        {
+          "title": "Check the referral window",
+          "href": "/docs/api/attribution#check-the-attribution-window"
+        }
+      ],
+      "updated": "2026-12-17"
+    },
+    "approval": {
+      "key": "approval",
+      "slug": "commission-approval",
+      "topic": "earnings",
+      "title": "Do I have to approve every commission?",
+      "deck": "See which commissions clear automatically and when a brand can intervene.",
+      "intro": "No. Eligible pending commissions normally move to **Approved** on a scheduled check after the hold period ends. Check the row before taking action, especially if an order was refunded or flagged for review.",
+      "sections": [
+        {
+          "key": "check",
+          "heading": "Read the commission details",
+          "body": "",
+          "steps": [
+            "Select the program and open **Commissions**. Match the partner, order date and sale amount. The **Commission** column shows the partner’s share.",
+            "Open the row or choose **View Details**. Check **Hold period**, the end date and any reason beside the status."
+          ],
+          "after": "",
+          "actions": [
+            {
+              "title": "Open Commissions",
+              "href": "https://affitor.com/brand/commissions"
+            }
+          ],
+          "image": "",
+          "table": [
+            [
+              "Status",
+              "What to do"
+            ],
+            [
+              "Pending",
+              "For a routine order, wait for the scheduled check. An extension changes the end date. Automatic approval pauses while the partner is under fraud review."
+            ],
+            [
+              "On hold",
+              "Check the reason. A team purchase may need review. When a product rule cannot price the sale, Approve and Extend Hold are unavailable."
+            ],
+            [
+              "Approved",
+              "Check the invoice under Settings → Billing for an invoiced sale. The partner may still be waiting for payment."
+            ],
+            [
+              "Test",
+              "The row verifies tracking and earns no payout."
+            ]
+          ],
+          "example": null
+        },
+        {
+          "key": "early",
+          "heading": "Decide whether to act before the hold ends",
+          "body": "",
+          "steps": [
+            "An Owner or Admin can check the order and any refunds. If the sale qualifies and you want to approve early, select **Approve** when available. On a single row this submits the decision immediately.",
+            "If you need more time, choose **Extend Hold** when offered. Use **Reject** only when the order doesn’t qualify."
+          ],
+          "after": "Reopen the row to verify the new status or end date. If an action is missing, check your role for this program and the hold reason.",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "applications",
+          "heading": "If you’re reviewing a partner application",
+          "body": "Open **Partners → Applied** to review people waiting to join. **Auto-approve** controls new applications through the default page. Group links can have their own rules. Changing that setting leaves the review period for sales unchanged.",
+          "steps": [],
+          "after": "",
+          "actions": [
+            {
+              "title": "Open Partners",
+              "href": "https://affitor.com/brand/partners"
+            }
+          ],
+          "image": "",
+          "table": null,
+          "example": null
+        }
+      ],
+      "related": [
+        "commission-status",
+        "invoice",
+        "apply"
+      ],
+      "guides": [
+        {
+          "title": "Review a pending commission",
+          "href": "/docs/brand/commissions#approval-and-hold-workflow"
+        },
+        {
+          "title": "Choose how partners join",
+          "href": "/docs/brand/partners#decide-who-needs-approval"
+        }
+      ],
+      "updated": "2026-12-17"
+    },
+    "commission-status": {
+      "key": "commission-status",
+      "slug": "pending-balance",
+      "topic": "earnings",
+      "title": "What does Pending mean on my balance?",
+      "deck": "Find out which earnings are still under review and which you can withdraw.",
+      "intro": "On **Payout**, **Pending** includes commissions and referral rewards that haven’t cleared. Use **Ready to withdraw** for the amount you can request now. A pending withdrawal is a separate record.",
+      "sections": [
+        {
+          "key": "balance",
+          "heading": "Find the amount on Payout",
+          "body": "Check which card includes the money you’re looking for.",
+          "steps": [],
+          "after": "For example, if $18 is ready and $12 is pending, you have $18 available. You still need $2 more in **Ready to withdraw** to reach the minimum.",
+          "actions": [
+            {
+              "title": "Open Payout",
+              "href": "https://affitor.com/partner/payout"
+            }
+          ],
+          "image": "balance",
+          "table": [
+            [
+              "Card",
+              "Where to look next"
+            ],
+            [
+              "Pending",
+              "Open the program’s Commissions to see the order status. For a brand referral, check Referral earnings for a hold."
+            ],
+            [
+              "Awaiting brand payment",
+              "For an invoiced sale, the commission is approved and the brand still needs to pay. Ask the brand to check its invoice."
+            ],
+            [
+              "Ready to withdraw",
+              "Open requests already reduce this amount. Check payout setup and the $20 USD minimum before requesting money."
+            ],
+            [
+              "Total paid",
+              "This shows completed earnings across programs. To find transfers sent to you, check Payout history."
+            ]
+          ],
+          "example": null
+        },
+        {
+          "key": "history",
+          "heading": "Check a request you already made",
+          "body": "",
+          "steps": [
+            "Open **Payout history** and choose **Filters → Type → Withdrawal**. Use **Type** directly if it appears in the toolbar.",
+            "Match the request date and amount. Open the row to see the timeline. **Pending** means Affitor received the request. For **Processing**, follow the existing request before starting another."
+          ],
+          "after": "If the amount changed, compare the latest notice with the row. A refund can reduce the balance available for an open request.",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": null
+        }
+      ],
+      "related": [
+        "withdraw",
+        "approval",
+        "transfer"
+      ],
+      "guides": [
+        {
+          "title": "Read your balance",
+          "href": "/docs/partners/payouts#balance"
+        },
+        {
+          "title": "Read the status",
+          "href": "/docs/brand/commissions#read-the-status"
+        }
+      ],
+      "updated": "2026-12-17"
+    },
+    "reward": {
+      "key": "reward",
+      "slug": "brand-referral-reward",
+      "topic": "earnings",
+      "title": "I referred a brand. Where’s my reward?",
+      "deck": "Check a referred brand’s eligibility, paid activity and reward status.",
+      "intro": "A signup alone earns no reward. Find the brand in **Referrals**, then check which bonus it reached or whether it paid a platform fee. Each earned reward has its own hold.",
+      "sections": [
+        {
+          "key": "company",
+          "heading": "Check the brand and the qualifying payment",
+          "body": "",
+          "steps": [
+            "Open **Referrals** and look for the brand. It must be new to Affitor as an advertiser and outside an existing sales conversation with Affitor. Referring yourself or your own business doesn’t qualify.",
+            "If the brand is missing, check whether the person who signed up used your **Refer a brand** link. Your link counts when it was their last qualifying click in the 60 days before signup. A click on another link after signup doesn’t move the credit.",
+            "If the brand appears, compare its paid activity with the table below. Each bonus can apply once per brand."
+          ],
+          "after": "For example, $80 in eligible Affitor fees during that period can earn $12. An invoice with $0 in Affitor fees can qualify for the first invoice bonus while earning $0 in revenue share. Under the current terms, rewards stop once both bonuses and the revenue share together reach $10,000 for one brand. This limit is on your rewards. The growth bonus uses the program’s sales.",
+          "actions": [
+            {
+              "title": "Open Referrals",
+              "href": "https://affitor.com/partner/referrals?link=1"
+            },
+            {
+              "title": "Read the Refer Program terms",
+              "href": "https://affitor.com/legal/refer-program"
+            }
+          ],
+          "image": "help-brands",
+          "table": [
+            [
+              "Reward",
+              "What qualifies"
+            ],
+            [
+              "First invoice bonus, $50",
+              "The brand pays its first qualifying invoice with a positive partner commission from a real sale, and its program is Verified. If it isn’t Verified yet, Affitor checks again each time the brand pays another invoice. The Affitor fee can be $0."
+            ],
+            [
+              "Growth bonus, $350",
+              "One program reaches $10,000 in paid sales and the brand has paid the relevant invoices and partners."
+            ],
+            [
+              "Revenue share, 15% of Affitor’s fee",
+              "The brand pays eligible platform fees during the 12 months starting with the first invoice on which it pays a positive Affitor fee."
+            ]
+          ],
+          "example": null
+        },
+        {
+          "key": "funds",
+          "heading": "Check whether the reward has cleared",
+          "body": "",
+          "steps": [
+            "In **Payout**, look for **Referral earnings**. Compare **On hold**, **Released** and **Lifetime**. A reward has a 30-day hold starting when you earn it. Each bonus also needs individual approval. For the first invoice bonus, the program must still be Verified when the hold ends.",
+            "Check **Released** for rewards moved to your balance. Use **Ready to withdraw** to account for other activity, including open withdrawal requests."
+          ],
+          "after": "If an earned reward still looks missing, contact Affitor with the brand name, reward and approximate date. Leave out the brand’s payment details.",
+          "actions": [
+            {
+              "title": "Open Payout",
+              "href": "https://affitor.com/partner/payout"
+            }
+          ],
+          "image": "earnings",
+          "table": null,
+          "example": null
+        }
+      ],
+      "related": [
+        "refer",
+        "commission-status",
+        "transfer"
+      ],
+      "guides": [
+        {
+          "title": "Check what the brand has paid",
+          "href": "/docs/partners/referral-rewards#check-what-the-brand-has-paid"
+        },
+        {
+          "title": "Find your referral earnings",
+          "href": "/docs/partners/referral-rewards#referral-earnings"
+        }
+      ],
+      "updated": "2026-12-30"
+    },
+    "refund": {
+      "key": "refund",
+      "slug": "commission-after-a-refund",
+      "topic": "earnings",
+      "title": "Why did a commission change after a refund?",
+      "deck": "Check how a full or partial refund affected a commission and an open withdrawal.",
+      "intro": "Match the original payment to the refund, then check whether the commission was pending or approved when the refund happened. A full refund reverses the commission. A partial refund can leave you with a smaller commission.",
+      "sections": [
+        {
+          "key": "before",
+          "heading": "If the commission was pending",
+          "body": "",
+          "steps": [
+            "Open the program’s **Commissions** and find the order by date. Compare the original amount with the refund or chargeback.",
+            "For a partial refund, look for **Partly refunded** and the amount left. Some older commissions close as **Refunded** with no credit."
+          ],
+          "after": "For example, a $100 sale earned $30. If the proportional rule applies, a $20 refund leaves $24 pending. Another $10 refund brings the total refunded to $30 and leaves $21.",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "after",
+          "heading": "If the commission was already approved",
+          "body": "",
+          "steps": [
+            "Check **Payout** for a balance adjustment. A full refund reverses the remaining credit. A partial refund can deduct the refunded share while the row still reads **Approved** or **Paid by brand**.",
+            "If you requested a withdrawal, compare **Payout history** with the latest notice. An open request may be reduced or canceled. If the transfer already went out, a deduction can reduce your next payout and leave a negative balance."
+          ],
+          "after": "The 90-day reversal window starts on the original payment date. For a later refund or chargeback, the brand should contact Affitor for manual review. If Stripe already reported an event, avoid sending it again from your server.",
+          "actions": [
+            {
+              "title": "Open Payout",
+              "href": "https://affitor.com/partner/payout"
+            }
+          ],
+          "image": "",
+          "table": null,
+          "example": null
+        }
+      ],
+      "related": [
+        "changed",
+        "commission-status"
+      ],
+      "guides": [
+        {
+          "title": "Refunds before and after approval",
+          "href": "/docs/brand/commissions#refund-handling"
+        },
+        {
+          "title": "A refund or reversal changed the amount",
+          "href": "/docs/partners/payouts#a-refund-or-reversal-changed-the-amount"
+        }
+      ],
+      "updated": "2026-12-17"
+    },
+    "withdraw": {
+      "key": "withdraw",
+      "slug": "cannot-withdraw",
+      "topic": "payouts",
+      "title": "Why can’t I withdraw my earnings?",
+      "deck": "Check your balance, payout details and open requests before you withdraw.",
+      "intro": "You need at least **$20 USD** in **Ready to withdraw** and a completed payout setup. If **Withdraw** is unavailable, check the available amount and the setup message separately.",
+      "sections": [
+        {
+          "key": "amount",
+          "heading": "Check how much you can request",
+          "body": "",
+          "steps": [
+            "Open **Payout**. Use **Ready to withdraw** for your available balance across programs. The $20 minimum applies to the amount you request before transfer costs.",
+            "If the amount is lower than expected, check **Pending** for earnings still under review and **Awaiting brand payment** for approved commissions waiting on an invoice. An open withdrawal also reduces what’s available."
+          ],
+          "after": "For example, $15 ready and $40 awaiting brand payment leaves $15 you can use now. You need another $5 to become available before you can request $20.",
+          "actions": [
+            {
+              "title": "Open Payout",
+              "href": "https://affitor.com/partner/payout"
+            }
+          ],
+          "image": "balance",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "setup",
+          "heading": "Finish the items in Your account",
+          "body": "",
+          "steps": [
+            "Open **Your account → Payouts** and find **Get ready to be paid**. Verify your email if prompted and check your legal name.",
+            "If the button says **Add payout method**, choose the recipient country and currency, then a method offered for that combination. Check the bank account holder’s name or your Wise email.",
+            "Complete the tax form requested in your account. If it’s pending or expired, follow the message on the card. Check that the legal name matches your payout details."
+          ],
+          "after": "Look for **Ready** on the setup card. You can complete setup while earnings are still on hold.",
+          "actions": [
+            {
+              "title": "Check payout setup",
+              "href": "https://affitor.com/account/payouts"
+            }
+          ],
+          "image": "",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "request",
+          "heading": "Check for an open request before submitting",
+          "body": "",
+          "steps": [
+            "In **Payout history**, filter by **Withdrawal**. If you find the same request under **Pending** or **Processing**, follow that entry.",
+            "For a new request, select **Withdraw**, check the amount and destination, then review **Affitor fee** and **Amount sent**. Choose **Withdraw** only when ready.",
+            "Check that the new request appears in **Payout history** before trying again."
+          ],
+          "after": "If setup shows **Ready** and you have enough available but still can’t withdraw, tell Affitor the button label, time and any message shown. Keep banking and tax details private.",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": null
+        }
+      ],
+      "related": [
+        "commission-status",
+        "transfer",
+        "changed"
+      ],
+      "guides": [
+        {
+          "title": "Finish payout setup",
+          "href": "/docs/partners/payouts#finish-payout-setup"
+        },
+        {
+          "title": "What do I need before I can withdraw?",
+          "href": "/docs/partners/faq#what-do-i-need-before-i-can-withdraw"
+        },
+        {
+          "title": "Help a partner who's waiting",
+          "href": "/docs/brand/payouts#help-a-partner-who-s-waiting"
+        }
+      ],
+      "updated": "2026-12-30"
+    },
+    "transfer": {
+      "key": "transfer",
+      "slug": "track-a-withdrawal",
+      "topic": "payouts",
+      "title": "Where is the withdrawal I requested?",
+      "deck": "Find the withdrawal timeline and check whether Affitor sent the transfer.",
+      "intro": "Open **Payout → Payout history** and look for your withdrawal by date and amount. **Completed** means Affitor sent the transfer. Arrival depends on the payout provider and your bank.",
+      "sections": [
+        {
+          "key": "history",
+          "heading": "Find the original request",
+          "body": "",
+          "steps": [
+            "Choose **Filters → Type → Withdrawal**. If **Type** is already in the toolbar, choose **Withdrawal** there.",
+            "Match the date and amount to the original request. If the amount changed, check the latest withdrawal notice for a reduction or cancellation.",
+            "Open the matching row or choose **More → View details** when available. Check its current status and timeline."
+          ],
+          "after": "A minus sign beside the amount can appear on a pending or rejected request. Check the status before assuming the money was sent.",
+          "actions": [
+            {
+              "title": "Open Payout",
+              "href": "https://affitor.com/partner/payout"
+            }
+          ],
+          "image": "history",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "result",
+          "heading": "Use the status to choose the next step",
+          "body": "",
+          "steps": [],
+          "after": "If you can’t find the request or the timeline disagrees with the notice, reply to the notice or contact Affitor. Include the request date, amount, currency and visible status. Leave out bank details and tax documents.",
+          "actions": [],
+          "image": "",
+          "table": [
+            [
+              "Status",
+              "What to do"
+            ],
+            [
+              "Pending",
+              "Affitor received the request. Check the amount and follow this entry before requesting the same money again."
+            ],
+            [
+              "Processing",
+              "The withdrawal is approved or being sent. Wait for the next update on this request."
+            ],
+            [
+              "Completed",
+              "Compare the transfer with your bank or payout provider’s records. Fees and currency conversion can affect the deposit."
+            ],
+            [
+              "Rejected",
+              "Read the reason in the notice. Check for a cancellation or a failed transfer, then check Ready to withdraw."
+            ]
+          ],
+          "example": null
+        }
+      ],
+      "related": [
+        "changed",
+        "withdraw",
+        "commission-status"
+      ],
+      "guides": [
+        {
+          "title": "Payout history",
+          "href": "/docs/partners/payouts#history"
+        },
+        {
+          "title": "How long will the transfer take?",
+          "href": "/docs/partners/faq#how-long-will-the-transfer-take"
+        },
+        {
+          "title": "Still need help?",
+          "href": "/docs/partners/payouts#still-need-help"
+        }
+      ],
+      "updated": "2026-12-17"
+    },
+    "changed": {
+      "key": "changed",
+      "slug": "withdrawal-changed",
+      "topic": "payouts",
+      "title": "Why was my withdrawal reduced or canceled?",
+      "deck": "Match a smaller or canceled withdrawal to the original request and the latest notice.",
+      "intro": "A refund or reversal can lower the balance available for a withdrawal before the transfer starts. A cancellation or failed transfer can also leave the original amount visible in history. Use the latest notice to tell which happened.",
+      "sections": [
+        {
+          "key": "history",
+          "heading": "Compare the request with the latest notice",
+          "body": "",
+          "steps": [
+            "Open **Payout → Payout history**. Choose **Filters → Type → Withdrawal**, or select **Withdrawal** under **Type** in the toolbar.",
+            "Match the request date. Open the row or choose **More → View details**. Compare the current amount and status with the original request and latest notice.",
+            "Return to **Ready to withdraw** to see the balance you can request now. Check any other open requests before you submit another."
+          ],
+          "after": "",
+          "actions": [
+            {
+              "title": "Open Payout",
+              "href": "https://affitor.com/partner/payout"
+            }
+          ],
+          "image": "history",
+          "table": [
+            [
+              "What you see",
+              "Next step"
+            ],
+            [
+              "Reduced amount",
+              "Check the notice for a refund or reversal. A smaller request can still show Pending or Processing. Follow that request."
+            ],
+            [
+              "Canceled before payment",
+              "No transfer went out. The row can show Rejected with the original amount. Check your available balance after any adjustments."
+            ],
+            [
+              "Transfer failed",
+              "Check the payout details named in the notice. Correct them under Your account → Payouts before trying again."
+            ]
+          ],
+          "example": null
+        },
+        {
+          "key": "notice",
+          "heading": "If the amount still looks wrong",
+          "body": "For example, a $22 reduction leaves $48 on a $70 request. If the numbers still disagree, reply to the withdrawal notice with the dates, amounts and status. Keep bank details private.",
+          "after": "",
+          "steps": [],
+          "image": "",
+          "example": null,
+          "table": null,
+          "actions": []
+        }
+      ],
+      "related": [
+        "transfer",
+        "refund"
+      ],
+      "guides": [
+        {
+          "title": "Canceled or reduced withdrawals",
+          "href": "/docs/partners/payouts#withdrawal-status"
+        },
+        {
+          "title": "The transfer could not be sent",
+          "href": "/docs/partners/payouts#the-transfer-could-not-be-sent"
+        }
+      ],
+      "updated": "2026-12-17"
+    },
+    "partner-waiting": {
+      "key": "partner-waiting",
+      "slug": "partner-waiting-for-payment",
+      "topic": "billing",
+      "title": "I paid the invoice. Why is my partner still waiting?",
+      "deck": "Trace one order from a paid invoice to the partner’s transfer.",
+      "intro": "Paying an invoice makes eligible earnings available to the partner. A bank transfer starts with a separate withdrawal request. First confirm your payment covered the order, then ask the partner which step they see.",
+      "sections": [
+        {
+          "key": "check",
+          "heading": "Verify the invoice for this order",
+          "body": "",
+          "steps": [
+            "Choose the program and open **Commissions**. Match the partner, order date and amount. Check the approval date. **Pending** or **On hold** means the commission still needs to clear review.",
+            "Open **Settings → Billing** in the same program. Find the invoice containing that commission and check its number and **Paid** status. A paid invoice for another period may cover different orders.",
+            "Invoices are paid online by card, and only the program’s Owner sees the **Pay** button. If you paid and the invoice still shows **Open**, wait for the status to update. Don’t pay again."
+          ],
+          "after": "If the commission is absent from the invoice, check the weekly run date and program minimum before treating it as a transfer issue.",
+          "actions": [
+            {
+              "title": "Open Commissions",
+              "href": "https://affitor.com/brand/commissions"
+            },
+            {
+              "title": "Open Billing",
+              "href": "https://affitor.com/brand/settings/billing"
+            }
+          ],
+          "image": "help-payment",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "partner",
+          "heading": "Ask the partner to check Payout",
+          "body": "Ask which status appears. The partner should keep bank and tax details in their own account.",
+          "steps": [],
+          "after": "If the withdrawal was rejected, the partner should check the notice for the reason before trying again. A completed transfer can take additional time to reach the bank.",
+          "actions": [],
+          "image": "",
+          "table": [
+            [
+              "What the partner sees",
+              "Next step"
+            ],
+            [
+              "Awaiting brand payment",
+              "Recheck the specific invoice. If it shows Paid and the amount still appears here, contact Affitor with the invoice number and dates."
+            ],
+            [
+              "Ready to withdraw below $20 USD",
+              "Check open requests and any remaining holds. A partner with $14 ready across all programs needs another $6 to reach the minimum."
+            ],
+            [
+              "Enough available, no request yet",
+              "Finish Your account → Payouts, then select Withdraw and review the destination and amount."
+            ],
+            [
+              "Request already submitted",
+              "Check Payout history and open that withdrawal. Pending or Processing means follow the existing request. Completed means the transfer was sent."
+            ]
+          ],
+          "example": null
+        }
+      ],
+      "related": [
+        "invoice",
+        "withdraw",
+        "transfer"
+      ],
+      "guides": [
+        {
+          "title": "Help a partner who's waiting",
+          "href": "/docs/brand/payouts#help-a-partner-who-s-waiting"
+        },
+        {
+          "title": "Finish payout setup",
+          "href": "/docs/partners/payouts#finish-payout-setup"
+        }
+      ],
+      "updated": "2026-12-30"
+    },
+    "invoice": {
+      "key": "invoice",
+      "slug": "commission-missing-from-invoice",
+      "topic": "billing",
+      "title": "Why is an approved commission missing from the invoice?",
+      "deck": "Find out which commissions qualify for the weekly invoice and when a balance carries forward.",
+      "intro": "Affitor groups eligible commissions by program on Mondays at 09:00 UTC. A commission can show **Approved** before it appears on an invoice, especially if it cleared after the run or the program hasn’t reached its invoice minimum.",
+      "sections": [
+        {
+          "key": "timing",
+          "heading": "Match the commission to an invoice",
+          "body": "",
+          "steps": [
+            "Choose the program and open **Commissions**. Find the partner and order. Check the approval date as well as the sale date. A **Pending** or **On hold** row still needs to clear review.",
+            "Open **Settings → Billing** for the same program. Check the invoice period and any later invoices. A commission approved after a run can qualify for a later one.",
+            "Check whether a refund changed the eligible amount. A partner under fraud review can also have approved commissions held for a later run. Test commissions are excluded."
+          ],
+          "after": "For example, a commission approved on Tuesday missed Monday’s run even if the purchase happened the previous week.",
+          "actions": [
+            {
+              "title": "Open Billing",
+              "href": "https://affitor.com/brand/settings/billing"
+            }
+          ],
+          "image": "help-payment",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "minimum",
+          "heading": "Check the program minimum",
+          "body": "The default invoice minimum is $10 in eligible commissions across the program. Amounts below it carry forward. The $20 USD withdrawal minimum applies separately to each partner’s request.",
+          "steps": [],
+          "after": "If an eligible commission is still missing after the next run, share the program name, approval time and invoice period with Affitor. Include the invoice number if available.",
+          "actions": [],
+          "image": "",
+          "table": [
+            [
+              "At the weekly run",
+              "What happens at the default minimum"
+            ],
+            [
+              "$8 eligible",
+              "The $8 carries forward."
+            ],
+            [
+              "$8 carried forward plus $6 newly eligible",
+              "The $14 total meets the program minimum, provided both amounts still qualify."
+            ]
+          ],
+          "example": null
+        }
+      ],
+      "related": [
+        "partner-waiting",
+        "approval",
+        "pricing"
+      ],
+      "guides": [
+        {
+          "title": "Follow a commission to withdrawal",
+          "href": "/docs/brand/payouts#payout-flow"
+        },
+        {
+          "title": "Compare the two minimums",
+          "href": "/docs/brand/payouts#why-an-approved-amount-may-still-be-unavailable"
+        }
+      ],
+      "updated": "2026-12-17"
+    },
+    "pricing": {
+      "key": "pricing",
+      "slug": "affitor-fees",
+      "topic": "billing",
+      "title": "When will Affitor start charging me?",
+      "deck": "Check when the 3.5% fee applies and read the partner commission separately.",
+      "intro": "Affitor charges 3.5% on eligible sales once a program has reached $10,000 in cumulative partner-driven revenue. There’s no setup or subscription fee. You still owe partners their earned commissions during the free period.",
+      "sections": [
+        {
+          "key": "total",
+          "heading": "Check the total before the sale",
+          "body": "The example uses two eligible $100 sales with a 30% partner commission.",
+          "steps": [
+            "Choose the program and open **Settings → Billing**. Look for **Performance-based pricing**. Each program has its own allowance in USD. The total carries forward across months.",
+            "Compare the program’s total immediately before the sale with $10,000. Below that threshold, the entire sale is free of Affitor fees, even if it crosses the threshold. At $10,000 or above, the standard rate applies to the full eligible sale."
+          ],
+          "after": "Test sales don’t count. A recorded refund can lower the cumulative total by up to the amount the original sale added.",
+          "actions": [],
+          "image": "",
+          "table": [
+            [
+              "Revenue before purchase",
+              "Eligible sale",
+              "Partner earns",
+              "Affitor fee"
+            ],
+            [
+              "$9,950",
+              "$100",
+              "$30",
+              "$0"
+            ],
+            [
+              "$10,050",
+              "$100",
+              "$30",
+              "$3.50"
+            ]
+          ],
+          "example": null
+        },
+        {
+          "key": "bill",
+          "heading": "Compare the two invoice amounts",
+          "body": "",
+          "steps": [
+            "Open the weekly invoice for that program. Read **Commission** for partner earnings and **Affitor** for the platform fee. An invoice can have a positive commission amount and a $0 Affitor fee.",
+            "For a percentage commission, compare the item price after discounts, excluding tax and shipping. For example, $100 in eligible items and $10 in shipping gives a $100 basis for the calculation."
+          ],
+          "after": "If a Stripe sale appears to include shipping, ask Affitor to check the transaction ID. Avoid reporting the same purchase again.",
+          "actions": [
+            {
+              "title": "Open Billing",
+              "href": "https://affitor.com/brand/settings/billing"
+            }
+          ],
+          "image": "",
+          "table": null,
+          "example": null
+        }
+      ],
+      "related": [
+        "invoice",
+        "partner-waiting"
+      ],
+      "guides": [
+        {
+          "title": "What counts toward $10,000?",
+          "href": "/docs/pricing#what-counts-toward-10-000"
+        },
+        {
+          "title": "See it on your invoice",
+          "href": "/docs/pricing#see-it-on-your-invoice"
+        }
+      ],
+      "updated": "2026-12-17"
+    },
+    "listing": {
+      "key": "listing",
+      "slug": "program-not-listed",
+      "topic": "programs",
+      "title": "Why isn’t my program in the Marketplace?",
+      "deck": "Check the public link, search filters and Launch requirements.",
+      "intro": "A partner can open your program from a direct link before it shows up in Marketplace search. Start with the link, then check which list your program appears in.",
+      "sections": [
+        {
+          "key": "page",
+          "heading": "Check the public page",
+          "body": "",
+          "steps": [
+            "Select the program in your brand dashboard. Open **Settings → Business → Links and contact** and copy **Program URL**.",
+            "Open that URL in a signed-out window. Check that the name and offer belong to the program you selected.",
+            "If the page won’t open, check **Settings → Setup** for an unfinished step or a pause. Resolve that first, then reopen the same link while signed out."
+          ],
+          "after": "",
+          "actions": [
+            {
+              "title": "Open Setup",
+              "href": "https://affitor.com/brand/settings/share"
+            }
+          ],
+          "image": "",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "list",
+          "heading": "Find out which list includes your program",
+          "body": "",
+          "steps": [
+            "Open the Marketplace. Clear the search and filters, turn off **Verified only**, then search for the business name shown on your public page.",
+            "If you don’t see it, select **All programs** where available. A **Pre-launch** card here means your public page works and your default listing still has checks to pass.",
+            "Open **Settings → Setup** for the same program. After you publish, **First results** on your dashboard also lists these checks under **Launch**. Follow the link on the first unfinished check, then the next one."
+          ],
+          "after": "Repeat your search after saving, with filters cleared. A hidden program can be absent from both lists.",
+          "actions": [
+            {
+              "title": "Explore Marketplace",
+              "href": "https://affitor.com/marketplace"
+            }
+          ],
+          "image": "",
+          "table": [
+            [
+              "Open check",
+              "What to verify"
+            ],
+            [
+              "Business",
+              "Save the business name and website. If the logo is missing, save one in Branding."
+            ],
+            [
+              "Description",
+              "Enter at least 40 characters in Business → Profile → Description. Editing the tagline alone won’t clear this check."
+            ],
+            [
+              "Commission",
+              "Check the saved reward, attribution window and hold period."
+            ],
+            [
+              "Payments",
+              "Verify that the connected Stripe account can accept charges, or that your server reported a qualifying real payment linked to a referral. A test sale alone won’t clear this check."
+            ]
+          ],
+          "example": null
+        },
+        {
+          "key": "tracking",
+          "heading": "If Launch asks for a click or signup",
+          "body": "The click and signup checks use separate events. **Run check** simulates a referral inside Affitor and can pass without testing your website.",
+          "steps": [
+            "Open the tracked landing page in a fresh browser profile with **?via=affitor-test**. Grant consent if prompted. The reserved test returns **test_mode: true** without issuing a click ID.",
+            "Ask your developer to send a separate test signup from your server with this program’s key. Check **data.test_mode: true** and confirm **data.programId** matches the selected program.",
+            "Reopen **Launch**. If only one check cleared, investigate the missing event before changing your payment settings."
+          ],
+          "after": "",
+          "actions": [
+            {
+              "title": "Open Tracking",
+              "href": "https://affitor.com/brand/settings/tracking"
+            }
+          ],
+          "image": "help-launch",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "badge",
+          "heading": "If the card disappears under Verified only",
+          "body": "If the card shows up with this filter off, the listing is visible. The badge is separate. Open **First results** on your dashboard and check **Verified**. It needs a complete program page, a real click in the last 30 days and a first partner commission paid, with no overdue invoice. **Done when you pay your first invoice** means you haven’t paid a commission that counts yet.",
+          "steps": [],
+          "after": "If all listing checks pass and the card is still missing with filters off, give Affitor your public program URL, the exact Setup status and the search filters you tried.",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": null
+        }
+      ],
+      "related": [
+        "recruit",
+        "test",
+        "connect"
+      ],
+      "guides": [
+        {
+          "title": "Meet the listing requirements",
+          "href": "/docs/brand/marketplace#listing-requirements"
+        },
+        {
+          "title": "Publish the program",
+          "href": "/docs/brand/setup#step-5-go-live"
+        },
+        {
+          "title": "Pay the open invoice",
+          "href": "/docs/brand/overdue-invoices#pay-the-open-invoice"
+        }
+      ],
+      "updated": "2026-12-30"
+    },
+    "recruit": {
+      "key": "recruit",
+      "slug": "find-your-first-partners",
+      "topic": "programs",
+      "title": "My program is live. How do I find partners?",
+      "deck": "Share the right link, review applicants and plan a first promotion.",
+      "intro": "You can invite a potential partner to read your public program page as soon as the page opens for them. Start with one person who reaches the customers you want to serve.",
+      "sections": [
+        {
+          "key": "offer",
+          "heading": "Check what a partner sees",
+          "body": "",
+          "steps": [
+            "Choose the program and open **Settings → Business**. Under **Links and contact**, copy **Program URL** and open it in a signed-out window.",
+            "Read the offer as a potential partner. Can you tell who the product helps, what a referred customer needs to do and what the partner earns? Update **Profile → Description** if the use case is unclear.",
+            "If you have screenshots or a sample walkthrough, add a **Partner kit URL**. Save the card, reopen the public page and check that **Partner kit** opens without asking for access."
+          ],
+          "after": "Share the program URL with potential partners. Once they join, they can get their own referral links to share with customers.",
+          "actions": [
+            {
+              "title": "Open Business",
+              "href": "https://affitor.com/brand/settings/general"
+            }
+          ],
+          "image": "help-recruit",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "share",
+          "heading": "Suggest one way to promote the product",
+          "body": "Look for a recent tutorial, newsletter or comparison that covers a problem your product solves. Describe where your product fits, mention the qualifying action from your terms and include the public program URL.",
+          "steps": [],
+          "after": "For example, an invoicing app could approach a creator who teaches freelancers how to price projects. Suggest a follow-up showing how to send a first invoice. If the program pays on a paid subscription, make that clear before the creator records a demo.",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "follow",
+          "heading": "Check what happened after the invitation",
+          "body": "Open **Partners** for that program. Where the person appears tells you what to do next.",
+          "steps": [],
+          "after": "Once a placement is live, compare clicks, signups and sales over the same dates. If clicks appear and signups don’t, check the registration path before changing the offer.",
+          "actions": [
+            {
+              "title": "Open Partners",
+              "href": "https://affitor.com/brand/partners"
+            }
+          ],
+          "image": "",
+          "table": [
+            [
+              "What you see",
+              "Next step"
+            ],
+            [
+              "Applied",
+              "Open the application and read the proposed promotion. If you approve it, verify the group and reward under Active."
+            ],
+            [
+              "Already active",
+              "Check whether Auto-approve or a group link let them join directly. Use Message if available to agree on the first placement."
+            ],
+            [
+              "No application",
+              "Confirm that the person received the right program URL and could open it while signed out. Ask where they stopped."
+            ],
+            [
+              "Active with no clicks",
+              "Ask which page they shared and whether they copied their own link from Links. Compare the placement date with the period you’re viewing."
+            ]
+          ],
+          "example": null
+        }
+      ],
+      "related": [
+        "listing",
+        "action",
+        "click"
+      ],
+      "guides": [
+        {
+          "title": "Update the public page",
+          "href": "/docs/brand/settings#update-the-public-page"
+        },
+        {
+          "title": "Review applications",
+          "href": "/docs/brand/partners#review-an-application"
+        }
+      ],
+      "updated": "2026-12-17"
+    },
+    "action": {
+      "key": "action",
+      "slug": "missing-program-action",
+      "topic": "programs",
+      "title": "Why can’t I see an action in my program?",
+      "deck": "Find the right program, team permission and partner status.",
+      "intro": "A missing button can depend on the program you selected, the role you hold there or the current status of the person you’re viewing. Check those three things before requesting more access.",
+      "sections": [
+        {
+          "key": "access",
+          "heading": "Check your role in this program",
+          "body": "Open the program menu and verify its name. Choose **Members** and find your own row. You can be an Admin in one program and a Viewer in another.",
+          "steps": [],
+          "after": "For example, if you can approve applications as a Member, ask an Admin or Owner to handle a removal. If only **Message** is missing, ask them to check **Members → Roles → Chat** when that setting is available.",
+          "actions": [
+            {
+              "title": "Open dashboard",
+              "href": "https://affitor.com/brand"
+            }
+          ],
+          "image": "help-action",
+          "table": [
+            [
+              "Action",
+              "Who can do it"
+            ],
+            [
+              "View partners and commissions",
+              "Viewer, Member, Admin or Owner"
+            ],
+            [
+              "Approve or decline an application",
+              "Member, Admin or Owner"
+            ],
+            [
+              "Remove or restore a partner",
+              "Admin or Owner"
+            ],
+            [
+              "Approve a commission or extend its hold",
+              "Admin or Owner"
+            ],
+            [
+              "Connect Stripe",
+              "Owner"
+            ]
+          ],
+          "example": null
+        },
+        {
+          "key": "status",
+          "heading": "Check the selected row",
+          "body": "In **Partners**, clear any search text, open the matching tab and select **More** (•••) on the person’s row.",
+          "steps": [],
+          "after": "If the row has moved, verify its current status before repeating an action. If your role and the row both match but the option is still missing, report the program name, tab, role and exact action you expected.",
+          "actions": [],
+          "image": "",
+          "table": [
+            [
+              "Tab",
+              "What to look for"
+            ],
+            [
+              "Applied",
+              "Use Approve or Decline to decide whether the person can join."
+            ],
+            [
+              "Active",
+              "The person has joined. Look for Remove partner if you need to stop future credit."
+            ],
+            [
+              "Removed",
+              "Check the name before using Restore partner. Selecting it restores access immediately."
+            ]
+          ],
+          "example": null
+        }
+      ],
+      "related": [
+        "remove",
+        "approval"
+      ],
+      "guides": [
+        {
+          "title": "Find the person who can help",
+          "href": "/docs/brand/team-roles#find-the-person-who-can-help"
+        },
+        {
+          "title": "If an action is missing",
+          "href": "/docs/brand/remove-partner#missing"
+        }
+      ],
+      "updated": "2026-12-17"
+    },
+    "remove": {
+      "key": "remove",
+      "slug": "remove-or-restore-a-partner",
+      "topic": "programs",
+      "title": "How do I remove or restore a partner?",
+      "deck": "Check what changes for links, renewals and previous commissions.",
+      "intro": "An Owner or Admin can stop new referral credit for an active partner. If you’re deciding whether to accept an applicant, use **Partners → Applied** instead.",
+      "sections": [
+        {
+          "key": "remove",
+          "heading": "Remove a partner",
+          "body": "Removal stops new credit from clicks, sales and renewals. The partner keeps their group and history. Commissions they already earned still follow the usual review and payout rules.",
+          "steps": [
+            "Choose the program and open **Partners → Active**. Find the partner and check the email address if two names look alike.",
+            "Open **More** (•••) on the row and choose **Remove partner**. Check the name in the confirmation.",
+            "Leave **Reason** blank or enter a note for your team. Only your team sees it. Choose **Cancel** to leave the partner active or **Remove partner** to confirm.",
+            "Find the person under **Removed**. If you have Chat access and want to explain the change, choose **More → Open partner → Message**."
+          ],
+          "after": "The partner may still see the text of a saved link while removed. Copy, QR and Edit are unavailable.",
+          "actions": [
+            {
+              "title": "Open Partners",
+              "href": "https://affitor.com/brand/partners"
+            }
+          ],
+          "image": "menu",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "restore",
+          "heading": "Restore a partner",
+          "body": "Check the program and person before choosing **Restore partner**. This action takes effect immediately.",
+          "steps": [
+            "Open **Partners → Removed** and find the partner.",
+            "Choose **More → Restore partner**. Open **Active** and confirm the person is back in the same group.",
+            "Let the partner know they can use their existing links again. Those links can earn new credit."
+          ],
+          "after": "If you see **Approve** or **Decline**, you’re looking at an application. If neither removal nor restoration is available on the expected row, check your role under **Members** for this program.",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": null
+        }
+      ],
+      "related": [
+        "action",
+        "recruit"
+      ],
+      "guides": [
+        {
+          "title": "What changes",
+          "href": "/docs/brand/remove-partner#what-changes"
+        },
+        {
+          "title": "Remove a partner",
+          "href": "/docs/brand/remove-partner#remove-a-partner"
+        },
+        {
+          "title": "Restore a partner",
+          "href": "/docs/brand/remove-partner#restore-a-partner"
+        }
+      ],
+      "updated": "2026-12-17"
+    },
+    "click": {
+      "key": "click",
+      "slug": "missing-clicks",
+      "topic": "tracking",
+      "title": "Why aren’t clicks showing up?",
+      "deck": "Compare a shared URL with its saved link, or check tracking on a specific page.",
+      "intro": "A page can load even if a redirect drops the referral code. Start with the address visitors actually open and the date you expected the click.",
+      "sections": [
+        {
+          "key": "shared",
+          "heading": "I shared a referral link",
+          "body": "",
+          "steps": [
+            "Open **Programs → Active**, select the program and go to **Links**. Copy the saved link. If it says **Paused by the brand** or **Not active**, stop sharing it and ask the brand to check its status.",
+            "Compare the copied URL with the destination behind the link in your post. Check the full path and referral code. A short link can carry the code in its path. If you posted the plain product address, replace it with the saved link.",
+            "In the program’s **Overview**, choose a date range that includes the visit. Compare the same placement if you use separate links for different channels."
+          ],
+          "after": "If a visit is still missing, use **Chat** to tell the brand where the link appeared, which page opened and the approximate time and time zone. Leave out visitor details.",
+          "actions": [
+            {
+              "title": "Open Programs",
+              "href": "https://affitor.com/partner"
+            },
+            {
+              "title": "Open Chat",
+              "href": "https://affitor.com/partner/chat"
+            }
+          ],
+          "image": "help-url",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "site",
+          "heading": "I manage the website",
+          "body": "In **Settings → Tracking**, open **Add the script** and choose **Check now** to check your main site. The table under **Check it works** lists each site. **Script found** applies to your main site. Test the actual campaign page too.",
+          "steps": [
+            "In a fresh browser profile, test the same page with **?via=affitor-test** in place of the real referral code. If other query parameters are already present, use **&via=affitor-test**. Remove any competing **aff** parameter.",
+            "Grant consent if prompted. In the browser’s network panel, look for **POST /api/v1/track/click**. Check that the program ID matches this program.",
+            "Look for **test_mode: true** at the top of the response. The reserved test creates no live click, click ID or new attribution cookie."
+          ],
+          "after": "If your server handles clicks, inspect the server’s request instead. A passing reserved test checks the installation. For a real referral, look for a click ID in the live response.",
+          "actions": [
+            {
+              "title": "Open Tracking",
+              "href": "https://affitor.com/brand/settings/tracking"
+            }
+          ],
+          "image": "",
+          "table": [
+            [
+              "What happened",
+              "What to check next"
+            ],
+            [
+              "No request",
+              "Check whether redirects preserve the code until consent, the tracker loads on this page and your site uses browser click tracking."
+            ],
+            [
+              "Home page passes, campaign page fails",
+              "Compare the installed script, program ID and redirects on both pages."
+            ],
+            [
+              "A real link returns 410 with link_disabled",
+              "Check the saved link, the partner’s active status and whether the program is accepting referrals."
+            ]
+          ],
+          "example": null
+        }
+      ],
+      "related": [
+        "compare",
+        "signup",
+        "test"
+      ],
+      "guides": [
+        {
+          "title": "Check for a click",
+          "href": "/docs/tracking/clicks#check-for-a-click"
+        },
+        {
+          "title": "Test a landing page",
+          "href": "/docs/tracking/test#test-click"
+        }
+      ],
+      "updated": "2026-12-30"
+    },
+    "signup": {
+      "key": "signup",
+      "slug": "clicks-but-no-signups",
+      "topic": "tracking",
+      "title": "I see clicks but no signups. What should I check?",
+      "deck": "Separate visits from completed registrations and trace the missing signup.",
+      "intro": "A click means someone visited. To trace a missing signup, find out whether the visitor created an account and whether the registration kept the original referral.",
+      "sections": [
+        {
+          "key": "shared",
+          "heading": "I shared the link",
+          "body": "",
+          "steps": [
+            "Open **Programs → Active**, choose the program and open **Overview**. Select dates that include both the click and the expected registration.",
+            "Compare **Clicks** with **Leads** or **Signups**. If a signup appears but you have no earnings, read the program terms. The customer may need to make a qualifying purchase.",
+            "If someone completed registration and you still see no lead, tell the brand in **Chat** which link you shared, the destination and the approximate time with its time zone."
+          ],
+          "after": "Share only the details needed to find the placement. The brand can check its registration records privately.",
+          "actions": [
+            {
+              "title": "Open Programs",
+              "href": "https://affitor.com/partner"
+            },
+            {
+              "title": "Open Chat",
+              "href": "https://affitor.com/partner/chat"
+            }
+          ],
+          "image": "",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "program",
+          "heading": "I run the program",
+          "body": "Pick one expected signup and compare the same program, dates and time zone with your own registration records.",
+          "steps": [
+            "Look for a new account. Returning to the site or signing in to an existing account doesn’t create a new registration. Keep test accounts separate from live referrals.",
+            "Trace how this person reached registration. Did the landing page send them to another domain, an app or a sign-in provider?",
+            "If the new account exists, ask your developer to compare the click ID saved before that handoff with the one your app sent when it created the account."
+          ],
+          "after": "For example, if email signups appear but signups through another provider don’t, compare where each flow saves the click ID before leaving the landing page.",
+          "actions": [
+            {
+              "title": "Open dashboard",
+              "href": "https://affitor.com/brand"
+            }
+          ],
+          "image": "help-signup",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "developer",
+          "heading": "I maintain signup tracking",
+          "body": "Open **Settings → Tracking**, then choose **Count sign-ups → Show**. Check the original **POST /api/v1/track/lead** at account creation.",
+          "steps": [
+            "With consent, capture the original **click_id** before any redirect. Send it with a stable **customer_key** from your app. Reuse that customer key when the customer pays.",
+            "Read the response below. If signup already succeeded in your app, keep the account and fix only the tracking step."
+          ],
+          "after": "Verify that the confirmed lead appears in the same program and reporting period. If it does, follow the payment separately.",
+          "actions": [
+            {
+              "title": "Open Tracking",
+              "href": "https://affitor.com/brand/settings/tracking"
+            }
+          ],
+          "image": "",
+          "table": [
+            [
+              "What you see",
+              "Next step"
+            ],
+            [
+              "No lead request",
+              "Check consent, the saved click and the registration success handler. A direct visitor may have no referral click."
+            ],
+            [
+              "data.test_mode is true",
+              "This was a test. Check the environment and tracker debug settings."
+            ],
+            [
+              "provisional is true",
+              "Confirm the signup from your server with the program key and the same click and customer identifiers."
+            ],
+            [
+              "400",
+              "Check the selected program and both IDs. Make sure your app doesn’t send a new signup on every sign-in."
+            ],
+            [
+              "410 with partner_removed",
+              "Stop retrying and check the partner’s status."
+            ],
+            [
+              "503 or timeout",
+              "Retry the tracking request with the original identifiers."
+            ]
+          ],
+          "example": null
+        }
+      ],
+      "related": [
+        "click",
+        "sale",
+        "commission"
+      ],
+      "guides": [
+        {
+          "title": "Resolve a missing signup",
+          "href": "/docs/tracking/signups#resolve-a-missing-signup"
+        },
+        {
+          "title": "Tracking diagnostics",
+          "href": "/docs/tracking/diagnostics#find-the-first-missing-step"
+        }
+      ],
+      "updated": "2026-12-30"
+    },
+    "sale": {
+      "key": "sale",
+      "slug": "signup-but-no-sale",
+      "topic": "tracking",
+      "title": "I see a signup but no sale. What should I check?",
+      "deck": "Trace a payment from checkout through Stripe or your server to the commission.",
+      "intro": "A trial or an open invoice can explain a signup with no sale. For a customer who paid, follow one payment from the original referral to the program that should receive it.",
+      "sections": [
+        {
+          "key": "paid",
+          "heading": "Confirm the purchase",
+          "body": "**If you shared a link**, open the program’s **Overview** and include the payment date. Review the offer to see which purchases qualify. If a purchase seems missing, share the link label, approximate time and time zone with the brand in **Chat**. Keep the buyer’s personal and payment details private.",
+          "steps": [
+            "**If you run the program**, locate the order in your billing system. Confirm the customer paid a positive amount in live mode. For a subscription, look for a paid invoice.",
+            "Match the order to the account that signed up. If checkout allowed a guest purchase, look for the original click ID on the order.",
+            "Check **Commissions** for the program, date and amount. If you find the matching row, inspect its status before taking any further action."
+          ],
+          "after": "",
+          "actions": [],
+          "image": "help-sale",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "source",
+          "heading": "Follow the payment source",
+          "body": "Open **Settings → Tracking** for the selected program and find **Count sales**. Identify which system reports this payment. A program can use both Stripe and the Server API, but one charge should have just one source.",
+          "steps": [],
+          "after": "For a server sale, store the original response. **attributed: false** gives a reason to investigate. A sale ID with **money_status: fx_pending** means the sale is already stored. If delivery timed out, reuse the original transaction ID. Stop on a duplicate and reconcile the first request.",
+          "actions": [
+            {
+              "title": "Open Tracking",
+              "href": "https://affitor.com/brand/settings/tracking"
+            }
+          ],
+          "image": "",
+          "table": [
+            [
+              "Payment path",
+              "Where to look"
+            ],
+            [
+              "Stripe Checkout",
+              "Match the connected account to the paid Checkout Session. Check the referral metadata on the session."
+            ],
+            [
+              "Stripe subscription",
+              "Find the paid invoice and check the referral details on the subscription."
+            ],
+            [
+              "Your server",
+              "Verify that the payment notification reached your app and triggered a sale request. Compare the customer key with signup or the click ID with the guest order."
+            ]
+          ],
+          "example": null
+        }
+      ],
+      "related": [
+        "connect",
+        "gateway",
+        "http"
+      ],
+      "guides": [
+        {
+          "title": "Find recent live events",
+          "href": "/docs/tracking/diagnostics#events"
+        },
+        {
+          "title": "Check how sales reach Affitor",
+          "href": "/docs/brand/integrations#check-how-sales-reach-affitor"
+        }
+      ],
+      "updated": "2026-12-30"
+    },
+    "gateway": {
+      "key": "gateway",
+      "slug": "track-sales-without-stripe",
+      "topic": "tracking",
+      "title": "Can I track sales without Stripe?",
+      "deck": "Use your payment gateway and report confirmed charges through the Server API.",
+      "intro": "Yes. You can keep your checkout if your server can verify successful payments and send them to Affitor. The essential step is saving the referral before the buyer leaves your site.",
+      "sections": [
+        {
+          "key": "source",
+          "heading": "Choose one source per charge",
+          "body": "Open **Settings → Tracking** for this program and look under **Count sales**.",
+          "steps": [
+            "Identify who reports each type of charge. If connected Stripe already reports a payment, exclude that payment from your server’s reporting.",
+            "For your other gateway, have your server verify the payment notification and check whether it’s live or a test. Wait for a successful payment with a positive amount. A visit to the checkout success page alone is insufficient."
+          ],
+          "after": "",
+          "actions": [
+            {
+              "title": "Open Tracking",
+              "href": "https://affitor.com/brand/settings/tracking"
+            }
+          ],
+          "image": "tracking",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "link",
+          "heading": "Keep the referral attached",
+          "body": "",
+          "steps": [
+            "For a customer with an account, send the original **click_id** and a stable **customer_key** at signup. Use that customer key again for the purchase. For guest checkout, save the original click ID with the order.",
+            "Have your server send **POST /api/v1/track/sale** with the Affitor program key. Keep that key on the server. Give each paid order or renewal its own **transaction_id** and reuse it for retries of that payment.",
+            "Send the original currency and the discounted item total including item tax. Report item tax separately. Exclude shipping and shipping tax from both amounts."
+          ],
+          "after": "For example, a $49.99 item total includes $4.00 in item tax. Shipping costs extra. For this order, the currency and amount fields look like this.",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": {
+            "currency": "USD",
+            "amount_cents": 4999,
+            "tax_cents": 400
+          }
+        },
+        {
+          "key": "test",
+          "heading": "Test delivery before reporting live payments",
+          "body": "Send a test sale from your server with **livemode: false**. Check **data.test_mode: true** and save **data.eventId**. Reopen **Settings → Tracking** and look beside **Server API**. **Received** tells you that a request arrived.",
+          "steps": [],
+          "after": "When a referred customer pays, compare the live transaction with **sale_id** and **commission_id** in the response. If either ID is missing, inspect **reason** or **money_status** before retrying. A successful test alone cannot confirm a live customer match.",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": null
+        }
+      ],
+      "related": [
+        "test",
+        "http",
+        "connect"
+      ],
+      "guides": [
+        {
+          "title": "Verify your server endpoint",
+          "href": "/docs/tracking/server#2-verify-the-endpoint"
+        },
+        {
+          "title": "Report a confirmed purchase",
+          "href": "/docs/tracking/server#3-report-confirmed-payments"
+        }
+      ],
+      "updated": "2026-12-30"
+    },
+    "test": {
+      "key": "test",
+      "slug": "test-vs-live-tracking",
+      "topic": "tracking",
+      "title": "My test passed. Why is there no live sale?",
+      "deck": "See what each tracking test checks and how to verify a real payment.",
+      "intro": "A test can succeed even if your live checkout never sends a sale. Find which check passed first. You can then test the missing step without making a real purchase.",
+      "sections": [
+        {
+          "key": "test",
+          "heading": "Identify which test passed",
+          "body": "",
+          "steps": [],
+          "after": "To test the full sequence inside Affitor, open **Tracking → Check it works → Run check** when available. Look for **Matched** on click, signup and sale. Fix the first failing step, then choose **Run again**.",
+          "actions": [],
+          "image": "help-test",
+          "table": [
+            [
+              "Result",
+              "What it confirms"
+            ],
+            [
+              "Reserved test link",
+              "The page reached the click endpoint. The response includes test_mode at the top level. No click ID or new attribution cookie is created."
+            ],
+            [
+              "Test signup or sale",
+              "The endpoint received a test event. Look for data.test_mode set to true and save data.eventId."
+            ],
+            [
+              "Server API shows Received",
+              "Affitor received a sale request from your server. The last request may have been a test."
+            ],
+            [
+              "Run check shows Matched",
+              "Affitor matched the simulated steps internally. This check bypasses your website and payment provider."
+            ]
+          ],
+          "example": null
+        },
+        {
+          "key": "launch",
+          "heading": "If Launch still asks for tracking",
+          "body": "For the Launch tracking checks, a recorded click and a confirmed signup are separate requirements. You can check both before recruiting a partner.",
+          "steps": [
+            "Open your tracked landing page in a fresh browser profile with **?via=affitor-test**. Grant consent if prompted. Check that **POST /api/v1/track/click** returns **test_mode: true**. There is no click ID to copy into a signup.",
+            "Separately, ask your developer to send **POST /api/v1/track/lead** from your server using the program key and **additional_data.test_mode** set to **true**. Check **data.test_mode: true** and the returned **data.programId**.",
+            "Reopen **Launch** for that program. If the click is missing, check the tracker and page URL. If signup is missing, verify the server request and program. A provisional browser signup won’t clear this check."
+          ],
+          "after": "The payment check is independent. A test sale can show **Received** without satisfying a requirement for a qualifying real payment.",
+          "actions": [
+            {
+              "title": "Open Tracking",
+              "href": "https://affitor.com/brand/settings/tracking"
+            }
+          ],
+          "image": "",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "live",
+          "heading": "Check the first real referral",
+          "body": "For a real order, match the program and date with the customer’s payment. Keep test and live records separate.",
+          "steps": [
+            "Check for the original partner click. For an account signup, verify that the same customer key reached billing. For guest checkout, check the click ID saved with the order.",
+            "Find the paid Stripe session or invoice, or check your server’s sale response. If it contains **data.test_mode: true**, check your environment, key type and test flags before investigating live credit.",
+            "Match the partner, date and amount in **Commissions**. If the API returned **attributed: false**, check the reason. If a sale ID already exists, keep it for reconciliation."
+          ],
+          "after": "Avoid resending the same payment under a new transaction ID. A second ID can count one purchase twice.",
+          "actions": [
+            {
+              "title": "Open Tracking",
+              "href": "https://affitor.com/brand/settings/tracking"
+            }
+          ],
+          "image": "",
+          "table": null,
+          "example": null
+        }
+      ],
+      "related": [
+        "listing",
+        "sale",
+        "click"
+      ],
+      "guides": [
+        {
+          "title": "Test a signup from your server",
+          "href": "/docs/tracking/test#test-one-call-from-your-server"
+        },
+        {
+          "title": "Run the full tracking test",
+          "href": "/docs/tracking/test#test-the-whole-referral-chain"
+        },
+        {
+          "title": "Check your listing requirements",
+          "href": "/docs/brand/marketplace#listing-requirements"
+        }
+      ],
+      "updated": "2026-12-30"
+    },
+    "connect": {
+      "key": "connect",
+      "slug": "check-stripe-account",
+      "topic": "tracking",
+      "title": "Is Stripe connected to the right account?",
+      "deck": "Match the connected account to a specific charge and check referral details.",
+      "intro": "**Connected** means your program is linked to a Stripe account. To check whether it’s the right one, start in Stripe with an actual payment or subscription and identify the account that owns it.",
+      "sections": [
+        {
+          "key": "status",
+          "heading": "Compare the accounts",
+          "body": "",
+          "steps": [
+            "In Stripe, select the account that received the payment. Check whether you’re viewing test or live data and note the account ID for comparison.",
+            "In Affitor, select the program and open **Settings → Tracking**. Find the **Stripe** row under **Count sales**.",
+            "Read the status. Where Affitor displays a masked account ID, compare the visible characters with the account you checked in Stripe."
+          ],
+          "after": "If the IDs differ, check which other programs use the account before disconnecting it in Stripe. Revoking access can interrupt renewals and refund reporting for those programs too.",
+          "actions": [
+            {
+              "title": "Open Tracking",
+              "href": "https://affitor.com/brand/settings/tracking"
+            }
+          ],
+          "image": "tracking",
+          "table": [
+            [
+              "Status",
+              "Next step"
+            ],
+            [
+              "Not connected",
+              "The program Owner can choose Connect Stripe and authorize the account that takes the payments."
+            ],
+            [
+              "Not finished",
+              "Have the Owner choose Finish in Stripe. Complete the missing details and check the status again in Affitor."
+            ],
+            [
+              "Connected",
+              "Confirm the account match and check whether Stripe has enabled charges and payouts. Resolve any outstanding account requirements in Stripe."
+            ]
+          ],
+          "example": null
+        },
+        {
+          "key": "payment",
+          "heading": "If the account matches but a sale is missing",
+          "body": "Check the payment path before changing the connection. Open the specific payment or invoice in the matching Stripe account.",
+          "steps": [],
+          "after": "Compare the paid order with **Commissions** in the same program. A qualifying test checkout can appear as **Test**. For live earnings, match a live charge.",
+          "actions": [],
+          "image": "",
+          "table": [
+            [
+              "Checkout type",
+              "What to check"
+            ],
+            [
+              "Checkout Session created by your app",
+              "Confirm that the session was paid. Check program_id and the referral fields affitor_click_id or affitor_customer_key in its metadata."
+            ],
+            [
+              "Subscription",
+              "Find a paid invoice and inspect the subscription’s referral metadata. Details saved only on the Checkout Session can be missing on renewals."
+            ],
+            [
+              "Custom billing or a standalone PaymentIntent",
+              "Check whether your server reported the successful charge. Keep a single source for each payment."
+            ]
+          ],
+          "example": null
+        }
+      ],
+      "related": [
+        "sale",
+        "gateway"
+      ],
+      "guides": [
+        {
+          "title": "Read the status",
+          "href": "/docs/tracking/connect-stripe#read-the-status"
+        },
+        {
+          "title": "Check a payment webhook",
+          "href": "/docs/brand/integrations#check-a-payment-webhook"
+        }
+      ],
+      "updated": "2026-12-30"
+    },
+    "http": {
+      "key": "http",
+      "slug": "sale-response-without-commission",
+      "topic": "tracking",
+      "title": "The sale returned HTTP 200. Why is there no commission?",
+      "deck": "Read the sale response and decide whether to investigate, reconcile or stop.",
+      "intro": "An HTTP 200 response from **POST /api/v1/track/sale** can describe a test, an expired referral or a stored sale that still needs pricing. Check the response body before sending the payment again.",
+      "sections": [
+        {
+          "key": "result",
+          "heading": "Read the original sale response",
+          "body": "Find the response for the exact program and transaction ID. Start with the test flag, then read the sale and commission IDs together.",
+          "steps": [],
+          "after": "A **400** with **no_attribution** is a different result. Verify that the customer key or click ID belongs to a referral in this program.",
+          "actions": [],
+          "image": "",
+          "table": [
+            [
+              "Response",
+              "What to do"
+            ],
+            [
+              "data.test_mode is true",
+              "This request recorded a test event. Check for a test key, livemode set to false or additional_data.test_mode set to true."
+            ],
+            [
+              "sale_id and commission_id are present",
+              "Save both IDs. Check the commission’s status in the selected program. Approval and payout are separate steps."
+            ],
+            [
+              "sale_id is present, commission_id is null and money_status is fx_pending",
+              "Affitor stored the sale without a usable exchange rate. Keep the sale ID for reconciliation. Retrying won’t price the sale."
+            ],
+            [
+              "attributed is false and reason is partner_removed",
+              "No sale or commission was created. Check the partner’s status in this program and stop retrying."
+            ],
+            [
+              "attributed is false and reason is attribution_window_expired",
+              "No sale or commission was created. Compare click_age_days with window_days and check the original signup or payment time."
+            ]
+          ],
+          "example": null
+        },
+        {
+          "key": "example",
+          "heading": "Example of an expired referral",
+          "body": "Suppose a customer clicked a link and made a first purchase 75 days later without signing up. The program’s attribution window was 60 days. This response explains why the purchase earned no commission.",
+          "steps": [],
+          "after": "The purchase fell 15 days outside the window. If the customer signed up first, check the interval from the original click to that signup. Keep the original timestamps and transaction ID. Resending the charge won’t extend the window.",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": {
+            "success": true,
+            "attributed": false,
+            "reason": "attribution_window_expired",
+            "click_age_days": 75,
+            "window_days": 60,
+            "sale_id": null,
+            "commission_id": null
+          }
+        }
+      ],
+      "related": [
+        "duplicate",
+        "credit",
+        "test"
+      ],
+      "guides": [
+        {
+          "title": "Read the response",
+          "href": "/docs/api/track-sale#response"
+        },
+        {
+          "title": "Check a 200 response that looks wrong",
+          "href": "/docs/api/errors#check-a-200-response-that-looks-wrong"
+        }
+      ],
+      "updated": "2026-12-17"
+    },
+    "duplicate": {
+      "key": "duplicate",
+      "slug": "duplicate-transaction",
+      "topic": "tracking",
+      "title": "What does duplicate_transaction mean?",
+      "deck": "Check a 409 response and distinguish a retry from a separate payment.",
+      "intro": "A **409** with **duplicate_transaction** means Affitor rejected this request because the transaction ID was already used. Pause retries and find the original payment before deciding what to do next.",
+      "sections": [
+        {
+          "key": "order",
+          "heading": "Check the original transaction",
+          "body": "",
+          "steps": [
+            "Match **transaction_id** in the failed request to your payment record. Compare the program, amount, currency and payment time with the first attempt.",
+            "Read **error.details.sale_id** in the original HTTP error. If it contains an ID, a previous sale exists for this program. Reconcile that sale with your order.",
+            "If the ID is **null**, the response doesn’t confirm an earlier sale for this program. Check the program used for the first request and whether two sources reported the charge. Keep retries paused until you resolve the mismatch."
+          ],
+          "after": "If you need help matching the records, keep the response code, timestamp and order reference handy. Remove API keys, payment details and personal information before sharing a log.",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "retry",
+          "heading": "Decide whether to retry",
+          "body": "A retry belongs to the original payment. A later charge on the same subscription is a separate payment.",
+          "steps": [],
+          "after": "For example, if a request for **invoice_1048** times out, retry that payment with **invoice_1048**. If the retry returns 409, check the earlier sale. Reserve **invoice_1049** for a separate paid invoice.",
+          "actions": [],
+          "image": "",
+          "table": [
+            [
+              "Situation",
+              "Which ID to use"
+            ],
+            [
+              "The same payment timed out or returned a temporary error",
+              "For a retry, reuse the original transaction ID. Follow Retry-After when present. If you get a 409, stop and reconcile."
+            ],
+            [
+              "The original sale was recorded",
+              "Do not submit it again. A fresh ID can double-count the payment."
+            ],
+            [
+              "A new paid renewal",
+              "Use a unique transaction ID for the new payment, even if the subscription ID stays the same."
+            ]
+          ],
+          "example": null
+        }
+      ],
+      "related": [
+        "http",
+        "sale"
+      ],
+      "guides": [
+        {
+          "title": "Duplicate",
+          "href": "/docs/api/track-sale#duplicate"
+        },
+        {
+          "title": "Retry",
+          "href": "/docs/api/track-sale#retry"
+        }
+      ],
+      "updated": "2026-12-17"
+    },
+    "code": {
+      "key": "code",
+      "slug": "missing-sign-in-code",
+      "topic": "access",
+      "title": "I didn’t get my sign-in code. What should I do?",
+      "deck": "Check where the code went, request another one and finish the correct sign-in step.",
+      "intro": "Check the address on the code screen before requesting another code. **Resend code** sends to that same address.",
+      "sections": [
+        {
+          "key": "check",
+          "heading": "Find the message",
+          "body": "",
+          "steps": [
+            "Compare the visible part of the address with your account email. If it’s wrong, choose **Use a different email** on the sign-in screen. Enter the correct address and select **Email me a code**.",
+            "Open that inbox, including its spam or junk folder, and look for the latest message from Affitor.",
+            "If nothing arrives, wait for the countdown to finish and choose **Resend code**. Keep the code screen open."
+          ],
+          "after": "",
+          "actions": [
+            {
+              "title": "Sign in",
+              "href": "https://affitor.com/login"
+            }
+          ],
+          "image": "help-code",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "enter",
+          "heading": "Finish the step you started",
+          "body": "",
+          "steps": [],
+          "after": "If the code is wrong or expired, choose **Send a new code** or **Resend code** when available. If you see **Too many attempts**, wait until you can enter a code again.",
+          "actions": [],
+          "image": "",
+          "table": [
+            [
+              "Where you started",
+              "How to finish"
+            ],
+            [
+              "Sign in",
+              "Type all six digits, or paste them into the first box. Affitor checks the code automatically."
+            ],
+            [
+              "Marketplace application",
+              "Enter all six digits under Code and choose Verify and apply. Then check Programs for the application."
+            ]
+          ],
+          "example": null
+        },
+        {
+          "key": "alternative",
+          "heading": "If the inbox stays empty",
+          "body": "If you already have a password, return to sign-in and choose **Use password** if available. Otherwise, contact Affitor Support from the account address when possible. Include the screen you were on and the error message. Keep one-time codes private.",
+          "steps": [],
+          "after": "",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": null
+        }
+      ],
+      "related": [
+        "verify",
+        "password"
+      ],
+      "guides": [
+        {
+          "title": "Choose a contact",
+          "href": "/docs/help/contact#choose-a-contact"
+        }
+      ],
+      "updated": "2026-12-17"
+    },
+    "verify": {
+      "key": "verify",
+      "slug": "expired-verification-link",
+      "topic": "access",
+      "title": "My verification link expired. How do I get another one?",
+      "deck": "Request a replacement verification email or finish setting up your account.",
+      "intro": "On the **Link expired** screen, choose **Resend verification email** if available. If the page offers **Set a password by email**, follow that option instead.",
+      "sections": [
+        {
+          "key": "check",
+          "heading": "Request a replacement link",
+          "body": "",
+          "steps": [
+            "Select **Resend verification email**. Wait for confirmation that the message was sent.",
+            "Open the latest verification message in the inbox you used to register. Check spam or junk if it’s missing.",
+            "Open the new link. When you see **Email confirmed**, follow the password prompt if one appears."
+          ],
+          "after": "",
+          "actions": [
+            {
+              "title": "Sign in",
+              "href": "https://affitor.com/login"
+            }
+          ],
+          "image": "help-verify",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "finish",
+          "heading": "Finish setting up the account",
+          "body": "If the page shows a **Password** field, enter at least eight characters with an uppercase letter, a lowercase letter and a number. Select **Set password**. When **Password set** appears, choose **Sign in**.",
+          "steps": [],
+          "after": "If you were applying to a program, use the same account and check **Programs → All** before submitting again.",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "other",
+          "heading": "If you see a different screen",
+          "body": "",
+          "steps": [],
+          "after": "If you can’t request a replacement and still can’t sign in, tell Affitor Support which message appeared. Keep verification links and codes private.",
+          "actions": [],
+          "image": "",
+          "table": [
+            [
+              "What you see",
+              "What to do"
+            ],
+            [
+              "Set a password by email",
+              "Select it, enter the account address and choose Send reset link. Open that email to set the password."
+            ],
+            [
+              "We could not reach Affitor",
+              "Choose Try again to recheck the link."
+            ],
+            [
+              "Six boxes for a code",
+              "Enter the six digits from your sign-in email. Use Resend code if needed."
+            ]
+          ],
+          "example": null
+        }
+      ],
+      "related": [
+        "code",
+        "submit"
+      ],
+      "guides": [
+        {
+          "title": "Create your account",
+          "href": "/docs/partners#create-account"
+        },
+        {
+          "title": "Choose a contact",
+          "href": "/docs/help/contact#choose-a-contact"
+        }
+      ],
+      "updated": "2026-12-17"
+    },
+    "password": {
+      "key": "password",
+      "slug": "forgot-password",
+      "topic": "access",
+      "title": "How do I reset a forgotten password?",
+      "deck": "Request a reset link, choose a new password and recover from an expired link.",
+      "intro": "Use **Forgot password?** on the sign-in page to request a reset link for your account email. You won’t need the old password.",
+      "sections": [
+        {
+          "key": "check",
+          "heading": "Request the reset email",
+          "body": "",
+          "steps": [
+            "If sign-in offers an email code, choose **Use password** first. Select **Forgot password?** or use **Reset password** below.",
+            "Check the address in **Email**. Use the account associated with your programs and select **Send reset link**.",
+            "On **Check your email**, review the address shown. This screen appears even if the address doesn’t belong to an account."
+          ],
+          "after": "If the address is wrong, open the reset form again and correct it. If it’s right, check your spam or junk folder.",
+          "actions": [
+            {
+              "title": "Reset password",
+              "href": "https://affitor.com/auth/forgot-password"
+            }
+          ],
+          "image": "help-reset",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "update",
+          "heading": "Choose a new password",
+          "body": "",
+          "steps": [
+            "Open the reset link in your email. On **Set a new password**, enter at least eight characters, including an uppercase letter, a lowercase letter and a number.",
+            "Select **Update password**. When you see **Password updated**, select **Sign in** and use the new password with the same email address."
+          ],
+          "after": "",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "expired",
+          "heading": "If the link is invalid or expired",
+          "body": "Choose **Request a new link** and use the new email. If you still can’t get a working link, contact Affitor Support from the account address when possible. Keep the reset link and passwords private.",
+          "steps": [],
+          "after": "",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": null
+        }
+      ],
+      "related": [
+        "code",
+        "security"
+      ],
+      "guides": [
+        {
+          "title": "Manage sign-in",
+          "href": "/docs/partners/settings#manage-sign-in"
+        }
+      ],
+      "updated": "2026-12-17"
+    },
+    "security": {
+      "key": "security",
+      "slug": "change-password",
+      "topic": "access",
+      "title": "How do I change my password while signed in?",
+      "deck": "Update an existing password or add password sign-in to a Google account.",
+      "intro": "From your profile menu, open **Your account → Security**. Some menus call it **Login and security**. Check which password fields appear before you begin.",
+      "sections": [
+        {
+          "key": "check",
+          "heading": "Change an existing password",
+          "body": "",
+          "steps": [
+            "In **Current password**, enter the password you use to sign in to Affitor.",
+            "In **New password**, enter at least eight characters, including an uppercase letter, a lowercase letter and a number.",
+            "Choose **Update password**. Look for the success message and cleared fields. Be ready to sign in again on other devices."
+          ],
+          "after": "",
+          "actions": [
+            {
+              "title": "Open Security",
+              "href": "https://affitor.com/account/security"
+            }
+          ],
+          "image": "help-security",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "google",
+          "heading": "If you see Set a password",
+          "body": "If you signed up with Google and the form shows only **New password**, you can add password sign-in for your Affitor account. Enter a new password that meets the requirements above and choose **Set password**.",
+          "steps": [],
+          "after": "After the success message, you can use your account email and the new password to sign in to Affitor. Your Google password stays the same.",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "trouble",
+          "heading": "If the update fails",
+          "body": "Read the message above the fields. Check the new password for both uppercase and lowercase letters, a number and the minimum length. If you’ve forgotten your current Affitor password, use **Forgot password?** on the sign-in page to request a reset link.",
+          "steps": [],
+          "after": "",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": null
+        }
+      ],
+      "related": [
+        "password",
+        "code"
+      ],
+      "guides": [
+        {
+          "title": "Manage sign-in",
+          "href": "/docs/partners/settings#manage-sign-in"
+        }
+      ],
+      "updated": "2026-12-17"
+    }
+  }
+}
