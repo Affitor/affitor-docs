@@ -281,8 +281,9 @@
       "awaiting brand payment",
       "my partner has not received their money",
       "invoice paid but partner waiting",
-      "pay invoice",
-      "card"
+      "card",
+      "credit card",
+      "pay by card"
     ],
     "invoice": [
       "approved commission missing from invoice",
