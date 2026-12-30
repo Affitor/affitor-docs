@@ -28,7 +28,7 @@
     {
       "file": "content/blog/affiliate-marketplace-levels.mdx",
       "rule": "attribution_window_max_days",
-      "count": 2,
+      "count": 1,
       "near": "1 to \\d+ days"
     },
     {
@@ -177,31 +177,20 @@
     },
     {
       "file": "content/blog/how-to-start-saas-affiliate-program.mdx",
-      "match": "60 days is the category default",
+      "match": "You also need to choose a \\*\\*cookie window\\*\\*: how many days after the click a sale still counts for the partner\\. The default is 60 days on Rewardful, FirstPromoter and Affitor, and 90 days on Dub and PartnerStack",
+      "why": "Defaults of several tools in one sentence; the Affitor value in it is 60 days."
+    },
+    {
+      "file": "content/blog/how-to-start-saas-affiliate-program.mdx",
+      "match": "Rewardful, FirstPromoter and Affitor default to 60 days, and Dub and PartnerStack to 90 days",
       "count": 2,
-      "why": "The category default, in a FAQ and its body copy."
+      "why": "Defaults of several tools, in the FAQ and its front matter; the Affitor value in it is 60 days."
     },
     {
       "file": "content/blog/how-to-start-saas-affiliate-program.mdx",
-      "match": "A 60-day cookie window is the category default",
-      "why": "The category default."
-    },
-    {
-      "file": "content/blog/how-to-start-saas-affiliate-program.mdx",
-      "match": "Rewardful and FirstPromoter default to 60 days",
-      "why": "Competitors' defaults."
-    },
-    {
-      "file": "content/blog/how-to-start-saas-affiliate-program.mdx",
-      "match": "Cookie, 60-day default(?= \\|)",
+      "match": "Between 60 and 90 days is a common default\\.",
       "count": 2,
-      "why": "Rewardful's and FirstPromoter's cells in the platform table."
-    },
-    {
-      "file": "content/blog/how-to-start-saas-affiliate-program.mdx",
-      "match": "Rewardful and FirstPromoter both ship 60-day cookie windows",
-      "count": 2,
-      "why": "Competitors' defaults, in the intro and the FAQ."
+      "why": "The range across tools, in the FAQ and its front matter."
     },
     {
       "file": "content/blog/partnerstack-alternatives.mdx",
