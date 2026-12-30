@@ -39,7 +39,7 @@
     {
       "file": "content/blog/firstpromoter-alternatives.mdx",
       "rule": "attribution_window_default_days",
-      "count": 3
+      "count": 2
     },
     {
       "file": "content/blog/partnerstack-alternatives.mdx",
@@ -49,12 +49,12 @@
     {
       "file": "content/blog/rewardful-alternatives.mdx",
       "rule": "attribution_window_default_days",
-      "count": 3
+      "count": 2
     },
     {
       "file": "content/blog/tolt-alternatives.mdx",
       "rule": "attribution_window_default_days",
-      "count": 3
+      "count": 2
     },
     {
       "file": "content/blog/dub-vs-partnerstack.mdx",
@@ -167,13 +167,17 @@
     {
       "file": "content/blog/firstpromoter-alternatives.mdx",
       "match": "Cookie, 60-day default, first- or last-touch",
-      "count": 2,
-      "why": "Rewardful's cell in the pricing tables."
+      "why": "Rewardful's cell in the comparison table."
     },
     {
       "file": "content/blog/firstpromoter-alternatives.mdx",
       "match": "Attribution is cookie-based \\(first- or last-touch, 60-day default\\)",
       "why": "Rewardful's window."
+    },
+    {
+      "file": "content/blog/firstpromoter-alternatives.mdx",
+      "match": "Link tracking \\(90-day cookie\\)",
+      "why": "PartnerStack's cell in the comparison table."
     },
     {
       "file": "content/blog/how-to-start-saas-affiliate-program.mdx",
@@ -203,6 +207,11 @@
       "why": "Rewardful's cell in the pricing table."
     },
     {
+      "file": "content/blog/partnerstack-alternatives.mdx",
+      "match": "Link tracking \\(90-day cookie\\)",
+      "why": "PartnerStack's cell in the comparison table."
+    },
+    {
       "file": "content/blog/rewardful-alternatives.mdx",
       "match": "Cookie, 60-day default, first- or last-touch",
       "why": "Rewardful's cell in the pricing table."
@@ -219,6 +228,16 @@
       "why": "Rewardful's window."
     },
     {
+      "file": "content/blog/rewardful-alternatives.mdx",
+      "match": "Link tracking \\(90-day cookie\\)",
+      "why": "PartnerStack's cell in the comparison table."
+    },
+    {
+      "file": "content/blog/stripe-affiliate-program.mdx",
+      "match": "The cookie lasts 90 days by default",
+      "why": "Endorsely's default cookie length in its own section."
+    },
+    {
       "file": "content/blog/tolt-alternatives.mdx",
       "match": "Attribution is cookie-based \\(first- or last-touch, with a 60-day default window you can change per campaign\\)",
       "why": "Rewardful's window, in its Cons paragraph (the sentence itself does not name it)."
@@ -226,8 +245,12 @@
     {
       "file": "content/blog/tolt-alternatives.mdx",
       "match": "Cookie, 60-day default, first- or last-touch",
-      "count": 2,
-      "why": "Rewardful's cell in the pricing tables."
+      "why": "Rewardful's cell in the comparison table."
+    },
+    {
+      "file": "content/blog/tolt-alternatives.mdx",
+      "match": "Link tracking \\(90-day cookie\\)",
+      "why": "PartnerStack's cell in the comparison table."
     },
     {
       "file": "content/blog/dub-vs-partnerstack.mdx",
