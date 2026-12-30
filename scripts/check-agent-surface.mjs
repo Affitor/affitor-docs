@@ -199,7 +199,7 @@ function inventory() {
       sourceDate: data.updated ?? data.date,
       body: markdown(data, id),
       date: data.date, category: data.category, title: data.title, description: data.description,
-      authors: data.authors, hasUpdate: data.updated !== undefined, metaDescription: data.metaDescription,
+      authors: data.authors, hasUpdate: data.updated !== undefined, dateStyle: data.dateStyle, metaDescription: data.metaDescription,
     };
   });
   return [...docs, blogIndexInventory(posts), ...posts, ...changelogInventory()];
@@ -249,7 +249,7 @@ function checkBlogMeta(posts) {
     assert.equal(text(children[0]), post.title, `${route}: post title`);
     const times = find(children[1], 'time');
     assert.deepEqual(times.map((node) => attr(node, 'datetime')), [post.updated], `${route}: single byline date`);
-    const date = new Date(post.updated).toLocaleDateString('en-US', {
+    const date = post.dateStyle === 'year' ? post.updated.slice(0, 4) : new Date(post.updated).toLocaleDateString('en-US', {
       month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
     });
     const names = post.authors.map((name) => name.replace(/, Founder$/, '')).join(', ');

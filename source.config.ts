@@ -136,6 +136,8 @@ export const blog = defineCollections({
     // ISO date of last content refresh; drives dateModified in BlogPosting schema
     // and the visible "Updated" label. Without it, display the publication date alone.
     updated: z.string().optional(),
+    // 'year' shows only the year of that date in the byline ("Updated 2027"); schema keeps the full date.
+    dateStyle: z.enum(['year']).optional(),
     // FAQ section mirror -> FAQPage JSON-LD
     faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
     // Tool names in ranked order (listicle posts) -> ItemList JSON-LD
