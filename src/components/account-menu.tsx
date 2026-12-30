@@ -5,14 +5,14 @@ import { SITE_URL } from '@/lib/site';
 import { NavIconSvg } from '@/components/blog/nav-icons';
 import { lazy } from 'react';
 const FeedbackPopup = lazy(() => import('@/components/feedback-popup').then(m => ({ default: m.FeedbackPopup })));
-import { fetchMe, isPartner, sideOf, type Me, type Side } from '@/lib/me';
+import { fetchMe, sideOf, type Me, type Side } from '@/lib/me';
 
 type IconName = Parameters<typeof NavIconSvg>[0]['name'];
 
 /**
  * The affitor.com account menu for the blog, changelog and docs headers: a 32 px disc that opens the
  * same panel and rows as the dashboard's public header (apps/web AccountMenu, variant "public"):
- *   brand:   Dashboard · Switch to partner (or Become a partner) · Refer a brand · Docs · Feedback · Log out
+ *   brand:   Dashboard · Switch to partner · Refer a brand · Docs · Feedback · Log out
  *   partner: Dashboard · Switch to brand (or Create a program) · Docs · Feedback · Log out
  * The pages share the affitor.com origin with the dashboard, so the person is read from the same
  * optional account probe the dashboard uses, and the side from the same session context.
@@ -58,7 +58,7 @@ function useMe(): Me | undefined {
   return me;
 }
 
-type Row = { label: string; href: string; icon: IconName; hint?: string };
+type Row = { label: string; href: string; icon: IconName };
 
 export function AccountMenu({ guest }: { guest?: ReactNode } = {}) {
   const me = useMe();
@@ -88,9 +88,8 @@ export function AccountMenu({ guest }: { guest?: ReactNode } = {}) {
   const rows: Row[] = [];
   if (side) rows.push({ label: 'Dashboard', href: at(side === 'brand' ? '/brand' : '/partner'), icon: 'columns' });
   if (side === 'brand') {
-    rows.push(isPartner(me ?? null)
-      ? { label: 'Switch to partner', href: at('/partner/start'), icon: 'refresh' }
-      : { label: 'Become a partner', href: at('/marketplace'), icon: 'globe', hint: 'Promote other programs and get paid. Opens the Marketplace.' });
+    // Every brand, as in the dashboard: the first switch opens partner setup, filled in from the account.
+    rows.push({ label: 'Switch to partner', href: at('/partner/start'), icon: 'refresh' });
     rows.push({ label: 'Refer a brand', href: at('/partner/referrals'), icon: 'gift' });
   } else if (side === 'partner') {
     rows.push({ label: 'Switch to brand', href: at('/brand'), icon: 'refresh' });
@@ -134,10 +133,7 @@ export function AccountMenu({ guest }: { guest?: ReactNode } = {}) {
           </div>
           <div className="p-1">
             {rows.map((row) => (
-              <div key={row.label}>
-                <a href={row.href} onClick={close} className={menuItemClass}>{item(row.icon)}{row.label}</a>
-                {row.hint && <p className="pb-1.5 pl-9 pr-2 text-[12px] leading-4 text-[#6a7383]">{row.hint}</p>}
-              </div>
+              <a key={row.label} href={row.href} onClick={close} className={menuItemClass}>{item(row.icon)}{row.label}</a>
             ))}
             <a href={at('/docs')} target="_blank" rel="noopener noreferrer" onClick={close} className={menuItemClass}>
               {item('book')}Docs

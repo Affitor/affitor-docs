@@ -193,6 +193,10 @@
      "/docs/brand/settings#find-other-settings"
     ],
     [
+     "Promote other programs",
+     "/docs/brand/settings#promote-other-programs"
+    ],
+    [
      "Find your API key",
      "/docs/brand/settings#step-2-find-your-api-key"
     ],
@@ -539,6 +543,10 @@
      "/docs/partners#create-account"
     ],
     [
+     "Start from a brand account",
+     "/docs/partners#start-from-a-brand-account"
+    ],
+    [
      "Finish the setup you see",
      "/docs/partners#finish-the-setup-you-see"
     ],
@@ -577,7 +585,7 @@
   [
    "Get and share your referral link",
    "/docs/partners/links",
-   "Copy your main link or create a link with a private label and an available key. Compare results for different placements.",
+   "Copy your main link or create one with its own label and an available key. Compare results for different placements.",
    [],
    [
     [
