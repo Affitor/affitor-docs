@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, lazy, useSyncExternalStore, Suspense, Fragment } from 'react';
-import { BookOpen, Building2, CodeXml, Ellipsis, House, LifeBuoy, Menu, Moon, Search, Sun, UserRound, X } from 'lucide-react';
+import { BookOpen, Building2, CircleHelp, CodeXml, Ellipsis, House, LifeBuoy, Menu, Moon, Search, Sun, UserRound, X } from 'lucide-react';
 import type { SearchItem } from './finder';
 
 const Finder = lazy(() => import('./finder'));
@@ -73,24 +73,27 @@ export function RoleLinks({ group }: { group?: string }) {
   const current = roleFor(group, useDocsHash());
   return <nav aria-label="Browse by role" className="ad-roles">
     {roles.map(({ label, id, icon: Icon }) =>
-      <a key={label} href={id ? '/docs#' + id : '/docs'} aria-current={current.id === id ? 'true' : undefined}>
+      <a key={label} href={id ? '/docs#' + id : '/docs'} aria-current={group !== 'Help' && current.id === id ? 'true' : undefined}>
         <Icon />{label}
       </a>)}
+    <a href="/docs/help" aria-current={group === 'Help' ? 'true' : undefined}><CircleHelp />Help</a>
   </nav>;
 }
 
-export function Breadcrumb({ group, section, title, sections }: {
-  group?: string; section?: string; title?: string; sections?: string[];
+export function Breadcrumb({ group, section, title, sections, parent }: {
+  parent?: { label: string; href: string }; group?: string; section?: string; title?: string; sections?: string[];
 }) {
   const hash = useDocsHash();
   const role = roleFor(group, title ? '' : hash);
   const topic = section || sections?.find(name => hash === role.id + '/' + encodeURIComponent(name));
   const trail = [{ label: 'Home', href: '/docs' }];
-  if (role.id) trail.push({ label: role.label, href: '/docs#' + role.id });
+  if (group === 'Help' && title !== 'Help') trail.push({ label: 'Help', href: '/docs/help' });
+  if (parent) trail.push(parent);
+  if (role.id && group !== 'Help') trail.push({ label: role.label, href: '/docs#' + role.id });
   if (topic) trail.push({ label: topic, href: '/docs#' + role.id + '/' + encodeURIComponent(topic) });
   if (title) trail.push({ label: title, href: '' });
   else if (hash === 'directory') trail.push({ label: 'All guides', href: '' });
-  return <nav aria-label="Breadcrumb" className="ad-crumb">
+  return <nav aria-label="Breadcrumb" className="ad-crumb" data-help-article={parent ? true : undefined}>
     {trail.map(({ label, href }, index) => <Fragment key={index}>
       {index > 0 && <span aria-hidden="true">/</span>}
       {index === trail.length - 1

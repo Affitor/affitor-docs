@@ -239,7 +239,7 @@ export default async function BlogPostPage(props: {
         <header className="blog-mast">
           <h1>{post.title}</h1>
           <div>
-            {byline} · {post.updated && 'Updated '}<time dateTime={displayDate}>{formatDate(displayDate)}</time>
+            {byline} · {post.updated && 'Updated '}<time dateTime={displayDate}>{post.dateStyle === 'year' ? displayDate.slice(0, 4) : formatDate(displayDate)}</time>
           </div>
         </header>
         <Cover slug={slug} image={post.image} banner />

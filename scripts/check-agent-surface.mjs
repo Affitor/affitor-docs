@@ -7,15 +7,17 @@ import { loader } from 'fumadocs-core/source';
 import { flattenTree } from 'fumadocs-core/page-tree';
 import { load, JSON_SCHEMA } from 'js-yaml';
 import { parse as parseHtml } from 'parse5';
-import { generateLlms, generateTwins } from './gen-llms.js';
+import { generateHelpGuides, generateLlms, generateTwins } from './gen-llms.js';
 import { checkTrackingContract } from './tracking-contract.mjs';
 import { docsMarkdown } from '../src/lib/docs-markdown.mjs';
+import { helpMarkdown, helpPages } from '../src/lib/help-markdown.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const APP = join(ROOT, '.next/server/app');
 // Docs pages are served at affitor.com/docs (multi-zone), the blog at affitor.com/blog.
 const ORIGIN = 'https://affitor.com';
 const SITE = `${ORIGIN}/docs`;
+const HELP_BOOK = join(ROOT, 'src/components/docs/help-book.json');
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/;
 // Same rule as src/lib/agent-md.ts: a heading's custom id stays out of the twin.
 const HEADING_ID = /^(#{1,6} .*?)[ \t]*\[#[a-z][a-z0-9-]*\][ \t]*$/gm;
@@ -199,10 +201,53 @@ function inventory() {
       sourceDate: data.updated ?? data.date,
       body: markdown(data, id),
       date: data.date, category: data.category, title: data.title, description: data.description,
-      authors: data.authors, hasUpdate: data.updated !== undefined, metaDescription: data.metaDescription,
+      authors: data.authors, hasUpdate: data.updated !== undefined, dateStyle: data.dateStyle, metaDescription: data.metaDescription,
     };
   });
-  return [...docs, blogIndexInventory(posts), ...posts, ...changelogInventory()];
+  const book = json(HELP_BOOK);
+  const help = helpPages(book).map((page) => {
+    assert.match(page.updated, ISO_DAY, `${page.id}: updated must be YYYY-MM-DD`);
+    return {
+      ...page, type: 'doc', kind: 'faq', url: `${SITE}/${page.id}`, articleId: page.id, sourceDate: page.updated,
+      body: helpMarkdown(page, book, meta.media),
+    };
+  });
+  return [...docs, ...help, blogIndexInventory(posts), ...posts, ...changelogInventory()];
+}
+
+/** Help topics and articles: every article sits in its topic, and every link, image and share card resolves. */
+function checkHelp(media) {
+  const book = json(HELP_BOOK);
+  const search = json(join(ROOT, 'src/components/docs/help-search.json'));
+  const keys = Object.keys(book.articles);
+  assert.deepEqual(Object.values(book.topics).flatMap((topic) => topic.ids).sort(), [...keys].sort(), 'Help: list each article in one topic');
+  assert.deepEqual(Object.keys(search.alias).sort(), [...keys].sort(), 'Help: each article needs search phrases');
+  const home = read(join(ROOT, 'content/docs/help/index.mdx'));
+  const targets = [...Object.values(search.support).map((item) => ['help-search.json', item.href]), ...search.technical.map((url) => ['help-search.json', url])];
+  for (const [key, article] of Object.entries(book.articles)) {
+    assert.equal(article.key, key, `Help ${key}: key`);
+    assert.ok(book.topics[article.topic]?.ids.includes(key), `Help ${key}: topic`);
+    assert.ok(home.includes(`- [${article.title}](/docs/help/article/${article.slug})`), `Help ${key}: list it in content/docs/help/index.mdx`);
+    for (const other of article.related) assert.ok(other !== key && keys.includes(other), `Help ${key}: related article ${other}`);
+    assert.equal(new Set(article.sections.map((s) => s.key)).size, article.sections.length, `Help ${key}: duplicate section`);
+    for (const section of article.sections) {
+      assert.ok(!section.image || media[section.image], `Help ${key}: unknown image ${section.image}`);
+      for (const { href } of section.actions) assert.match(href, /^https:\/\/affitor\.com\//, `Help ${key}: ${href}`);
+      if (section.table) assert.equal(new Set(section.table.map((row) => row.length)).size, 1, `Help ${key}: table columns in ${section.key}`);
+    }
+    for (const { href } of article.guides) targets.push([key, href]);
+  }
+  for (const [where, target] of targets) {
+    const [path, anchor] = target.split('#');
+    const file = join(APP, `${path.slice(1)}.html`);
+    assert.ok(existsSync(file), `Help ${where}: ${target} is not a page`);
+    if (anchor) assert.ok(decodeEntities(read(file)).includes(`id="${anchor}"`), `Help ${where}: missing anchor ${target}`);
+  }
+  for (const name of ['home', ...Object.keys(book.topics), ...Object.values(book.articles).map((a) => a.slug)]) {
+    assert.ok(existsSync(join(ROOT, `public/docs/help/share/${name}.png`)), `Help: missing share card ${name}.png`);
+  }
+  assert.equal(read(join(ROOT, 'src/generated/help-guides.json')), generateHelpGuides(), 'src/generated/help-guides.json is stale; run npm run gen:llms');
+  return keys.length;
 }
 
 // Mirror of BLOG_DESCRIPTION in src/lib/blog.ts.
@@ -249,7 +294,7 @@ function checkBlogMeta(posts) {
     assert.equal(text(children[0]), post.title, `${route}: post title`);
     const times = find(children[1], 'time');
     assert.deepEqual(times.map((node) => attr(node, 'datetime')), [post.updated], `${route}: single byline date`);
-    const date = new Date(post.updated).toLocaleDateString('en-US', {
+    const date = post.dateStyle === 'year' ? post.updated.slice(0, 4) : new Date(post.updated).toLocaleDateString('en-US', {
       month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
     });
     const names = post.authors.map((name) => name.replace(/, Founder$/, '')).join(', ');
@@ -484,7 +529,8 @@ function checkNav() {
   const { groups } = json(join(ROOT, 'content/docs/meta.json'));
   const all = groups.flatMap((group) => group.sections.flatMap((section) => section.items));
   const contact = '/docs/help/contact'; // Linked from More resources, not duplicated in the sidebar.
-  const sidebar = all.map((item) => item.url).filter((url) => url !== contact);
+  const help = '/docs/help'; // Linked under the roles, not duplicated in the sidebar.
+  const sidebar = all.map((item) => item.url).filter((url) => url !== contact && url !== help);
   const roles = [
     ['Docs', '/docs'], ['Brand', '/docs#run-a-program'],
     ['Partner', '/docs#earn-as-a-partner'], ['Developer', '/docs#connect-your-product'],
@@ -503,14 +549,14 @@ function checkNav() {
         };
         const links = find(nav('Browse by role'), 'a');
         const [role, target] = roles.find(([label]) => label + 's' === group.title) ?? roles[0];
-        assert.deepEqual(links.map((n) => [text(n), attr(n, 'href')]), roles, `${url}: docs roles`);
-        assert.deepEqual(links.filter((n) => attr(n, 'aria-current') === 'true').map(text), [role], `${url}: active role`);
+        assert.deepEqual(links.map((n) => [text(n), attr(n, 'href')]), [...roles, ['Help', help]], `${url}: docs roles`);
+        assert.deepEqual(links.filter((n) => attr(n, 'aria-current') === 'true').map(text), [url === help || url === contact ? 'Help' : role], `${url}: active role`);
         const resources = hrefs(find(nav('More resources'), 'a'));
         assert.ok(resources.includes(contact), `${url}: link contact from More resources`);
         const side = nav('Docs sidebar');
         const items = find(side, 'a');
         assert.deepEqual(hrefs(items), sidebar, `${url}: sidebar links must match the group order`);
-        assert.deepEqual(hrefs(items.filter((n) => attr(n, 'aria-current') === 'page')), url === contact ? [] : [url], `${url}: active sidebar link`);
+        assert.deepEqual(hrefs(items.filter((n) => attr(n, 'aria-current') === 'page')), url === contact || url === help ? [] : [url], `${url}: active sidebar link`);
         const opened = find(side, 'details').filter((n) => attr(n, 'open') !== undefined);
         assert.deepEqual(opened.map((n) => text(find(n, 'summary')[0])), section.title ? [section.title] : [], `${url}: expand only the current section`);
         if (url === '/docs') {
@@ -529,12 +575,17 @@ function checkNav() {
           continue;
         }
         const crumbs = hrefs(find(nav('Breadcrumb'), 'a'));
-        const trail = ['/docs'];
+        const trail = url === contact ? ['/docs', help] : ['/docs'];
         if (target !== '/docs') trail.push(target);
         if (section.title) trail.push(target + '/' + encodeURIComponent(section.title));
         assert.deepEqual(crumbs, trail, `${url}: breadcrumb must link home, role and section`);
         const current = find(nav('Breadcrumb'), 'span').filter((n) => attr(n, 'aria-current') === 'page');
-        assert.deepEqual(current.map(text), [text(find(doc, 'h1')[0])], `${url}: breadcrumb must name the current page`);
+        assert.deepEqual(current.map(text), [url === help ? 'Help' : text(find(doc, 'h1')[0])], `${url}: breadcrumb must name the current page`);
+        if (url === help) {
+          assert.equal(find(nav('Help topics'), 'a').length, 8, `${url}: topic cards`);
+          assert.equal(find(doc, 'input').filter((n) => attr(n, 'id') === 'help-search').length, 1, `${url}: search field`);
+          continue;
+        }
         const index = articles.indexOf(url);
         const expected = [articles[index - 1], articles[index + 1]].filter(Boolean);
         assert.deepEqual(hrefs(find(nav('Previous and next pages'), 'a')), expected, `${url}: previous/next must stay in ${group.title}`);
@@ -546,7 +597,7 @@ function checkNav() {
 
 /**
  * Public claims the docs once stated and the code no longer does (scripts/retired-claims.json).
- * Each pattern is a case-insensitive regex matched line by line over the docs pages, blog posts,
+ * Each pattern is a case-insensitive regex matched line by line over the docs pages, Help articles, blog posts,
  * skill.md and openapi.yaml; a hit fails unless its file is in the entry's `allow`. Changelog
  * entries are history and are not read. A PR that retires a claim adds its old wording here.
  */
@@ -555,6 +606,7 @@ function checkRetiredClaims() {
   const files = [
     ...walk(join(ROOT, 'content/docs')).filter((file) => /\.mdx?$/.test(file)),
     ...walk(join(ROOT, 'content/blog')).filter((file) => /\.mdx?$/.test(file)),
+    HELP_BOOK,
     join(ROOT, 'public/docs/skill.md'),
     join(ROOT, 'public/docs/openapi.yaml'),
   ].map((file) => ({ path: relative(ROOT, file), lines: read(file).split('\n') }));
@@ -687,7 +739,7 @@ function main() {
   const twins = read(join(ROOT, 'src/generated/markdown-twins.json'));
   assert.equal(twins, generateTwins(), 'src/generated/markdown-twins.json is stale; run npm run gen:llms');
   assert.deepEqual(JSON.parse(twins), pages.map((page) => new URL(page.url).pathname).sort(), 'markdown-twins.json differs from the twin inventory');
-  assert.ok(Buffer.byteLength(llms) < 10000, 'public/docs/llms.txt must be under 10000 bytes');
+  assert.ok(Buffer.byteLength(llms) < 12000, 'public/docs/llms.txt must be under 12000 bytes');
   assert.equal(llms.includes('docs.affitor.com'), false, 'llms.txt must link affitor.com/docs, not docs.affitor.com');
   const lines = llms.split('## Get started\n')[1]?.split('## Blog and changelog\n')[0];
   assert.ok(lines, 'llms.txt must list the docs groups');
@@ -719,11 +771,13 @@ function main() {
   const assets = checkContentAssets(pages);
   const feedEntries = checkChangelogData(pages.filter((page) => page.entry).map((page) => page.entry), artifact);
   const navPages = checkNav();
+  const helpArticles = checkHelp(json(join(ROOT, 'content/docs/meta.json')).media);
 
   console.log(`PASS content assets: ${assets} file references reachable (present in public/ and not swallowed by a redirect).`);
   console.log(`PASS docs nav: ${navPages} pages match the sidebar, role links, active section, previous and next links, home cards and breadcrumbs.`);
+  console.log(`PASS help: ${helpArticles} articles; topics, related articles, guide links and anchors, images, share cards and search index.`);
   console.log(`PASS openapi.yaml: parses, ${openApiPaths} paths; /docs/openapi.json is the same document.`);
-  console.log(`PASS retired claims: ${retired.claims} patterns, 0 hits in ${retired.files} files (docs pages, blog posts, skill.md, openapi.yaml).`);
+  console.log(`PASS retired claims: ${retired.claims} patterns, 0 hits in ${retired.files} files (docs pages, Help articles, blog posts, skill.md, openapi.yaml).`);
   console.log(`PASS changelog data: /changelog.json has ${feedEntries} entries newest first matching the source; /changelog/context.md is _context.md.`);
   console.log(`PASS agent surface: ${pages.length} pages, ${entries.length} sitemap URLs, ${datedPages.length} dated pages, ${Buffer.byteLength(llms)} llms.txt bytes; source parity, metadata, HTML, full corpus, freshness, and robots verified.`);
 }
@@ -750,7 +804,11 @@ function checkContentAssets(pages) {
   for (const [name, image] of Object.entries(media)) {
     assert.ok(image.alt?.trim(), `${name}: missing image description`);
     for (const variant of [image.desktop, image.mobile]) {
-      assert.ok(variant.width > 0 && variant.height > 0 && variant.src.endsWith('.webp'), `${name}: image dimensions or file type`);
+      assert.ok(variant.width > 0 && variant.height > 0 && /\.(?:webp|png)$/.test(variant.src), `${name}: image dimensions or file type`);
+      if (variant.src.endsWith('.png')) {
+        const png = readFileSync(join(ROOT, 'public', variant.src));
+        assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [variant.width, variant.height], `${name}: ${variant.src} size`);
+      }
       refs.add(variant.src);
     }
   }

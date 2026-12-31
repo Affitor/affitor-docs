@@ -1,15 +1,17 @@
 #!/usr/bin/env node
 /**
  * Regenerate the compact agent entry point (public/docs/llms.txt: every docs page, grouped as the
- * sidebar groups them) and src/generated/markdown-twins.json (every page with a .md twin, which the
- * middleware negotiates `Accept: text/markdown` for). Both are committed; prebuild rewrites them and
- * check-agent-surface.mjs fails when either differs from the content tree.
+ * sidebar groups them), src/generated/markdown-twins.json (every page with a .md twin, which the
+ * middleware negotiates `Accept: text/markdown` for) and src/generated/help-guides.json (the guides and
+ * their sections that Help search can suggest). All are committed; prebuild rewrites them and
+ * check-agent-surface.mjs fails when one differs from the content tree.
  */
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loader } from 'fumadocs-core/source';
 import { JSON_SCHEMA, load } from 'js-yaml';
+import { helpPages } from '../src/lib/help-markdown.mjs';
 
 const ROOT = join(fileURLToPath(import.meta.url), '..', '..');
 // Docs and blog are proxied at affitor.com/docs and affitor.com/blog (multi-zone).
@@ -42,6 +44,9 @@ function docsSource() {
   }));
   return loader({ baseUrl: '/docs', source: { files } });
 }
+
+const json = (path) => JSON.parse(readFileSync(join(ROOT, path), 'utf8'));
+const help = () => helpPages(json('src/components/docs/help-book.json'));
 
 /** Traverse the same MDX pages and groups as the sidebar. The landing page has an explicit index twin. */
 function sections() {
@@ -76,6 +81,10 @@ export function generateLlms() {
 
 ${sections()}
 
+## Help
+
+${help().map(({ id, topic, title, article }) => `- [${topic ? title : article.slug.replaceAll('-', ' ')}](${SITE}/${id}.md)`).join('\n')}
+
 ## Blog and changelog
 
 - [Blog](${BLOG_SITE}): The canonical blog home. All posts are included in the complete documentation above.
@@ -95,12 +104,27 @@ const mdxSlugs = (dir) => readdirSync(join(ROOT, dir)).filter((file) => file.end
 export function generateTwins() {
   const paths = [
     ...docsSource().getPages().map((page) => page.url),
+    ...help().map(({ id }) => `/docs/${id}`),
     '/blog',
     ...mdxSlugs('content/blog').map((slug) => `/blog/${slug}`),
     '/changelog',
     ...mdxSlugs('content/changelog').map((slug) => `/changelog/${slug}`),
   ].sort();
   return `${JSON.stringify(paths, null, 2)}\n`;
+}
+
+/** Every guide with its sections, plus the API error codes: what Help search can point to outside Help. */
+export function generateHelpGuides() {
+  const { technical } = json('src/components/docs/help-search.json');
+  const pages = new Map(docsSource().getPages().map((page) => [page.url, readFileSync(page.absolutePath, 'utf8')]));
+  const guides = json('content/docs/meta.json').groups
+    .flatMap(({ sections }) => sections.flatMap(({ items }) => items))
+    .filter(({ url }) => url !== '/docs/help')
+    .map(({ title, url, description, keywords = [] }) => {
+      const headings = [...pages.get(url).replace(/```[\s\S]*?```/g, '').matchAll(/^#{2,3} (.*?)\s*\[#([a-z0-9-]+)\]\s*$/gm)];
+      return [title, url, description, keywords, headings.map(([, text, id]) => [text, `${url}#${id}`]), technical.includes(url)];
+    });
+  return `${JSON.stringify({ guides, errorIds: json('scripts/error-codes.json').map(({ code }) => code) }, null, 1)}\n`;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -114,5 +138,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     mkdirSync(join(ROOT, 'src/generated'), { recursive: true });
     writeFileSync(join(ROOT, 'src/generated/markdown-twins.json'), twins);
     console.log(`src/generated/markdown-twins.json regenerated: ${JSON.parse(twins).length} pages.`);
+    const guides = generateHelpGuides();
+    writeFileSync(join(ROOT, 'src/generated/help-guides.json'), guides);
+    console.log(`src/generated/help-guides.json regenerated: ${JSON.parse(guides).guides.length} guides.`);
   }
 }

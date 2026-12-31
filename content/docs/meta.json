@@ -357,7 +357,7 @@
               "title": "Get and share your referral link",
               "label": "Referral links",
               "url": "/docs/partners/links",
-              "description": "Copy your main link or create a link with a private label and an available key. Compare results for different placements.",
+              "description": "Copy your main link or create one with its own label and an available key. Compare results for different placements.",
               "breadcrumb": "Promote a product",
               "audience": "Partners",
               "keywords": [],
@@ -417,7 +417,7 @@
               "title": "How referral rewards work",
               "label": "Refer a brand",
               "url": "/docs/partners/referral-rewards",
-              "description": "Check which referred brands qualify, calculate milestone and 12-month rewards and see when the funds reach your wallet.",
+              "description": "Check which referred brands qualify, calculate both bonuses and the 12-month revenue share, and see when the funds reach your wallet.",
               "breadcrumb": "Earnings",
               "audience": "Partners",
               "keywords": [],
@@ -801,10 +801,10 @@
             },
             {
               "id": "48",
-              "title": "Find a fix or get help",
-              "label": "Troubleshooting",
+              "title": "How can we help?",
+              "label": "Help",
               "url": "/docs/help",
-              "description": "Trace missing tracking events, unexpected rewards or a blocked payout to the right guide and find who can help.",
+              "description": "Find answers about Affitor programs, referral links, commissions, payouts and tracking.",
               "breadcrumb": "Support",
               "audience": "Help",
               "keywords": [],
@@ -982,6 +982,240 @@
         "height": 818
       },
       "alt": "A draft bug report in the Send feedback dialog with the affected page and time."
+    },
+    "help-refer": {
+      "alt": "Example of Refer a brand. Copy link gives you the full Affitor invitation URL.",
+      "desktop": {
+        "src": "/docs/help/figures/refer-desktop.png",
+        "width": 1480,
+        "height": 716
+      },
+      "mobile": {
+        "src": "/docs/help/figures/refer-mobile.png",
+        "width": 720,
+        "height": 818
+      }
+    },
+    "help-brands": {
+      "alt": "Example of Your brands. A listed brand can still show $0 earned.",
+      "desktop": {
+        "src": "/docs/help/figures/brands-desktop.png",
+        "width": 1480,
+        "height": 370
+      },
+      "mobile": {
+        "src": "/docs/help/figures/brands-mobile.png",
+        "width": 720,
+        "height": 330
+      }
+    },
+    "help-create": {
+      "alt": "Example of a link to a pricing page. The preview includes both the path and the link key.",
+      "desktop": {
+        "src": "/docs/help/figures/create-desktop.png",
+        "width": 1260,
+        "height": 900
+      },
+      "mobile": {
+        "src": "/docs/help/figures/create-mobile.png",
+        "width": 720,
+        "height": 1010
+      }
+    },
+    "help-links": {
+      "alt": "Example of two saved links. The first has fewer clicks and more paid conversions.",
+      "desktop": {
+        "src": "/docs/help/figures/links-desktop.png",
+        "width": 1580,
+        "height": 472
+      },
+      "mobile": {
+        "src": "/docs/help/figures/links-mobile.png",
+        "width": 720,
+        "height": 414
+      }
+    },
+    "help-code": {
+      "alt": "Sign-in example. Resend code becomes available when the countdown ends.",
+      "desktop": {
+        "src": "/docs/help/figures/code-desktop.png",
+        "width": 1240,
+        "height": 486
+      },
+      "mobile": {
+        "src": "/docs/help/figures/code-mobile.png",
+        "width": 720,
+        "height": 454
+      }
+    },
+    "help-reset": {
+      "alt": "Password reset example. Check the address before choosing Send reset link.",
+      "desktop": {
+        "src": "/docs/help/figures/reset-desktop.png",
+        "width": 1240,
+        "height": 482
+      },
+      "mobile": {
+        "src": "/docs/help/figures/reset-mobile.png",
+        "width": 720,
+        "height": 450
+      }
+    },
+    "help-security": {
+      "alt": "Example of Security for an account that already has a password. Google sign-in can show Set a password instead.",
+      "desktop": {
+        "src": "/docs/help/figures/security-desktop.png",
+        "width": 1390,
+        "height": 516
+      },
+      "mobile": {
+        "src": "/docs/help/figures/security-mobile.png",
+        "width": 720,
+        "height": 734
+      }
+    },
+    "help-test": {
+      "alt": "Example of a successful built-in check. These results cover the simulated events only.",
+      "desktop": {
+        "src": "/docs/help/figures/test-desktop.png",
+        "width": 1440,
+        "height": 384
+      },
+      "mobile": {
+        "src": "/docs/help/figures/test-mobile.png",
+        "width": 720,
+        "height": 430
+      }
+    },
+    "help-url": {
+      "alt": "Example of a redirect that drops the referral code before the tracker can read it.",
+      "desktop": {
+        "src": "/docs/help/figures/url-desktop.png",
+        "width": 1460,
+        "height": 426
+      },
+      "mobile": {
+        "src": "/docs/help/figures/url-mobile.png",
+        "width": 720,
+        "height": 440
+      }
+    },
+    "help-signup": {
+      "alt": "Example of a signup that still needs server confirmation. Check the first missing step.",
+      "desktop": {
+        "src": "/docs/help/figures/signup-desktop.png",
+        "width": 1500,
+        "height": 480
+      },
+      "mobile": {
+        "src": "/docs/help/figures/signup-mobile.png",
+        "width": 720,
+        "height": 726
+      }
+    },
+    "help-sale": {
+      "alt": "Example of a customer who signed up before paying. Match the customer key across both events.",
+      "desktop": {
+        "src": "/docs/help/figures/sale-desktop.png",
+        "width": 1500,
+        "height": 480
+      },
+      "mobile": {
+        "src": "/docs/help/figures/sale-mobile.png",
+        "width": 720,
+        "height": 686
+      }
+    },
+    "help-payment": {
+      "alt": "Example of the steps between a commission and a transfer. Check each stage separately.",
+      "desktop": {
+        "src": "/docs/help/figures/payment-desktop.png",
+        "width": 1500,
+        "height": 520
+      },
+      "mobile": {
+        "src": "/docs/help/figures/payment-mobile.png",
+        "width": 720,
+        "height": 804
+      }
+    },
+    "help-credit": {
+      "alt": "Example of two eligible clicks before signup. Compare the order with the program’s attribution rule.",
+      "desktop": {
+        "src": "/docs/help/figures/credit-desktop.png",
+        "width": 1500,
+        "height": 480
+      },
+      "mobile": {
+        "src": "/docs/help/figures/credit-mobile.png",
+        "width": 720,
+        "height": 726
+      }
+    },
+    "help-launch": {
+      "alt": "Example of two separate Launch checks. A reserved test click does not produce a click ID for signup.",
+      "desktop": {
+        "src": "/docs/help/figures/launch-desktop.png",
+        "width": 1500,
+        "height": 536
+      },
+      "mobile": {
+        "src": "/docs/help/figures/launch-mobile.png",
+        "width": 720,
+        "height": 548
+      }
+    },
+    "help-chat": {
+      "alt": "In New message, check the name above your draft. This message will go to Northline.",
+      "desktop": {
+        "src": "/docs/help/figures/chat-desktop.png",
+        "width": 1440,
+        "height": 600
+      },
+      "mobile": {
+        "src": "/docs/help/figures/chat-mobile.png",
+        "width": 720,
+        "height": 552
+      }
+    },
+    "help-recruit": {
+      "alt": "In Links and contact, use the copy icon beside Program URL to invite a partner. Partner kit URL is for promotional materials.",
+      "desktop": {
+        "src": "/docs/help/figures/recruit-desktop.png",
+        "width": 1368,
+        "height": 786
+      },
+      "mobile": {
+        "src": "/docs/help/figures/recruit-mobile.png",
+        "width": 720,
+        "height": 730
+      }
+    },
+    "help-action": {
+      "alt": "In Members, find the row marked (you) and read the Role column. Alex is a Member and Sam is the Owner.",
+      "desktop": {
+        "src": "/docs/help/figures/action-desktop.png",
+        "width": 1360,
+        "height": 626
+      },
+      "mobile": {
+        "src": "/docs/help/figures/action-mobile.png",
+        "width": 720,
+        "height": 586
+      }
+    },
+    "help-verify": {
+      "alt": "On the Link expired screen, choose Resend verification email to request a new link.",
+      "desktop": {
+        "src": "/docs/help/figures/verify-desktop.png",
+        "width": 1300,
+        "height": 652
+      },
+      "mobile": {
+        "src": "/docs/help/figures/verify-mobile.png",
+        "width": 720,
+        "height": 676
+      }
     }
   }
 }
