@@ -722,8 +722,8 @@
       "slug": "refer-a-brand",
       "topic": "links",
       "title": "Which link should I use to refer a brand?",
-      "deck": "Choose the link for a new advertiser or a product customer and check where the referral appears.",
-      "intro": "Use **Referrals** to invite a company to run its own program on Affitor. Use **Programs → Links** to promote a product to customers.",
+      "deck": "Choose the link for a new advertiser, a new partner or a product customer and check where the referral appears.",
+      "intro": "Use **Referrals** to invite a company to run its own program on Affitor, or a partner to join programs. Use **Programs → Links** to promote a product to customers.",
       "sections": [
         {
           "key": "check",
@@ -752,6 +752,10 @@
               "https://affitor.com/r/matt-d"
             ],
             [
+              "A creator who wants programs to promote",
+              "https://affitor.com/r/matt-d"
+            ],
+            [
               "A reader considering a product",
               "https://example.com/pricing?via=matt"
             ]
@@ -770,6 +774,26 @@
           "after": "",
           "actions": [],
           "image": "help-refer",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "partner",
+          "heading": "Invite a partner to Affitor",
+          "body": "",
+          "steps": [
+            "Open **Referrals** and choose **Copy link**. It’s the same link you use for brands. To invite someone to one program, open the **Marketplace** and select the amount at the bottom of its card, such as **$400**. That copies your link to that program.",
+            "Ask the partner to open your link before signing up.",
+            "Check **Referrals → Activity**. A new signup shows **Signed up**. Signup alone earns no reward."
+          ],
+          "after": "You can earn $10 when their first commission is paid, $50 when they reach $1,000 in paid commissions, and 15% of Affitor’s fee on their sales for 12 months. The most you can earn is between $200 and $400 per partner. Each reward has conditions and a 30-day hold.",
+          "actions": [
+            {
+              "title": "Read the Refer Program terms",
+              "href": "https://affitor.com/legal/refer-program"
+            }
+          ],
+          "image": "",
           "table": null,
           "example": null
         },
@@ -811,11 +835,15 @@
           "href": "/docs/partners/referral-rewards#get-a-link-and-check-who-gets-credit"
         },
         {
+          "title": "Refer a partner",
+          "href": "/docs/partners/referral-rewards#refer-a-partner"
+        },
+        {
           "title": "Recognize the saved link",
           "href": "/docs/partners/links#recognize-the-saved-link"
         }
       ],
-      "updated": "2026-12-30"
+      "updated": "2026-12-31"
     },
     "commission": {
       "key": "commission",
@@ -1257,9 +1285,13 @@
         {
           "title": "Find your referral earnings",
           "href": "/docs/partners/referral-rewards#referral-earnings"
+        },
+        {
+          "title": "I referred a partner. What do I earn?",
+          "href": "/docs/partners/referral-rewards#refer-a-partner"
         }
       ],
-      "updated": "2026-12-30"
+      "updated": "2026-12-31"
     },
     "refund": {
       "key": "refund",
