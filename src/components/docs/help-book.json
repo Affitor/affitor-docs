@@ -89,9 +89,10 @@
         "code",
         "verify",
         "password",
-        "security"
+        "security",
+        "both-sides"
       ],
-      "updated": "2026-12-17"
+      "updated": "2026-12-30"
     }
   },
   "articles": {
@@ -3144,6 +3145,77 @@
         }
       ],
       "updated": "2026-12-17"
+    },
+    "both-sides": {
+      "key": "both-sides",
+      "slug": "brand-and-partner-account",
+      "topic": "access",
+      "title": "Can I be a brand and a partner with one account?",
+      "deck": "Switch between running your program and promoting others without a second account.",
+      "intro": "Yes. Use **Switch to partner** and **Switch to brand** in your account menu. You keep the same sign-in, email and photo on both sides.",
+      "sections": [
+        {
+          "key": "partner",
+          "heading": "Switch from brand to partner",
+          "body": "",
+          "steps": [
+            "Open your account menu and choose **Switch to partner**. You’ll also find it in the header while you create your first program.",
+            "The first time, check **Your profile**. Your account’s name and photo are already filled in.",
+            "Finish **Get paid** and **Pick your first program**, or use **Save and exit** and return later."
+          ],
+          "after": "After that, **Switch to partner** opens your partner dashboard.",
+          "actions": [
+            {
+              "title": "Open partner setup",
+              "href": "https://affitor.com/partner/start"
+            }
+          ],
+          "image": "",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "brand",
+          "heading": "Switch back to your brand",
+          "body": "Open the same menu and choose **Switch to brand**. If you haven’t created a program yet, you may see **Create a program** instead.",
+          "steps": [],
+          "after": "",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": null
+        },
+        {
+          "key": "shared",
+          "heading": "What the two sides share",
+          "body": "Your sign-in, email and photo belong to your account. Change your photo in **Your account → Profile** and both sides show the new one. Your program has its own name and logo in **Program settings**.",
+          "steps": [],
+          "after": "",
+          "actions": [],
+          "image": "",
+          "table": null,
+          "example": null
+        }
+      ],
+      "related": [
+        "verify",
+        "listing"
+      ],
+      "guides": [
+        {
+          "title": "Get started as a partner",
+          "href": "/docs/partners"
+        },
+        {
+          "title": "Start from a brand account",
+          "href": "/docs/partners#start-from-a-brand-account"
+        },
+        {
+          "title": "Update your profile",
+          "href": "/docs/partners/settings#update-your-profile"
+        }
+      ],
+      "updated": "2026-12-30"
     }
   }
 }
