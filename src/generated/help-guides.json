@@ -577,7 +577,7 @@
   [
    "Get and share your referral link",
    "/docs/partners/links",
-   "Copy your main link or create a link with a private label and an available key. Compare results for different placements.",
+   "Copy your main link or create one with its own label and an available key. Compare results for different placements.",
    [],
    [
     [
@@ -599,6 +599,10 @@
     [
      "Refer a brand to Affitor",
      "/docs/partners/links#refer-a-brand-to-affitor"
+    ],
+    [
+     "What people see when they open it",
+     "/docs/partners/links#what-people-see-when-they-open-it"
     ]
    ],
    false
