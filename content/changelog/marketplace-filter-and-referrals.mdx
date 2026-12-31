@@ -29,7 +29,7 @@ context:
 
 - Each Marketplace page shows 12 programs, with page numbers below. Before, a page held 50 programs with only Previous and Next.
 
-<Media src="/docs/changelog/marketplace-filter-and-referrals/marketplace.png" alt="The Marketplace with the Filter menu open: All programs, Verified only, Sort by, Commission type and Cookie window, and the four Sort by choices beside it" />
+<Media src="/docs/changelog/marketplace-filter-and-referrals/marketplace.png" alt="The Marketplace with the Filter menu open: All programs, Verified only, Sort by, Commission type and Cookie window" />
 
 - [Referrals](https://affitor.com/partner/referrals) shows the brands and partners you referred in one **Activity** list, with who signed up and each reward's date and amount.
 
@@ -51,7 +51,7 @@ context:
 
 - The **Full name** in [your account](https://affitor.com/account) is the name brands, partners and teammates see. Before, some screens kept the name from when you signed up.
 
-- Searching for a teammate, a partner or a chat contact also finds them by **Full name**.
+- Searching your team, a partner group or chat contacts also finds people by **Full name**.
 
 - For people without a photo, [Chat](https://affitor.com/brand/chat) and **Top partners** show the same colored circle as in their account.
 
@@ -63,11 +63,11 @@ context:
 
 ### Fixed
 
-- A one-time Stripe checkout paid days later, by bank debit or transfer, is now recorded as a sale by a daily check. Before, the partner never got that sale.
+- On connected Stripe accounts, a one-time checkout paid days later by bank debit or transfer is now recorded as a sale by a daily check. Before, it never was.
 
-- On a connected Stripe account, a partner's existing customer now stays with that partner. Before, a newer click sent with the payment could move the sale.
+- On connected Stripe accounts, an active partner keeps a customer who already bought while the attribution window is open. Before, a newer click in the payment could move the sale.
 
-- If two partners referred the same buyer and neither has a sale yet, the first Stripe payment goes to the partner who referred them first.
+- If two active partners referred the same buyer and neither has a sale, the first payment on a connected Stripe account goes to the earliest referral that hasn't expired.
 
 - Refunding a Stripe test payment for a subscription now takes back its test commission.
 
