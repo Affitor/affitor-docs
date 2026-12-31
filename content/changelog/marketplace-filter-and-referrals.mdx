@@ -1,0 +1,76 @@
+---
+title: A simpler Marketplace, and all your referrals in one list
+date: 2026-12-30
+type: digest
+audience:
+- brands
+- partners
+- developers
+surfaces:
+- dashboard
+- marketplace
+- tracking
+- api
+- mcp
+description: The Marketplace has Category and Filter buttons, Referrals has one Activity list, invite links show your name and photo, and the Help Center is open.
+context:
+  avoid:
+  - "Saying the Affitor Refer Program is newly first in the Marketplace: it was first before."
+  - "Saying referring a partner pays: those rewards aren't open yet. The Referrals page records partner sign-ups only."
+  - "Saying partners now see the names of a brand's team in chat: a partner still sees only the brand."
+  - "Saying a delayed bank payment becomes a sale the moment it arrives: a daily check records it, and it skips a payment already refunded or disputed."
+  - "Saying a buyer never changes partner: a customer record without a sale whose attribution window has passed, or whose partner was removed from the program, no longer holds the buyer."
+  - "Saying earlier refunded test payments were corrected: only test refunds made from December 30 on are matched."
+---
+
+### Improved
+
+- The [Marketplace](https://affitor.com/marketplace) has two buttons beside search: **Category** and **Filter**. Sorting, **Verified only**, **Commission type** and **Cookie window** are all inside **Filter**.
+
+- Each Marketplace page shows 12 programs, with page numbers below. Before, a page held 50 programs with only Previous and Next.
+
+<Media src="/docs/changelog/marketplace-filter-and-referrals/marketplace.png" alt="The Marketplace with the Filter menu open: All programs, Verified only, Sort by, Commission type and Cookie window" />
+
+- [Referrals](https://affitor.com/partner/referrals) shows the brands and partners you referred in one **Activity** list, with who signed up and each reward's date and amount.
+
+- Open a row to see what you earned from that referral and its **Activity history**. **Copy link** is at the top of the page.
+
+- Rewards for referring a partner aren't open yet, so partners show sign-ups only.
+
+- **Invite by email** and **Share on X** are no longer on the Referrals page. Copy your link and share it anywhere.
+
+<Media src="/docs/changelog/marketplace-filter-and-referrals/referrals.png" alt="The Activity list on Referrals: brands with revenue share and a pending First invoice bonus, and partners who signed up, each with a date" />
+
+- Your invite page shows your **Full name** and photo. Before, if you also ran a program, it showed the program's name instead.
+
+- Someone who signs up from your invite link sees **Referred by** and your name on the sign-up page.
+
+- If you're signed in, an invite link opens inside your dashboard. On your own link you see **This is your invite link** and **Copy link**.
+
+<Media src="/docs/changelog/marketplace-filter-and-referrals/invite.png" alt="A person's own invite link opened in the dashboard: This is your invite link, the address and a Copy link button above the Marketplace" />
+
+- The **Full name** in [your account](https://affitor.com/account) is the name brands, partners and teammates see. Before, some screens kept the name from when you signed up.
+
+- Searching your team, a partner group or chat contacts also finds people by **Full name**.
+
+- For people without a photo, [Chat](https://affitor.com/brand/chat) and **Top partners** show the same colored circle as in their account.
+
+- When you connect an AI app, the permission page shows each program's logo.
+
+- Every brand can choose **Switch to partner** in the account menu, even before creating a program. Before, some brands saw **Become a partner**, which only opened the Marketplace.
+
+- The [Help Center](https://affitor.com/docs/help) has 37 short answers in 8 topics, with search.
+
+### Fixed
+
+- On connected Stripe accounts, a one-time checkout paid days later by bank debit or transfer is now recorded as a sale by a daily check. Before, it never was.
+
+- On connected Stripe accounts, an active partner now keeps a customer who already bought. Before, a newer click in the payment could move the sale.
+
+- If two active partners referred the same buyer and neither has a sale, the first payment on a connected Stripe account goes to the earliest referral that hasn't expired.
+
+- Refunding a Stripe test payment for a subscription now takes back its test commission.
+
+- The [sale API](https://affitor.com/docs/api/track-sale) accepts `occurred_at` with up to nine decimals in the seconds. Before, more than three were refused, and the sale wasn't recorded.
+
+- If you remove your last name in your account, it stays removed.
