@@ -3160,10 +3160,10 @@
           "body": "",
           "steps": [
             "Open your account menu and choose **Switch to partner**. You’ll also find it in the header while you create your first program.",
-            "The first time, check **Your profile**. Your account’s name and photo are already filled in.",
-            "Finish **Get paid** and **Pick your first program**, or use **Save and exit** and return later."
+            "The first time, check your name and username in **Profile**, then select **Next**. Your account’s name is already filled in.",
+            "In **Photo**, keep or add a photo and select **Done**. If you have no photo, you can choose **Skip for now**. The Marketplace opens next."
           ],
-          "after": "After that, **Switch to partner** opens your partner dashboard.",
+          "after": "After that, **Switch to partner** opens your partner dashboard. Setup doesn’t ask for payout details. You add those before your first withdrawal.",
           "actions": [
             {
               "title": "Open partner setup",
@@ -3213,9 +3213,13 @@
         {
           "title": "Update your profile",
           "href": "/docs/partners/settings#update-your-profile"
+        },
+        {
+          "title": "Finish payout setup",
+          "href": "/docs/partners/payouts#finish-payout-setup"
         }
       ],
-      "updated": "2026-12-30"
+      "updated": "2026-12-31"
     }
   }
 }
