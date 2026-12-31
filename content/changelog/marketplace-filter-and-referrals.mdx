@@ -19,7 +19,7 @@ context:
   - "Saying referring a partner pays: those rewards aren't open yet. The Referrals page records partner sign-ups only."
   - "Saying partners now see the names of a brand's team in chat: a partner still sees only the brand."
   - "Saying a delayed bank payment becomes a sale the moment it arrives: a daily check records it, and it skips a payment already refunded or disputed."
-  - "Saying a buyer never changes partner: a customer record whose attribution window has passed, or whose partner was removed from the program, no longer holds the buyer."
+  - "Saying a buyer never changes partner: a customer record without a sale whose attribution window has passed, or whose partner was removed from the program, no longer holds the buyer."
   - "Saying earlier refunded test payments were corrected: only test refunds made from December 30 on are matched."
 ---
 
@@ -65,7 +65,7 @@ context:
 
 - On connected Stripe accounts, a one-time checkout paid days later by bank debit or transfer is now recorded as a sale by a daily check. Before, it never was.
 
-- On connected Stripe accounts, an active partner keeps a customer who already bought while the attribution window is open. Before, a newer click in the payment could move the sale.
+- On connected Stripe accounts, an active partner now keeps a customer who already bought. Before, a newer click in the payment could move the sale.
 
 - If two active partners referred the same buyer and neither has a sale, the first payment on a connected Stripe account goes to the earliest referral that hasn't expired.
 
