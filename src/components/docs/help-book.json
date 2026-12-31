@@ -763,9 +763,9 @@
           "heading": "Invite a company to Affitor",
           "body": "",
           "steps": [
-            "Open **Referrals → Refer a brand** and choose **Copy link**. If copying fails, select the full URL displayed. No application is required.",
-            "Ask the person creating the company’s first program to open your link before signing up.",
-            "Check **Referrals → Your brands**. Choose **Show all** if available. On a computer, check **Signed up**, **Stage** and **Earned**. Signup alone earns no reward."
+            "Open **Referrals** and choose **Copy link**. If copying fails, select the full URL under the page title. No application is required.",
+            "Ask the person creating the company’s first program to open your link before signing up. They’ll see your name, then **Sign up**.",
+            "Check **Referrals → Activity**. A new signup shows **Signed up**. Select the name to see its history and what you earned. Signup alone earns no reward."
           ],
           "after": "",
           "actions": [],
@@ -1189,8 +1189,8 @@
           "body": "",
           "steps": [
             "Open **Referrals** and look for the brand. It must be new to Affitor as an advertiser and outside an existing sales conversation with Affitor. Referring yourself or your own business doesn’t qualify.",
-            "If the brand is missing, check whether the person who signed up used your **Refer a brand** link. Your link counts when it was their last qualifying click in the 60 days before signup. A click on another link after signup doesn’t move the credit.",
-            "If the brand appears, compare its paid activity with the table below. Each bonus can apply once per brand."
+            "If the brand is missing, check whether the person who signed up used your invite link. Your link counts when it was their last qualifying click in the 60 days before signup. A click on another link after signup doesn’t move the credit.",
+            "If the brand appears, select its name under **Activity** to see each reward and why it’s pending. Then compare its paid activity with the table below. Each bonus can apply once per brand."
           ],
           "after": "For example, $80 in eligible Affitor fees during that period can earn $12. An invoice with $0 in Affitor fees can qualify for the first invoice bonus while earning $0 in revenue share. Under the current terms, rewards stop once both bonuses and the revenue share together reach $10,000 for one brand. This limit is on your rewards. The growth bonus uses the program’s sales.",
           "actions": [
