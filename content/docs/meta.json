@@ -984,29 +984,29 @@
       "alt": "A draft bug report in the Send feedback dialog with the affected page and time."
     },
     "help-refer": {
-      "alt": "Example of Refer a brand. Copy link gives you the full Affitor invitation URL.",
+      "alt": "Example of Referrals. Copy link gives you the full Affitor invitation URL shown under the title.",
       "desktop": {
         "src": "/docs/help/figures/refer-desktop.png",
         "width": 1480,
-        "height": 716
+        "height": 486
       },
       "mobile": {
         "src": "/docs/help/figures/refer-mobile.png",
         "width": 720,
-        "height": 818
+        "height": 746
       }
     },
     "help-brands": {
-      "alt": "Example of Your brands. A listed brand can still show $0 earned.",
+      "alt": "Example of Activity. A signup shows no amount. The first invoice bonus shows $50, pending.",
       "desktop": {
         "src": "/docs/help/figures/brands-desktop.png",
         "width": 1480,
-        "height": 370
+        "height": 444
       },
       "mobile": {
         "src": "/docs/help/figures/brands-mobile.png",
         "width": 720,
-        "height": 330
+        "height": 444
       }
     },
     "help-create": {

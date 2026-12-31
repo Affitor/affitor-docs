@@ -561,6 +561,18 @@
       "why no live sale",
       "test transaction missing",
       "test sale passed"
+    ],
+    "both-sides": [
+      "switch to partner",
+      "switch to brand",
+      "become a partner",
+      "brand and partner",
+      "two accounts",
+      "both sides",
+      "same account",
+      "switch account",
+      "one account",
+      "Can I be a brand and a partner with one account?"
     ]
   },
   "support": {

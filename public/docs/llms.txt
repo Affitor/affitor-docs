@@ -133,6 +133,7 @@
 - [expired verification link](https://affitor.com/docs/help/article/expired-verification-link.md)
 - [forgot password](https://affitor.com/docs/help/article/forgot-password.md)
 - [change password](https://affitor.com/docs/help/article/change-password.md)
+- [brand and partner account](https://affitor.com/docs/help/article/brand-and-partner-account.md)
 
 ## Blog and changelog
 
