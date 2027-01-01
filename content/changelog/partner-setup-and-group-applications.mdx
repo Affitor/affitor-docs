@@ -24,13 +24,13 @@ context:
 
 - New partners finish setup in two steps, **Profile** and **Photo**, and can skip the photo. Before, setup asked for payout details and a first program too.
 
-- Setup fills in a username from your name when that username is free. If the one you type is taken, you get free ones to pick.
+- Setup fills in a username made from your name, and you can change it. If the one you want is taken, you get free ones to pick.
 
 - Applying from a partner group's own page shows what that group pays. You agree to the program terms, then choose **Send application**.
 
-<Media src="/docs/changelog/partner-setup-and-group-applications/group-apply.png" alt="The application form on a partner group's page: its rewards, two questions, the program terms box and Send application" />
+<Media src="/docs/changelog/partner-setup-and-group-applications/group-apply.png" alt="The application form on a partner group's page: its rewards, three questions, the program terms box and Send application" />
 
-- On [Applied](https://affitor.com/brand/partners), open an applicant to read their answers to your group's own questions. Before, the answers were saved but never shown.
+- On [Applied](https://affitor.com/brand/partners), open an applicant to read their answers to your group's own questions. Before, most of these answers were saved but not shown.
 
 <Media src="/docs/changelog/partner-setup-and-group-applications/applicant-answers.png" alt="An applicant's panel with their message and their answer under each of the group's questions" />
 
@@ -40,9 +40,9 @@ context:
 
 - **What you earn** shows the brand's own product names. Before, a product from outside Stripe read **Product**, even when the brand had named it.
 
-- An [AI app](https://affitor.com/docs/ai/mcp) can now read your whole program description before it edits it. Before, it read only the first 280 characters.
+- An [AI app](https://affitor.com/docs/ai/mcp) can now read your whole program description, up to 20,000 characters, before it edits it. Before, it read only the first 280 characters.
 
-- Password reset, email verification, team invites, unsubscribe, CLI sign-in and the Vercel pages now match the sign-in page.
+- Password reset, email verification, team invites, unsubscribe, CLI sign-in, AI app access and the Vercel pages now match the sign-in page.
 
 - The public page of most old draft programs is now closed until the brand publishes. Nothing was deleted.
 
@@ -50,9 +50,11 @@ context:
 
 ### Fixed
 
-- When a customer gets part of their money back, a qualifying pending commission keeps the matching part. Before, that refund failed and wasn't recorded.
+- When a customer gets part of their money back, a qualifying pending commission keeps the matching part. Before, Affitor failed to record that refund.
 
 - **Copy link** on a program's **Overview** copies your main link, even if you have more than five. It also works on the **Links** tab.
+
+- If you referred a brand and a bank only asks a question about its payment to Affitor, you keep your revenue share. Before, it was taken back.
 
 - If a brand's invoice is cancelled, partners read that the commission was cancelled. Before, the notice blamed a customer refund.
 
@@ -60,6 +62,6 @@ context:
 
 - Partners can open many programs in a row and still see **What you earn**. Before, it went missing after six in a minute.
 
-- The partner card in a brand's **Chat** always shows that partner's numbers. Before, it could stay empty when names were alike.
+- The partner card in a brand's **Chat** finds the partner even when names are alike. Before, its numbers could stay empty.
 
 - **Save and exit** on a new program you haven't changed only leaves the page. Before, it created a second program with the same name.
