@@ -758,7 +758,7 @@
   [
    "How referral rewards work",
    "/docs/partners/referral-rewards",
-   "Check which referred brands qualify, calculate both bonuses and the 12-month revenue share, and see when the funds reach your wallet.",
+   "Check which referred brands and partners qualify, calculate the bonuses and the 12-month revenue share, and see when the funds reach your wallet.",
    [],
    [
     [
@@ -768,6 +768,18 @@
     [
      "Check what the brand has paid",
      "/docs/partners/referral-rewards#check-what-the-brand-has-paid"
+    ],
+    [
+     "Refer a partner",
+     "/docs/partners/referral-rewards#refer-a-partner"
+    ],
+    [
+     "Check what each reward needs",
+     "/docs/partners/referral-rewards#check-what-each-reward-needs"
+    ],
+    [
+     "Know the most you can earn",
+     "/docs/partners/referral-rewards#know-the-most-you-can-earn"
     ],
     [
      "Work through an example",
