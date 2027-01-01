@@ -1,0 +1,65 @@
+---
+title: Partner setup in two steps, and answers from applicants
+date: 2026-12-31
+type: digest
+audience:
+- brands
+- partners
+surfaces:
+- dashboard
+- marketplace
+- mcp
+description: New partners set up a profile in two steps, group pages show their rewards when you apply, and brands see each applicant's answers to group questions.
+context:
+  avoid:
+  - "Saying new partners can't add payout details: they add them on Payout, not during setup."
+  - "Saying every program page has the new application form: only a partner group's own page does."
+  - "Saying the agreement to the program terms is stored: the form asks for it before it sends."
+  - "Saying a brand sees group answers after approval: they show on the applicant, not in Chat."
+  - "Saying every old draft closed: a few with recent activity stay open."
+  - "Saying past refunds were corrected: only refunds reported from December 31 on are covered."
+---
+
+### Improved
+
+- New partners finish setup in two steps, **Profile** and **Photo**, and can skip the photo. Before, setup asked for payout details and a first program too.
+
+- Setup fills in a username from your name when that username is free. If the one you type is taken, you get free ones to pick.
+
+- Applying from a partner group's own page shows what that group pays. You agree to the program terms, then choose **Send application**.
+
+<Media src="/docs/changelog/partner-setup-and-group-applications/group-apply.png" alt="The application form on a partner group's page: its rewards, two questions, the program terms box and Send application" />
+
+- On [Applied](https://affitor.com/brand/partners), open an applicant to read their answers to your group's own questions. Before, the answers were saved but never shown.
+
+<Media src="/docs/changelog/partner-setup-and-group-applications/applicant-answers.png" alt="An applicant's panel with their message and their answer under each of the group's questions" />
+
+- Search on **Partners**, **Applied**, **Rejected** and your brand's [Chat](https://affitor.com/brand/chat) finds a partner by the **Full name** you see.
+
+- In **New message**, choosing a partner you already chat with opens that chat. Before, you got an empty message.
+
+- **What you earn** shows the brand's own product names. Before, a product from outside Stripe read **Product**, even when the brand had named it.
+
+- An [AI app](https://affitor.com/docs/ai/mcp) can now read your whole program description before it edits it. Before, it read only the first 280 characters.
+
+- Password reset, email verification, team invites, unsubscribe, CLI sign-in and the Vercel pages now match the sign-in page.
+
+- The public page of most old draft programs is now closed until the brand publishes. Nothing was deleted.
+
+- **Website**, **Partner kit URL** and **Terms of service URL** in program settings tell you when a link is over 255 characters. Before, saving failed or the website was cut short.
+
+### Fixed
+
+- When a customer gets part of their money back, a qualifying pending commission keeps the matching part. Before, that refund failed and wasn't recorded.
+
+- **Copy link** on a program's **Overview** copies your main link, even if you have more than five. It also works on the **Links** tab.
+
+- If a brand's invoice is cancelled, partners read that the commission was cancelled. Before, the notice blamed a customer refund.
+
+- An invite page shows **For 12 months** when a reward stops after 12 months. Before, an older reward labelled lifetime showed **Every payment**.
+
+- Partners can open many programs in a row and still see **What you earn**. Before, it went missing after six in a minute.
+
+- The partner card in a brand's **Chat** always shows that partner's numbers. Before, it could stay empty when names were alike.
+
+- **Save and exit** on a new program you haven't changed only leaves the page. Before, it created a second program with the same name.
