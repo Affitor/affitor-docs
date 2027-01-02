@@ -958,14 +958,14 @@
       "topic": "earnings",
       "title": "Who gets credit if a customer clicks two links?",
       "deck": "Follow two partner links through signup and the first purchase.",
-      "intro": "For two partners promoting the same program, the program’s attribution rule decides which eligible click gets credit while the referral is open. Once Affitor confirms the signup or attributes a purchase, another click cannot transfer that customer.",
+      "intro": "When two partners promote the same program, the last click before signup gets the credit. Once Affitor confirms the signup or attributes a purchase, another click cannot transfer that customer.",
       "sections": [
         {
           "key": "two-links",
           "heading": "Check when the second click happened",
           "body": "A visitor opens Alex’s link on Monday and Blair’s link on Tuesday. Both links belong to the same program, and the browser still has Monday’s click ID.",
           "steps": [],
-          "after": "A different browser or cleared cookies can split the visits. A click count alone can’t tell you who earned the commission.",
+          "after": "This rule applies to clicks from January 5, 2027. If all the partner clicks were before that day, the partner of the first one keeps the referral. A different browser or cleared cookies can split the visits. A click count alone can’t tell you who earned the commission.",
           "actions": [],
           "image": "help-credit",
           "table": [
@@ -974,12 +974,8 @@
               "Who keeps the referral?"
             ],
             [
-              "Before signup, first-click rule",
-              "Alex. Blair may still see a visit in the click report."
-            ],
-            [
-              "Before signup, last-click rule",
-              "Blair can get credit if the new click qualifies and the referral is still open."
+              "Before signup",
+              "Blair, because that was the last click. Alex may still see a visit in the click report."
             ],
             [
               "After a provisional signup",
@@ -1028,7 +1024,7 @@
           "href": "/docs/api/attribution#check-the-attribution-window"
         }
       ],
-      "updated": "2026-12-17"
+      "updated": "2027-01-05"
     },
     "approval": {
       "key": "approval",
