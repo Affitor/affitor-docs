@@ -35,7 +35,9 @@ info:
       `existing_click_id` (the tracker does), the new partner gets the
       customer. Store the returned `click_id`: it can be the same or a new one.
       After a confirmed signup or a sale, a later click is still recorded, but
-      the customer, its `click_id` and its partner do not change.
+      the customer, its `click_id` and its partner do not change. This applies
+      to clicks from January 5, 2027. If all the partner clicks were before
+      that day, the partner of the first one keeps the customer.
     - Attribution window: program-level `attribution_window_days` (default 60).
       Sales for customers whose credited click is outside the window return
       `attributed: false` and create nothing.
