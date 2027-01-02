@@ -2,10 +2,10 @@
 title: "How attribution works"
 description: "See which partner earns credit after a second click, a confirmed signup or an existing customer’s next payment."
 kind: explainer
-last_updated: "2026-12-15"
+last_updated: "2027-01-05"
 ---
 
-A second partner link can change who gets credit while a visitor is still browsing. Once Affitor has confirmed the signup or recorded a sale for that customer, a later click cannot transfer that customer to another partner.
+Affitor uses last-click attribution. Before signup, the partner whose link was clicked last gets the credit. Once Affitor has confirmed the signup or recorded a sale for that customer, a later click cannot transfer that customer to another partner.
 
 ## Compare two partner links [#compare-two-partner-links]
 
@@ -13,8 +13,7 @@ Suppose a visitor clicks Alex’s link on Monday and Blair’s on Tuesday. Both 
 
 | When Blair’s link opens | What happens to this customer |
 | --- | --- |
-| Before signup, with first-click attribution | Alex keeps the referral. Blair can still get a click in the report. |
-| Before signup, where last-click attribution is active | An eligible second click can select Blair while the referral is still open. The click ID can stay the same. |
+| Before signup | Blair gets the referral, because that was the last click. Alex’s click stays in the report. |
 | After a provisional browser signup | The referral may still be open. Confirm the signup from your server. |
 | After a confirmed signup or attributed purchase | The partner already linked to this customer keeps the referral. |
 
@@ -24,7 +23,7 @@ A click report shows who brought a visit. To check credit for an order, look up 
 
 1. The tracker reads the partner code in `?aff=` or `?via=`. If both appear, `aff` takes precedence.
 2. A successful [live click](/docs/api/track-click) returns a `click_id`. The tracker saves it in a first-party cookie called `affitor_click_id` and stores the landing URL in `affitor_aff_url`.
-3. On a return visit, the tracker can reuse the ID. When it detects a different partner, it sends the previous ID as `existing_click_id`. A new browser or a cleared cookie can start a separate referral.
+3. On a return visit, the tracker can reuse the ID. When it detects a different partner, it sends the previous ID as `existing_click_id` and saves the ID that comes back, which can be the same one. A new browser or a cleared cookie can start a separate referral.
 4. [Confirm the signup](/docs/api/track-lead) with that click ID and a stable `customer_key` from your app. Use the same key for later payments in this program.
 
 If your landing page is on `www.example.com` and signup is on `app.example.com`, check that the cookie reaches both hosts. The tracker looks for a writable parent domain. To specify one, set `data-affitor-cookie-domain=".example.com"` on the tracker script.
@@ -33,7 +32,7 @@ If your landing page is on `www.example.com` and signup is on `app.example.com`,
 
 The program’s attribution window defaults to 60 days and can range from 1 to 365. The tracker uses `cookie_window_days` from the click response for the cookie duration. A customer can still be linked by a confirmed customer key after the cookie expires.
 
-At the first payment, Affitor compares the eligible click with the recorded signup. If there is no signup, it checks the click against the payment instead. Older clicks can retain an earlier window.
+The window counts from the click that got the credit. At the first payment, Affitor compares that click with the recorded signup. If there is no signup, it checks the click against the payment instead. Older clicks can retain an earlier window.
 
 | With a 60-day window | Result of this check |
 | --- | --- |

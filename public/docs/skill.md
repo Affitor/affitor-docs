@@ -239,7 +239,7 @@ await affitor.trackSale({
 
 Many brands have **no browser tag at all** and track entirely server-side. This branch is fully supported: bind the customer at lead time (§5b), then report sales by `customer_key` alone. Authenticated with the Bearer key.
 
-With no tag, nothing sets the `affitor_click_id` cookie, and a first lead without a click id answers 400. So record the click on your server when a visitor lands with `?via=` or `?aff=`, keep the `click_id` in your own first-party cookie or session, and send it as `clickId` in §5b. Send the id you already hold as `existingClickId`, so a visitor who comes back through another partner keeps their first partner (the same rule the browser tracker follows):
+With no tag, nothing sets the `affitor_click_id` cookie, and a first lead without a click id answers 400. So record the click on your server when a visitor lands with `?via=` or `?aff=`, keep the `click_id` in your own first-party cookie or session, and send it as `clickId` in §5b. Send the id you already hold as `existingClickId`, so Affitor knows it is the same visitor. Before signup, the last partner link they clicked gets the credit (the same rule the browser tracker follows):
 
 ```ts
 // landing request handler, only when the URL carries ?via= or ?aff=
@@ -250,7 +250,7 @@ if (stored?.code !== code) {        // same partner as last time (a reload): rec
     affiliateUrl: url.href,         // includes ?via=<code> or ?aff=<code>
     pageUrl: url.href,
     referrerUrl: req.headers.referer,
-    existingClickId: stored?.clickId, // keeps the customer and its first partner
+    existingClickId: stored?.clickId, // the same visitor; the last click before signup gets the credit
   });
   const data = res.data as { click_id?: string; cookie_window_days?: number } | null;
   if (data?.click_id) {

@@ -30,12 +30,14 @@ info:
     Full guide: https://affitor.com/docs/api/test-mode
 
     ## Attribution rules
-    - Model: first click wins inside a program. When a later click from
-      another partner sends the stored `click_id` as `existing_click_id` (the
-      tracker does), that click is recorded for the new partner, but the
-      customer, its `click_id` and its partner do not change.
+    - Model: the last click before signup wins inside a program. When a later
+      click from another partner sends the stored `click_id` as
+      `existing_click_id` (the tracker does), the new partner gets the
+      customer. Store the returned `click_id`: it can be the same or a new one.
+      After a confirmed signup or a sale, a later click is still recorded, but
+      the customer, its `click_id` and its partner do not change.
     - Attribution window: program-level `attribution_window_days` (default 60).
-      Sales for customers whose first-click anchor is outside the window return
+      Sales for customers whose credited click is outside the window return
       `attributed: false` and create nothing.
     - Customer lifecycle: `click → lead → conversion` (status never regresses).
   contact:
@@ -896,7 +898,7 @@ components:
         timezone: { type: string, example: "America/New_York" }
         existing_click_id:
           type: string
-          description: Pass the stored click ID when the same visitor clicks again. A customer that already has this click ID is reused and keeps its first partner (first click wins inside a program); the click is still recorded for the new partner. With `program_id`, a click ID whose customer belongs to another program is not reused, and the click gets a new click ID and customer.
+          description: Pass the stored click ID when the same visitor clicks again. Before a confirmed signup or a sale, the customer moves to the partner of the new click (the last click wins inside a program). After that, the customer keeps its partner; the click is still recorded for the new one. Store the returned `click_id`, which can be the same or a new one. With `program_id`, a click ID whose customer belongs to another program is not reused, and the click gets a new click ID and customer.
         program_id:
           type: [string, integer]
           description: The program of the page (the tracker sends it). When sent, the `aff` code is looked up only inside this program, and an id that is not a program returns `400` `Unknown program_id`. Without it, the lookup covers every program.
@@ -1075,7 +1077,7 @@ components:
     SaleNotAttributedResponse:
       type: object
       required: [success, attributed, reason, sale_id, commission_id]
-      description: The customer's first-click anchor is outside the attribution window — the sale is organic. Nothing is created.
+      description: The customer's credited click is outside the attribution window — the sale is organic. Nothing is created.
       properties:
         success: { type: boolean }
         attributed: { type: boolean, const: false }

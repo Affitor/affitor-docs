@@ -1140,7 +1140,7 @@
       }
     },
     "help-credit": {
-      "alt": "Example of two eligible clicks before signup. Compare the order with the program’s attribution rule.",
+      "alt": "Example of two clicks before signup. Alex’s link comes first, Blair’s link comes last, and Blair gets the credit.",
       "desktop": {
         "src": "/docs/help/figures/credit-desktop.png",
         "width": 1500,
